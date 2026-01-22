@@ -1,0 +1,322 @@
+
+> my-app@1.0.0 start
+> tsx watch src/index.ts run
+
+[dotenv@17.2.3] injecting env (1) from .env.development -- tip: 🔐 prevent committing .env to code: https://dotenvx.com/precommit
+✅ .env.development loaded.
+✅ Express initialized
+
+       ___      _
+      / __\___ | |_   _ ___  ___ _   _ ___
+     / /  / _ \| | | | / __|/ _ \ | | / __|
+    / /__| (_) | | |_| \__ \  __/ |_| \__ \
+    \____/\___/|_|\__, |___/\___|\__,_|___/
+                  |___/
+
+     · Multiplayer Framework for Node.js ·
+
+💖 Consider becoming a Sponsor on GitHub → https://github.com/sponsors/endel
+🌟 Give us a star on GitHub → https://github.com/colyseus/colyseus
+☁️  Deploy and scale your project on Colyseus Cloud → https://cloud.colyseus.io
+
+
+⚔️  Listening on http://localhost:2567
+ 🎶 🥾  🎶 🥾  🎶 🥾  🎶 🥾  🎶 🥾  🎶 🥾 🎶 🥾 
+Initialized: state.map = new TileGrid(32,32)
+Initialized: state.viewMap = new TileGrid(16,16)
+Tile.addObjectId this.tags='[object Map]'
+Tile.addObjectId this.tags='[object Map]'
+🛡️  setupGuardBehavior called
+🔄 ActionCycle.start() - 3 actions
+Moving to waypoint 1: (6, 29)
+🛑 Player out of range (15.0). Disengaging.
+Moving to waypoint 2: (5, 27)
+Moving to waypoint 3: (19, 5)
+Moving to waypoint 1: (6, 29)
+🚨 Guard detected player at distance 9.4!
+🚨 Guard detected player at distance 9.4!
+🚨 Guard detected player at distance 9.4!
+🚨 Guard detected player at distance 9.4!
+🚨 Guard detected player at distance 9.4!
+🚨 Guard detected player at distance 9.4!
+🚨 Guard detected player at distance 9.4!
+🚨 Guard detected player at distance 9.4!
+🚨 Guard detected player at distance 9.4!
+🚨 Guard detected player at distance 9.4!
+🚨 Guard detected player at distance 9.4!
+🚨 Guard detected player at distance 9.4!
+🚨 Guard detected player at distance 9.4!
+🚨 Guard detected player at distance 9.4!
+🚨 Guard detected player at distance 9.4!
+🚨 Guard detected player at distance 9.4!
+🚨 Guard detected player at distance 9.4!
+🚨 Guard detected player at distance 9.4!
+🚨 Guard detected player at distance 9.4!
+🚨 Guard detected player at distance 9.4!
+🚨 Guard detected player at distance 9.4!
+🚨 Guard detected player at distance 9.4!
+🚨 Guard detected player at distance 9.4!
+🚨 Guard detected player at distance 9.4!
+🚨 Guard detected player at distance 9.4!
+🚨 Guard detected player at distance 9.4!
+🚨 Guard detected player at distance 9.4!
+🚨 Guard detected player at distance 9.4!
+🚨 Guard detected player at distance 9.4!
+🚨 Guard detected player at distance 9.4!
+🚨 Guard detected player at distance 9.4!
+🚨 Guard detected player at distance 9.4!
+🚨 Guard detected player at distance 9.4!
+🚨 Guard detected player at distance 9.4!
+🚨 Guard detected player at distance 9.4!
+🚨 Guard detected player at distance 9.4!
+🚨 Guard detected player at distance 9.4!
+🚨 Guard detected player at distance 9.4!
+🚨 Guard detected player at distance 9.4!
+🚨 Guard detected player at distance 9.4!
+🚨 Guard detected player at distance 9.4!
+🚨 Guard detected player at distance 9.4!
+🚨 Guard detected player at distance 9.4!
+🚨 Guard detected player at distance 9.4!
+🚨 Guard detected player at distance 9.4!
+🚨 Guard detected player at distance 9.4!
+🚨 Guard detected player at distance 9.4!
+🚨 Guard detected player at distance 9.4!
+🚨 Guard detected player at distance 9.4!
+🚨 Guard detected player at distance 9.4!
+🚨 Guard detected player at distance 9.4!
+🚨 Guard detected player at distance 9.4!
+🚨 Guard detected player at distance 9.4!
+🚨 Guard detected player at distance 9.4!
+🚨 Guard detected player at distance 9.4!
+🚨 Guard detected player at distance 9.4!
+🚨 Guard detected player at distance 9.4!
+🚨 Guard detected player at distance 9.4!
+🚨 Guard detected player at distance 9.4!
+🚨 Guard detected player at distance 9.4!
+🚨 Guard detected player at distance 9.4!
+🚨 Guard detected player at distance 9.4!
+🚨 Guard detected player at distance 9.4!
+🚨 Guard detected player at distance 9.4!
+🚨 Guard detected player at distance 9.4!
+🚨 Guard detected player at distance 9.4!
+🚨 Guard detected player at distance 9.4!
+🚨 Guard detected player at distance 9.4!
+🚨 Guard detected player at distance 9.4!
+🚨 Guard detected player at distance 9.4!
+🚨 Guard detected player at distance 9.4!
+🚨 Guard detected player at distance 9.4!
+🚨 Guard detected player at distance 9.4!
+🚨 Guard detected player at distance 9.4!
+🚨 Guard detected player at distance 9.4!
+🚨 Guard detected player at distance 9.4!
+🚨 Guard detected player at distance 9.4!
+🚨 Guard detected player at distance 9.4!
+🚨 Guard detected player at distance 9.4!
+🚨 Guard detected player at distance 9.4!
+🚨 Guard detected player at distance 9.4!
+🚨 Guard detected player at distance 9.4!
+🚨 Guard detected player at distance 9.4!
+🚨 Guard detected player at distance 9.4!
+🚨 Guard detected player at distance 9.4!
+🚨 Guard detected player at distance 9.4!
+🚨 Guard detected player at distance 9.4!
+🚨 Guard detected player at distance 9.4!
+🚨 Guard detected player at distance 9.4!
+🚨 Guard detected player at distance 9.4!
+🚨 Guard detected player at distance 7.8!
+🚨 Guard detected player at distance 6.4!
+🚨 Guard detected player at distance 5.4!
+🚨 Guard detected player at distance 5.1!
+🚨 Guard detected player at distance 5.1!
+🚨 Guard detected player at distance 7.1!
+🚨 Guard detected player at distance 9.1!
+Moving to waypoint 3: (19, 5)
+Moving to waypoint 1: (6, 29)
+Moving to waypoint 2: (5, 27)
+Moving to waypoint 3: (19, 5)
+Moving to waypoint 1: (6, 29)
+Moving to waypoint 2: (5, 27)
+Moving to waypoint 3: (19, 5)
+Moving to waypoint 1: (6, 29)
+Moving to waypoint 2: (5, 27)
+Moving to waypoint 3: (19, 5)
+Moving to waypoint 1: (6, 29)
+Moving to waypoint 2: (5, 27)
+Moving to waypoint 3: (19, 5)
+Moving to waypoint 1: (6, 29)
+Moving to waypoint 2: (5, 27)
+Moving to waypoint 3: (19, 5)
+Moving to waypoint 1: (6, 29)
+Moving to waypoint 2: (5, 27)
+Moving to waypoint 3: (19, 5)
+Moving to waypoint 1: (6, 29)
+Moving to waypoint 2: (5, 27)
+Moving to waypoint 3: (19, 5)
+Moving to waypoint 1: (6, 29)
+Moving to waypoint 2: (5, 27)
+Moving to waypoint 3: (19, 5)
+Moving to waypoint 1: (6, 29)
+Moving to waypoint 2: (5, 27)
+Moving to waypoint 3: (19, 5)
+Moving to waypoint 1: (6, 29)
+Moving to waypoint 2: (5, 27)
+Moving to waypoint 3: (19, 5)
+Moving to waypoint 1: (6, 29)
+Moving to waypoint 2: (5, 27)
+Moving to waypoint 3: (19, 5)
+Moving to waypoint 1: (6, 29)
+Moving to waypoint 2: (5, 27)
+Moving to waypoint 3: (19, 5)
+Moving to waypoint 1: (6, 29)
+Moving to waypoint 2: (5, 27)
+Moving to waypoint 3: (19, 5)
+Moving to waypoint 1: (6, 29)
+Moving to waypoint 2: (5, 27)
+Moving to waypoint 3: (19, 5)
+Moving to waypoint 1: (6, 29)
+Moving to waypoint 2: (5, 27)
+Moving to waypoint 3: (19, 5)
+Moving to waypoint 1: (6, 29)
+Moving to waypoint 2: (5, 27)
+Moving to waypoint 3: (19, 5)
+Moving to waypoint 1: (6, 29)
+Moving to waypoint 2: (5, 27)
+Moving to waypoint 3: (19, 5)
+Moving to waypoint 1: (6, 29)
+Moving to waypoint 2: (5, 27)
+Moving to waypoint 3: (19, 5)
+Moving to waypoint 1: (6, 29)
+Moving to waypoint 2: (5, 27)
+Moving to waypoint 3: (19, 5)
+Moving to waypoint 1: (6, 29)
+Moving to waypoint 2: (5, 27)
+Moving to waypoint 3: (19, 5)
+Moving to waypoint 1: (6, 29)
+Moving to waypoint 2: (5, 27)
+Moving to waypoint 3: (19, 5)
+Moving to waypoint 1: (6, 29)
+Moving to waypoint 2: (5, 27)
+Moving to waypoint 3: (19, 5)
+Moving to waypoint 1: (6, 29)
+Moving to waypoint 2: (5, 27)
+Moving to waypoint 3: (19, 5)
+Moving to waypoint 1: (6, 29)
+Moving to waypoint 2: (5, 27)
+Moving to waypoint 3: (19, 5)
+Moving to waypoint 1: (6, 29)
+Moving to waypoint 2: (5, 27)
+Moving to waypoint 3: (19, 5)
+Moving to waypoint 1: (6, 29)
+Moving to waypoint 2: (5, 27)
+Moving to waypoint 3: (19, 5)
+Moving to waypoint 1: (6, 29)
+Moving to waypoint 2: (5, 27)
+Moving to waypoint 3: (19, 5)
+Moving to waypoint 1: (6, 29)
+Moving to waypoint 2: (5, 27)
+Moving to waypoint 3: (19, 5)
+Moving to waypoint 1: (6, 29)
+6:52:25 AM [tsx] change in ./src\services\Bootstrap.ts Restarting...
+c[dotenv@17.2.3] injecting env (1) from .env.development -- tip: ✅ audit secrets and track compliance: https://dotenvx.com/ops
+✅ .env.development loaded.
+✅ Express initialized
+
+       ___      _
+      / __\___ | |_   _ ___  ___ _   _ ___
+     / /  / _ \| | | | / __|/ _ \ | | / __|
+    / /__| (_) | | |_| \__ \  __/ |_| \__ \
+    \____/\___/|_|\__, |___/\___|\__,_|___/
+                  |___/
+
+     · Multiplayer Framework for Node.js ·
+
+💖 Consider becoming a Sponsor on GitHub → https://github.com/sponsors/endel
+🌟 Give us a star on GitHub → https://github.com/colyseus/colyseus
+☁️  Deploy and scale your project on Colyseus Cloud → https://cloud.colyseus.io
+
+
+⚔️  Listening on http://localhost:2567
+ 🎶 🥾  🎶 🥾  🎶 🥾  🎶 🥾  🎶 🥾  🎶 🥾 🎶 🥾 
+Initialized: state.map = new TileGrid(32,32)
+Initialized: state.viewMap = new TileGrid(16,16)
+Tile.addObjectId this.tags='[object Map]'
+Tile.addObjectId this.tags='[object Map]'
+🛡️  setupGuardBehavior called
+🚶 Guard patrolling. No player detected (dist: 15.3)
+⬜ Guard patrolling, moved to (20, 16)
+6:54:18 AM [tsx] change in ./src\services\EntityService.ts Restarting...
+c[dotenv@17.2.3] injecting env (1) from .env.development -- tip: 👥 sync secrets across teammates & machines: https://dotenvx.com/ops
+✅ .env.development loaded.
+✅ Express initialized
+
+       ___      _
+      / __\___ | |_   _ ___  ___ _   _ ___
+     / /  / _ \| | | | / __|/ _ \ | | / __|
+    / /__| (_) | | |_| \__ \  __/ |_| \__ \
+    \____/\___/|_|\__, |___/\___|\__,_|___/
+                  |___/
+
+     · Multiplayer Framework for Node.js ·
+
+💖 Consider becoming a Sponsor on GitHub → https://github.com/sponsors/endel
+🌟 Give us a star on GitHub → https://github.com/colyseus/colyseus
+☁️  Deploy and scale your project on Colyseus Cloud → https://cloud.colyseus.io
+
+
+⚔️  Listening on http://localhost:2567
+ 🎶 🥾  🎶 🥾  🎶 🥾  🎶 🥾  🎶 🥾  🎶 🥾 🎶 🥾 
+Initialized: state.map = new TileGrid(32,32)
+Initialized: state.viewMap = new TileGrid(16,16)
+Tile.addObjectId this.tags='[object Map]'
+Tile.addObjectId this.tags='[object Map]'
+🛡️  setupGuardBehavior called
+🚶 Guard patrolling. No player detected (dist: 15.3)
+🎯 moveToward: ff1638b78cae06e537be87387e26bf2f from (21,15) toward (6,29)
+   dx=-1 (6-21=-15), dy=1 (29-15=14)
+   moving to (20,16)
+⬜ Guard patrolling, moved to (20, 16)
+6:54:25 AM [tsx] change in ./src\services\Bootstrap.ts Restarting...
+c[dotenv@17.2.3] injecting env (1) from .env.development -- tip: ⚙️  load multiple .env files with { path: ['.env.local', '.env'] }
+✅ .env.development loaded.
+✅ Express initialized
+
+       ___      _
+      / __\___ | |_   _ ___  ___ _   _ ___
+     / /  / _ \| | | | / __|/ _ \ | | / __|
+    / /__| (_) | | |_| \__ \  __/ |_| \__ \
+    \____/\___/|_|\__, |___/\___|\__,_|___/
+                  |___/
+
+     · Multiplayer Framework for Node.js ·
+
+💖 Consider becoming a Sponsor on GitHub → https://github.com/sponsors/endel
+🌟 Give us a star on GitHub → https://github.com/colyseus/colyseus
+☁️  Deploy and scale your project on Colyseus Cloud → https://cloud.colyseus.io
+
+
+⚔️  Listening on http://localhost:2567
+ 🎶 🥾  🎶 🥾  🎶 🥾  🎶 🥾  🎶 🥾  🎶 🥾 🎶 🥾 
+Initialized: state.map = new TileGrid(32,32)
+Initialized: state.viewMap = new TileGrid(16,16)
+Tile.addObjectId this.tags='[object Map]'
+Tile.addObjectId this.tags='[object Map]'
+🛡️  setupGuardBehavior called
+🚶 Guard patrolling. No player detected (dist: 15.3)
+🎯 moveToward: 18ed219c92496374cb30cfa8ea0d75ec from (21,15) toward (6,29)
+   dx=-1 (6-21=-15), dy=1 (29-15=14)
+   moving to (20,16)
+⬜ Guard patrolling, moved to (20, 16)
+EBWXubbe8 left!
+room jxsT57FmS disposing...
+ 🎶 🥾  🎶 🥾  🎶 🥾  🎶 🥾  🎶 🥾  🎶 🥾 🎶 🥾 
+Initialized: state.map = new TileGrid(32,32)
+Initialized: state.viewMap = new TileGrid(16,16)
+Tile.addObjectId this.tags='[object Map]'
+Tile.addObjectId this.tags='[object Map]'
+🛡️  setupGuardBehavior called
+🚶 Guard patrolling. No player detected (dist: 10.6)
+🎯 moveToward: d51f7a6473eb1f7d850f7fc673bc7b41 from (21,20) toward (19,19)
+   dx=-1 (19-21=-2), dy=-1 (19-20=-1)
+   moving to (20,19)
+⬜ Guard patrolling, moved to (20, 19)
+Terminate batch job (Y/N)? 

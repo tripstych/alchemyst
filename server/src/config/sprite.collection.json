@@ -1,0 +1,332 @@
+{
+  "collections": {
+    "entity": {
+      "name": "entity",
+      "groups": {
+        "player": {
+          "name": "player",
+          "sprites": [
+            {
+              "id": "mkk8v9pavfcz06wqjnp",
+              "spriteId": "player_base_centaur_brown_f",
+              "path": "./tiles/player/base/centaur_brown_f.png",
+              "tag": ""
+            },
+            {
+              "id": "mkk8v9pa91840sbv73j",
+              "spriteId": "player_base_centaur_brown_m",
+              "path": "./tiles/player/base/centaur_brown_m.png",
+              "tag": ""
+            },
+            {
+              "id": "mkk8v9payvxtitw976c",
+              "spriteId": "player_base_centaur_darkbrown_f",
+              "path": "./tiles/player/base/centaur_darkbrown_f.png",
+              "tag": ""
+            },
+            {
+              "id": "mkk8v9paam9vddd3l6l",
+              "spriteId": "player_base_centaur_darkbrown_m",
+              "path": "./tiles/player/base/centaur_darkbrown_m.png",
+              "tag": ""
+            },
+            {
+              "id": "mkk8v9pabrmhzzts2ae",
+              "spriteId": "player_base_centaur_darkgrey_f",
+              "path": "./tiles/player/base/centaur_darkgrey_f.png",
+              "tag": ""
+            },
+            {
+              "id": "mkk8v9pai3c4zwepcuq",
+              "spriteId": "player_base_centaur_darkgrey_m",
+              "path": "./tiles/player/base/centaur_darkgrey_m.png",
+              "tag": ""
+            },
+            {
+              "id": "mkk8v9pa0wzq6xu5oib",
+              "spriteId": "player_base_centaur_lightbrown_f",
+              "path": "./tiles/player/base/centaur_lightbrown_f.png",
+              "tag": ""
+            },
+            {
+              "id": "mkk8v9papekypkqaatp",
+              "spriteId": "player_base_centaur_lightbrown_m",
+              "path": "./tiles/player/base/centaur_lightbrown_m.png",
+              "tag": ""
+            },
+            {
+              "id": "mkk8v9pasim6xftnzn",
+              "spriteId": "player_base_centaur_lightgrey_f",
+              "path": "./tiles/player/base/centaur_lightgrey_f.png",
+              "tag": ""
+            },
+            {
+              "id": "mkk8v9payebbsdlfzzr",
+              "spriteId": "player_base_centaur_lightgrey_m",
+              "path": "./tiles/player/base/centaur_lightgrey_m.png",
+              "tag": ""
+            },
+            {
+              "id": "mkk8v9paiouentyqazg",
+              "spriteId": "player_base_deep_dwarf_f",
+              "path": "./tiles/player/base/deep_dwarf_f.png",
+              "tag": ""
+            },
+            {
+              "id": "mkk8v9pand4vvnp5f0q",
+              "spriteId": "player_base_deep_dwarf_m",
+              "path": "./tiles/player/base/deep_dwarf_m.png",
+              "tag": ""
+            },
+            {
+              "id": "mkk8v9pabmw774a0637",
+              "spriteId": "player_base_deep_elf_f",
+              "path": "./tiles/player/base/deep_elf_f.png",
+              "tag": ""
+            },
+            {
+              "id": "mkk8v9pbgfasmbl9ef",
+              "spriteId": "player_base_deep_elf_m",
+              "path": "./tiles/player/base/deep_elf_m.png",
+              "tag": ""
+            },
+            {
+              "id": "mkk8v9pbt1v95nohr2",
+              "spriteId": "player_base_demigod_f",
+              "path": "./tiles/player/base/demigod_f.png",
+              "tag": ""
+            },
+            {
+              "id": "mkk8v9pbil2y2bv2my",
+              "spriteId": "player_base_demigod_m",
+              "path": "./tiles/player/base/demigod_m.png",
+              "tag": ""
+            },
+            {
+              "id": "mkk8v9pb5aedsrsuxnu",
+              "spriteId": "player_base_demonspawn_black_f",
+              "path": "./tiles/player/base/demonspawn_black_f.png",
+              "tag": ""
+            },
+            {
+              "id": "mkk8v9pbyp6b81htdv",
+              "spriteId": "player_base_demonspawn_black_m",
+              "path": "./tiles/player/base/demonspawn_black_m.png",
+              "tag": ""
+            },
+            {
+              "id": "mkk8v9pbwjwtuvjcgx",
+              "spriteId": "player_base_demonspawn_pink",
+              "path": "./tiles/player/base/demonspawn_pink.png",
+              "tag": ""
+            },
+            {
+              "id": "mkk8v9pbkokq2i2eg1d",
+              "spriteId": "player_base_demonspawn_red_f",
+              "path": "./tiles/player/base/demonspawn_red_f.png",
+              "tag": ""
+            },
+            {
+              "id": "mkk8v9pbcz88sk2pk7",
+              "spriteId": "player_base_demonspawn_red_m",
+              "path": "./tiles/player/base/demonspawn_red_m.png",
+              "tag": ""
+            }
+          ]
+        },
+        "enemy": {
+          "name": "enemy",
+          "sprites": [
+            {
+              "id": "mkk8vleqs4iimk9pdga",
+              "spriteId": "enemy_dc_mon_azure_jelly",
+              "path": "./tiles/dc-mon/azure_jelly.png",
+              "tag": ""
+            },
+            {
+              "id": "mkk8vleqsooudxv0kx",
+              "spriteId": "enemy_dc_mon_big_kobold",
+              "path": "./tiles/dc-mon/big_kobold.png",
+              "tag": ""
+            },
+            {
+              "id": "mkk8vleqm75b9dauvk",
+              "spriteId": "enemy_dc_mon_boggart",
+              "path": "./tiles/dc-mon/boggart.png",
+              "tag": ""
+            },
+            {
+              "id": "mkk8vleqteyj7sdhhkj",
+              "spriteId": "enemy_dc_mon_brown_ooze",
+              "path": "./tiles/dc-mon/brown_ooze.png",
+              "tag": ""
+            },
+            {
+              "id": "mkk8vleqpxn1bhi0b5l",
+              "spriteId": "enemy_dc_mon_centaur_melee",
+              "path": "./tiles/dc-mon/centaur-melee.png",
+              "tag": ""
+            },
+            {
+              "id": "mkk8vler5hw4xctud3x",
+              "spriteId": "enemy_dc_mon_centaur",
+              "path": "./tiles/dc-mon/centaur.png",
+              "tag": ""
+            },
+            {
+              "id": "mkk8vler886qh3ac9ic",
+              "spriteId": "enemy_dc_mon_centaur_warrior_melee",
+              "path": "./tiles/dc-mon/centaur_warrior-melee.png",
+              "tag": ""
+            },
+            {
+              "id": "mkk8vlerj7fst8pwxdh",
+              "spriteId": "enemy_dc_mon_centaur_warrior",
+              "path": "./tiles/dc-mon/centaur_warrior.png",
+              "tag": ""
+            }
+          ]
+        }
+      },
+      "createdAt": 1768771445593,
+      "updatedAt": 1768771491363
+    },
+    "crystal": {
+      "name": "crystal",
+      "groups": {
+        "floor": {
+          "name": "floor",
+          "sprites": [
+            {
+              "id": "mkk8uimwtslza5lyp29",
+              "spriteId": "floor_floor_crystal_floor0",
+              "path": "./tiles/dc-dngn/floor/crystal_floor0.png",
+              "tag": ""
+            },
+            {
+              "id": "mkk8uimwf5sq1desp0p",
+              "spriteId": "floor_floor_crystal_floor1",
+              "path": "./tiles/dc-dngn/floor/crystal_floor1.png",
+              "tag": ""
+            },
+            {
+              "id": "mkk8uimwozti3kp8238",
+              "spriteId": "floor_floor_crystal_floor2",
+              "path": "./tiles/dc-dngn/floor/crystal_floor2.png",
+              "tag": ""
+            },
+            {
+              "id": "mkk8uimwn086jdzbp4c",
+              "spriteId": "floor_floor_crystal_floor3",
+              "path": "./tiles/dc-dngn/floor/crystal_floor3.png",
+              "tag": ""
+            },
+            {
+              "id": "mkk8uimx7qcoaxxetl",
+              "spriteId": "floor_floor_crystal_floor4",
+              "path": "./tiles/dc-dngn/floor/crystal_floor4.png",
+              "tag": ""
+            },
+            {
+              "id": "mkk8uimxpw97c8k8cel",
+              "spriteId": "floor_floor_crystal_floor5",
+              "path": "./tiles/dc-dngn/floor/crystal_floor5.png",
+              "tag": ""
+            }
+          ]
+        },
+        "wall": {
+          "name": "wall",
+          "sprites": [
+            {
+              "id": "mkk8u9axf0yz42c2yf",
+              "spriteId": "wall_wall_crystal_wall00",
+              "path": "./tiles/dc-dngn/wall/crystal_wall00.png",
+              "tag": ""
+            },
+            {
+              "id": "mkk8u9axo29vcsxxcl",
+              "spriteId": "wall_wall_crystal_wall01",
+              "path": "./tiles/dc-dngn/wall/crystal_wall01.png",
+              "tag": ""
+            },
+            {
+              "id": "mkk8u9ax2nbuws4ze1v",
+              "spriteId": "wall_wall_crystal_wall02",
+              "path": "./tiles/dc-dngn/wall/crystal_wall02.png",
+              "tag": ""
+            },
+            {
+              "id": "mkk8u9ax1gv80ndhep1",
+              "spriteId": "wall_wall_crystal_wall03",
+              "path": "./tiles/dc-dngn/wall/crystal_wall03.png",
+              "tag": ""
+            },
+            {
+              "id": "mkk8u9ax63tqyt3jsng",
+              "spriteId": "wall_wall_crystal_wall04",
+              "path": "./tiles/dc-dngn/wall/crystal_wall04.png",
+              "tag": ""
+            },
+            {
+              "id": "mkk8u9axvruu5pantwa",
+              "spriteId": "wall_wall_crystal_wall05",
+              "path": "./tiles/dc-dngn/wall/crystal_wall05.png",
+              "tag": ""
+            },
+            {
+              "id": "mkk8u9ax13czhtnujp2p",
+              "spriteId": "wall_wall_crystal_wall06",
+              "path": "./tiles/dc-dngn/wall/crystal_wall06.png",
+              "tag": ""
+            },
+            {
+              "id": "mkk8u9axsrufcvib8wk",
+              "spriteId": "wall_wall_crystal_wall07",
+              "path": "./tiles/dc-dngn/wall/crystal_wall07.png",
+              "tag": ""
+            },
+            {
+              "id": "mkk8u9axq0y4gakxwl",
+              "spriteId": "wall_wall_crystal_wall08",
+              "path": "./tiles/dc-dngn/wall/crystal_wall08.png",
+              "tag": ""
+            },
+            {
+              "id": "mkk8u9axf42vpyyr6kq",
+              "spriteId": "wall_wall_crystal_wall09",
+              "path": "./tiles/dc-dngn/wall/crystal_wall09.png",
+              "tag": ""
+            },
+            {
+              "id": "mkk8u9axa5m95kxbwza",
+              "spriteId": "wall_wall_crystal_wall10",
+              "path": "./tiles/dc-dngn/wall/crystal_wall10.png",
+              "tag": ""
+            },
+            {
+              "id": "mkk8u9axxuk5rp2xxrd",
+              "spriteId": "wall_wall_crystal_wall11",
+              "path": "./tiles/dc-dngn/wall/crystal_wall11.png",
+              "tag": ""
+            },
+            {
+              "id": "mkk8u9axcdtbu2nw0sc",
+              "spriteId": "wall_wall_crystal_wall12",
+              "path": "./tiles/dc-dngn/wall/crystal_wall12.png",
+              "tag": ""
+            },
+            {
+              "id": "mkk8u9axm9goyqutc9i",
+              "spriteId": "wall_wall_crystal_wall13",
+              "path": "./tiles/dc-dngn/wall/crystal_wall13.png",
+              "tag": ""
+            }
+          ]
+        }
+      },
+      "createdAt": 1768771406462,
+      "updatedAt": 1768772431623
+    }
+  }
+}

@@ -18,13 +18,13 @@ export class Behaviours {
         const dist = EntityService.distance(npc, target);
 
         if (dist < detectionRange) {
-            console.log(`🔔 ${npc.alias} detects ${target.alias} at distance ${dist.toFixed(1)}`);
+            console.log(`🔔 ${npc.tag} detects ${target.tag} at distance ${dist.toFixed(1)}`);
             return { success: true, targetDetected: true, distance: dist };
         }
 
         const moved = EntityService.moveRandom(npc, map);
         if (moved) {
-            console.log(`🚶 ${npc.alias} patrolling at (${npc.x}, ${npc.y})`);
+            console.log(`🚶 ${npc.tag} patrolling at (${npc.x}, ${npc.y})`);
         }
 
         return { success: true, moved };
@@ -34,7 +34,7 @@ export class Behaviours {
      * 2. ALERT - Stop and focus on target
      */
     static async alert(npc: EntityObject, target: EntityObject) {
-        console.log(`🚨 ${npc.alias} is on ALERT! Target: ${target.alias}`);
+        console.log(`🚨 ${npc.tag} is on ALERT! Target: ${target.tag}`);
         return { success: true, alerted: true };
     }
 
@@ -43,10 +43,10 @@ export class Behaviours {
      */
     static async chase(npc: EntityObject, target: EntityObject, map: Graph) {
         EntityService.moveToward(npc, target.x, target.y, map);
-        console.log(`⚔️ ${npc.alias} chasing ${target.alias} at (${npc.x}, ${npc.y})`);
+        console.log(`⚔️ ${npc.tag} chasing ${target.tag} at (${npc.x}, ${npc.y})`);
 
         if (EntityService.isAt(npc, target.x, target.y)) {
-            console.log(`💀 ${npc.alias} caught ${target.alias}!`);
+            console.log(`💀 ${npc.tag} caught ${target.tag}!`);
             return { success: true, caught: true };
         }
 
@@ -58,7 +58,7 @@ export class Behaviours {
      */
     static async moveTo(npc: EntityObject, targetX: number, targetY: number, map: Graph) {
         EntityService.moveToward(npc, targetX, targetY, map);
-        console.log(`🗺️ ${npc.alias} moving to (${npc.x}, ${npc.y})`);
+        console.log(`🗺️ ${npc.tag} moving to (${npc.x}, ${npc.y})`);
 
         const arrived = EntityService.isAt(npc, targetX, targetY);
         return { success: true, arrived };
@@ -69,7 +69,7 @@ export class Behaviours {
      */
     static async flee(npc: EntityObject, threat: EntityObject, map: Graph) {
         EntityService.moveAwayFrom(npc, threat.x, threat.y, map);
-        console.log(`🏃 ${npc.alias} fleeing from (${npc.x}, ${npc.y})`);
+        console.log(`🏃 ${npc.tag} fleeing from (${npc.x}, ${npc.y})`);
         return { success: true, fled: true };
     }
 
@@ -78,7 +78,7 @@ export class Behaviours {
      */
     static async investigate(npc: EntityObject, locX: number, locY: number, map: Graph) {
         if (EntityService.isNear(npc, locX, locY, 1)) {
-            console.log(`✓ ${npc.alias} completed investigation`);
+            console.log(`✓ ${npc.tag} completed investigation`);
             return { success: true, investigated: true };
         }
 
@@ -91,17 +91,17 @@ export class Behaviours {
      */
     static async attack(npc: EntityObject, target: EntityObject, combatService: CombatService) {
         try {
-            const result = combatService.executeAttack(npc.object_id, target.object_id);
+            const result = combatService.executeAttack(npc.id, target.id);
 
             if (result) {
-                console.log(`💥 ${npc.alias} hits ${target.alias} for ${result.damageDealt} damage!`);
+                console.log(`💥 ${npc.tag} hits ${target.tag} for ${result.damageDealt} damage!`);
                 return { success: true, hit: true, damage: result.damageDealt };
             } else {
-                console.log(`❌ ${npc.alias} misses ${target.alias}!`);
+                console.log(`❌ ${npc.tag} misses ${target.tag}!`);
                 return { success: true, hit: false, damage: 0 };
             }
         } catch (err) {
-            console.log(`⚠️ ${npc.alias} cannot attack: ${err}`);
+            console.log(`⚠️ ${npc.tag} cannot attack: ${err}`);
             return { success: false, error: String(err) };
         }
     }
@@ -110,14 +110,14 @@ export class Behaviours {
      * 8. REST - One healing tick
      */
     static async rest(npc: EntityObject, combatService: CombatService, healAmount: number = 10) {
-        console.log(`😴 ${npc.alias} is resting...`);
+        console.log(`😴 ${npc.tag} is resting...`);
 
         try {
-            const healed = combatService.applyHealing(npc.object_id, healAmount);
-            console.log(`✓ ${npc.alias} recovered ${healed} HP`);
+            const healed = combatService.applyHealing(npc.id, healAmount);
+            console.log(`✓ ${npc.tag} recovered ${healed} HP`);
             return { success: true, healed, currentHp: npc.hit_points };
         } catch (err) {
-            console.log(`⚠️ ${npc.alias} rest failed: ${err}`);
+            console.log(`⚠️ ${npc.tag} rest failed: ${err}`);
             return { success: false, error: String(err) };
         }
     }
@@ -153,12 +153,12 @@ export class Behaviours {
         );
 
         if (distFromBase > maxRange) {
-            console.log(`🛡️ ${npc.alias} returning to base`);
+            console.log(`🛡️ ${npc.tag} returning to base`);
             EntityService.moveToward(npc, baseX, baseY, map);
             return { success: true, returning: true };
         }
 
-        console.log(`🛡️ ${npc.alias} defending area`);
+        console.log(`🛡️ ${npc.tag} defending area`);
         return { success: true, defending: true };
     }
 
@@ -167,7 +167,7 @@ export class Behaviours {
      */
     static async returnToBase(npc: EntityObject, baseX: number, baseY: number, map: Graph) {
         EntityService.moveToward(npc, baseX, baseY, map);
-        console.log(`🏠 ${npc.alias} returning to base (${npc.x}, ${npc.y})`);
+        console.log(`🏠 ${npc.tag} returning to base (${npc.x}, ${npc.y})`);
 
         const arrived = EntityService.isAt(npc, baseX, baseY);
         return { success: true, arrived };
@@ -178,11 +178,11 @@ export class Behaviours {
      */
     static async waitFor(npc: EntityObject, condition: () => boolean) {
         if (condition()) {
-            console.log(`✓ ${npc.alias} condition met`);
+            console.log(`✓ ${npc.tag} condition met`);
             return { success: true, conditionMet: true };
         }
 
-        console.log(`⏳ ${npc.alias} waiting...`);
+        console.log(`⏳ ${npc.tag} waiting...`);
         return { success: true, waiting: true };
     }
 
@@ -190,7 +190,7 @@ export class Behaviours {
      * 13. CALLFORHELP - Emit event to alert nearby allies
      */
     static async callForHelp(npc: EntityObject, threatType: string = "unknown") {
-        console.log(`📢 ${npc.alias} calling for help! Threat: ${threatType}`);
+        console.log(`📢 ${npc.tag} calling for help! Threat: ${threatType}`);
 
         const bus = ActionEventBus.getInstance();
         bus.emit(`npc.${npc.id}.called_for_help`, {
@@ -198,7 +198,7 @@ export class Behaviours {
             npcId: npc.id,
             actionType: 'call_for_help',
             timestamp: Date.now(),
-            data: { caller: npc.alias, threat: threatType, position: { x: npc.x, y: npc.y } }
+            data: { caller: npc.tag, threat: threatType, position: { x: npc.x, y: npc.y } }
         });
 
         return { success: true, helpCalled: true };
@@ -216,7 +216,7 @@ export class Behaviours {
      * IDLE - Do nothing, just exist
      */
     static async idle(npc: EntityObject) {
-        console.log(`💤 ${npc.alias} is idle`);
+        console.log(`💤 ${npc.tag} is idle`);
         return { success: true, idle: true };
     }
 
@@ -229,7 +229,7 @@ export class Behaviours {
         const isCritical = hpPercent < hpThreshold;
 
         if (isCritical) {
-            console.log(`⚠️ ${npc.alias} assesses threat: CRITICAL HP (${hpPercent.toFixed(2)}%)`);
+            console.log(`⚠️ ${npc.tag} assesses threat: CRITICAL HP (${hpPercent.toFixed(2)}%)`);
             return true;
         }
 
@@ -264,7 +264,7 @@ export class Behaviours {
                 if (!hasWallObject) {
                     const moved = EntityService.move(npc, nextX, nextY, map);
                     if (moved) {
-                        console.log(`🚶 ${npc.alias} following wall, moved ${dir.name} to (${npc.x}, ${npc.y})`);
+                        console.log(`🚶 ${npc.tag} following wall, moved ${dir.name} to (${npc.x}, ${npc.y})`);
                         return { success: true, wallFollowing: true };
                     }
                 }
@@ -275,7 +275,7 @@ export class Behaviours {
         }
 
         // No valid move found
-        console.log(`🧱 ${npc.alias} stuck against wall at (${npc.x}, ${npc.y})`);
+        console.log(`🧱 ${npc.tag} stuck against wall at (${npc.x}, ${npc.y})`);
         return { success: true, wallFollowing: false };
     }
 
@@ -302,7 +302,7 @@ export class Behaviours {
                 if (!hasWallObject) {
                     const moved = EntityService.move(npc, nextX, nextY, map);
                     if (moved) {
-                        console.log(`🚶 ${npc.alias} hallway following at (${npc.x}, ${npc.y})`);
+                        console.log(`🚶 ${npc.tag} hallway following at (${npc.x}, ${npc.y})`);
                         return { success: true, moving: true };
                     }
                 }
@@ -336,7 +336,7 @@ export class Behaviours {
             if (!hasWallObject) {
                 const moved = EntityService.move(npc, nextX, nextY, map);
                 if (moved) {
-                    console.log(`🏃 ${npc.alias} panicking, running ${dir.name} to (${npc.x}, ${npc.y})`);
+                    console.log(`🏃 ${npc.tag} panicking, running ${dir.name} to (${npc.x}, ${npc.y})`);
                     return { success: true, fled: true };
                 }
             }
@@ -345,7 +345,7 @@ export class Behaviours {
         }
 
         // Hit wall, try wall following
-        console.log(`🏃 ${npc.alias} hit wall while panicking, switching to wall follow`);
+        console.log(`🏃 ${npc.tag} hit wall while panicking, switching to wall follow`);
         return { success: true, fled: false };
     }
 }

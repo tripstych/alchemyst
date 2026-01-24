@@ -44,8 +44,8 @@ export class DamageApplier {
       throw new Error("Damage amount cannot be negative");
     }
 
-    if (!target.object_id) {
-      throw new Error("Target entity missing object_id");
+    if (!target.id) {
+      throw new Error("Target entity missing id");
     }
 
     const previousHp = target.hit_points;
@@ -72,12 +72,12 @@ export class DamageApplier {
     const isDead = currentHp === 0;
 
     // Record in damage history
-    this.recordDamage(target.object_id, amount, damageType, sourceId);
+    this.recordDamage(target.id, amount, damageType, sourceId);
 
     return {
       damageDealt: amount,
       damageType,
-      targetId: target.object_id,
+      targetId: target.id,
       targetPreviousHp: previousHp,
       targetCurrentHp: currentHp,
       isKilled: isDead,
@@ -120,8 +120,8 @@ export class DamageApplier {
    * Should be called after defeat state, when ready to remove from combat
    */
   killEntity(target: EntityObject, killInfo: { source: string; reason: string }): void {
-    if (!target.object_id) {
-      throw new Error("Target entity missing object_id");
+    if (!target.id) {
+      throw new Error("Target entity missing id");
     }
 
     target.setState("dead", {

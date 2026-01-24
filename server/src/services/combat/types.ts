@@ -19,8 +19,8 @@ export enum DamageType {
  * Entity A is engaged with Entity B (A is attacking B)
  */
 export interface Engagement {
-  attacker: string; // entity object_id
-  target: string;   // entity object_id
+  attacker: string; // entity id
+  target: string;   // entity id
 }
 
 /**

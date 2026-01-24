@@ -13,6 +13,16 @@ export class MyRoom extends Room<MyState> {
 
   onCreate (options: any) {
     
+console.log(`
+    _    _      _
+   / \\  | | ___| |__   ___  ___ ___  _   _ ___| |_ 
+  / A \\ | |/ __|  _ \\ / _ \\/ _ ' _ \\| | | / __| __|
+ / / \\ \\| | (__| | | |  __/ | | | | | |_| \\__ \\ |_ 
+/_/   \\_\\_|\\___|_| |_|\\___|_| |_| |_|\\__, |___/\\__|
+                                     |___/ 
+`);
+
+
     this.onMessage("type", (client, message) => {
       //
       // handle "type" message

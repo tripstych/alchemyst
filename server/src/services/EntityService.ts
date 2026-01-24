@@ -1,4 +1,6 @@
+import { CombatService } from "./combat";
 import { Graph } from "../schema/Graph";
+import { GameObject } from "../schema/GameObject";
 import { EntityObject } from "../schema/EntityObject";
 import { Random } from "./Random";
 import { GameConfig } from "../config/GameConfig";
@@ -80,6 +82,25 @@ export class EntityService {
 
             if (newCell.movement_cost >= MAX) {
                 console.log('🧱BLOCKED')
+                return false;
+            }
+            let enemy: EntityObject | null = null;
+            newCell.getObjects().forEach((gameObject:GameObject)=>{
+                if (gameObject instanceof EntityObject && gameObject.tag.indexOf('enemy')===0) {
+                    enemy = gameObject as EntityObject;
+                }
+            });
+
+            if (enemy) {
+                console.log(`⚔️ COMBAT ENGAGED: ${ent.tag} vs ${enemy.tag}`);
+                const combatService = new CombatService();
+                const result = combatService.registerAndAttack(ent, enemy);
+
+                if (result) {
+                    console.log(`💥 ${ent.tag} hits ${enemy.tag} for ${result.damageDealt} damage!`);
+                } else {
+                    console.log(`❌ ${ent.tag} misses ${enemy.tag}!`);
+                }
                 return false;
             }
 

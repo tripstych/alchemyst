@@ -1,12 +1,13 @@
+import _ from 'lodash';
 import { MapSchema } from "@colyseus/schema";
 import { Alchemy } from "./Alchemy";
-import { GameObject } from "./Graph";
+import { GameObject } from "./GameObject";
+import { Dictionary } from "./Dictionary";
 
 export class EntityObject extends GameObject {
 
     private _state: string = "idle";
     private _state_data: any;
-    object_id: string = "";
 
     tag: string = "entity";
 
@@ -19,9 +20,6 @@ export class EntityObject extends GameObject {
     }
 
     type: string = "";//player,enemy,npc
-
-    // TODO:  REDACT - Use new gameobject creation methods using lookup
-    alias: string = "";//player,enemy,npc
 
     $constructor_name:string = "";
 
@@ -75,19 +73,13 @@ export class EntityObject extends GameObject {
     disarmed: boolean = false;  // can't use weapon attacks
     blinded: boolean = false;  // reduced accuracy
 
-    constructor(tag: string,lookupKey?: string, data?: Object) {
-        super(tag,lookupKey);
+    constructor(tag: string,spriteLookup?: string, dictionaryLookup?: string) {
+        super(tag,spriteLookup,dictionaryLookup);
         this.equipment = new MapSchema<string>();
         const slots = ["head", "neck", "shoulders", "chest", "body", "waist", "leftarm", "rightarm", "hands", "leftring", "rightring", "feet", "mainhand", "offhand", "ranged", "ammo", "back", "quiver"]
         for (const slot of slots) {
             this.equipment.set(slot, '{}');
         }
-        this.tag = tag;
-        this.object_id = `${lookupKey}_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;
-
-        this.$constructor_name = this.constructor.name;
-
-        Object.assign(this,data);
     }
 
     toObject() {

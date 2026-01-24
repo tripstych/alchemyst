@@ -40,7 +40,9 @@ export class Dictionary {
         Dictionary.createDictionaryElement(value, key)
       ]));
 
-      console.log(`Loaded ${this.elements.size} dictionary elements`);
+      console.log("-".repeat(80));
+      console.log(`📖 Loaded ${this.elements.size} dictionary elements`);
+      console.log("=".repeat(80));
     } catch (error) {
       console.error('Failed to load dictionary:', error);
     }
@@ -52,8 +54,14 @@ export class Dictionary {
     return element;
   }
 
-  public find(query: any): DictionaryElement[] {
+  find(query: any): DictionaryElement[] {
+    return _.filter(Array.from(Dictionary.elements.values()), query);
+  }
+  static Find(query: any): DictionaryElement[] {
     return _.filter(Array.from(Dictionary.elements.values()), query);
   }
 
 }
+
+// Force instantiation on module load to trigger loadDictionary()
+Dictionary.instance;

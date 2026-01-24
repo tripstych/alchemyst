@@ -24,15 +24,24 @@ export class CombatService {
     this.damageApplier = new DamageApplier();
   }
 
+  registerAndAttack(attacker: EntityObject, defender: EntityObject) {
+    this.registerEntity(attacker);
+    this.registerEntity(defender);
+    this.engage(attacker.id, defender.id);
+
+    const result = this.executeAttack(attacker.id, defender.id);
+    return result;
+  }
+
   /**
    * Register an entity with the combat system
    * Must be called before any combat actions with the entity
    */
   registerEntity(entity: EntityObject): void {
-    if (!entity.object_id) {
-      throw new Error("Entity must have an object_id");
+    if (!entity.id) {
+      throw new Error("Entity must have an id");
     }
-    this.entities.set(entity.object_id, entity);
+    this.entities.set(entity.id, entity);
   }
 
   /**

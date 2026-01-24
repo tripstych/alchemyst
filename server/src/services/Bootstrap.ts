@@ -71,12 +71,15 @@ export class Bootstrap {
 
         EntityService.randomizeStats(player);
 
-        const guard = new EntityObject("guard","mon,troll@0")
+        const guard = new EntityObject("enemy_guard","mon,troll@0")
         EntityService.randomizeStats(guard);
 
 
+        const spear = new EntityObject("weapon_spear","weapon,spear@0","spear.n.01")
+
         // Spawn entities
         EntityService.spawn(player, state.map);
+
         EntityService.spawn(guard, state.map);
 
         const cell = state.map.get(player.x,player.y);
@@ -106,6 +109,7 @@ export class Bootstrap {
         const MELEE_RANGE = 1.5;
 
         const combatService = new CombatService();
+    
         combatService.registerEntity(player);
         combatService.registerEntity(guard);
 
@@ -136,8 +140,8 @@ export class Bootstrap {
         // State handlers: map state to behavior function
         const stateHandlers: Record<'combat' | 'chase' | 'patrol' | 'flee', () => Promise<void>> = {
             combat: async () => {
-                if (!combatService.areFighting(guard.object_id, player.object_id)) {
-                    combatService.engage(guard.object_id, player.object_id);
+                if (!combatService.areFighting(guard.id, player.id)) {
+                    combatService.engage(guard.id, player.id);
                     console.log(`🔥 Guard engaged in combat!`);
                 }
                 await Behaviours.attack(guard, player, combatService);
@@ -175,7 +179,7 @@ export class Bootstrap {
         // Run state machine in continuous loop
         const runLoop = () => {
             executeBehavior().then(() => {
-                // setTimeout(runLoop, 500);
+                setTimeout(runLoop, 500);
             });
         };
         runLoop();

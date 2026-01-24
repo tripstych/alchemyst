@@ -1,8 +1,75 @@
 import { Schema, MapSchema, type } from "@colyseus/schema";
 import md5 from 'md5';
 import { Dictionary, DictionaryElement } from "./Dictionary";
+import { uniqueId } from "lodash";
+import { Random } from "../services/Random";
+
+import { Needle, Cell, SpriteDB } from "./Graph";
+
+/**
+ * GameObject - A unified representation for both terrain and game objects on the map.
+ * GameObjects are placed in Cells and use a sprite lookup pattern for rendering.
+ * Eliminated the artificial split between terrain tiles and game objects - everything is a GameObject.
+ */
+export class GameObject extends Schema {
+    /** Unique identifier generated from timestamp hash */
+    @type("string") id: string = "";
+    /** Display name for the game object */
+    @type("string") name: string = "";
+    /** Sprite lookup pattern: "pattern1,pattern2@index" - patterns are comma-separated, @index specifies exact sprite.
+     *  Without @index, a random matching sprite is selected from SpriteDB */
+    @type("string") lookup: string = "";
+    /** Fixed sprite path - set once on first resolution, never changes */
+    @type("string") spritePath: string = "";
+    /** Custom data object for storing additional properties */
+    @type("string") tag: string = "";
+    data: object = {};
+
+    /**
+     * Creates a new GameObject
+     * @param {string} [name] - Display name for the game object
+     * @param {string} [lookup] - Sprite lookup pattern for sprite resolution
+     * @param {object} [data] - Custom data object for storing additional properties
+     */
+    constructor(name?: string, lookup?: string, data?: object) {
+        super();
+        // Generate truly unique ID: timestamp + random value to prevent collisions
+        this.id = "gameobject_"+md5(uniqueId());
+        this.name = name || "";
+        this.lookup = lookup || "";
+        this.data = data || {};
+        if (!name) {
+            console.warn("GameObject has no name");
+            console.trace();
+        }
+
+        if (lookup) {
+            const afterat = lookup.replace(/.*\@/,'');
+            const go = lookup.replace(/\@.*/,'');
+            const matches = Needle.needle(go.split(','), SpriteDB.spriteDb.keys());
+            const at = /^\d+$/.test(afterat) ? parseInt(afterat) : new Random().integer(0, (matches?.length || 1) - 1);
+
+            // Get the sprite ID and resolve to actual sprite
+            const spriteId = matches[at];
+            const sprite = SpriteDB.spriteDb.get(spriteId);
+
+            if (sprite) {
+                // Store the fixed sprite path on the GameObject
+                this.spritePath = sprite.tile_path;
+                if (!Cell.gotPaths.includes(this.spritePath)) {
+                    console.log(`got spritePath ${sprite.tile_path} for ${this.id} `);
+                    Cell.gotPaths.push(this.spritePath);
+                    console.log(this.spritePath);
+                }
+            }
+        }
 
 
+    }
+}
+
+
+/*
 export class GameObject extends Schema {
     id: string = "";
     // token is often translated into type
@@ -94,3 +161,4 @@ export class GameObject extends Schema {
 }
 
 export class __ extends GameObject { }
+*/

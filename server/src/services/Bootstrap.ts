@@ -1,12 +1,21 @@
+import { GameConfig as Config } from "../config/GameConfig";
+
+// (()=>{
+//     const c=Config;const s=process.stdout.write; const _c=console;
+//     const _log = _c.log; _c.log = function(...d): any {
+//     if (c.DEBUG===true) { s(d.toString()); s("\n"); }
+// }})();
+
 // import { MyRoom } from "../rooms/MyRoom";
 import { DungeonHelper as dh } from "./DungeonHelper";
 import { EntityObject } from "../schema/EntityObject";
 import { EntityService } from "../services/EntityService";
 import { MyState } from "../schema/MyState";
-import { Tile, TileGrid } from "../schema/TileGrid";
+import { Graph } from "../schema/Graph";
 import { Action, ActionState, Condition, ActionEventBus } from "./Action";
 import { Behaviours } from "./Behaviours";
 import { CombatService, DamageType } from "./combat";
+import { GameObject } from "../schema/GameObject";
 
 class ActionCycle {
     private actions: Action[];
@@ -45,146 +54,130 @@ export class Bootstrap {
     build(state:MyState) {
         console.log(" 🎶 🥾  🎶 🥾  🎶 🥾  🎶 🥾  🎶 🥾  🎶 🥾 🎶 🥾 ");
         console.log("✨ AUTO_RESTORE ENABLED - Player HP restored when < 1");
+        console.log("📊 Using Graph-based map system");
         /* -----------------------------------------*/
-        console.log("Initialized: state.map = new TileGrid(32,32)")
-        state.map = new TileGrid(64,64);
-        console.log("Initialized: state.viewMap = new TileGrid(16,16)")
-        state.viewMap = new TileGrid(17,17);
+        console.log("Initialized: state.map = new Graph(64,64)")
+        state.map = new Graph(64, 64);
+        console.log("Initialized: state.viewMap = new Graph(17,17)")
+        state.viewMap = new Graph(17, 17);
+        // Initialize dungeon layout with walls and floors
+        // EVERY cell should contain an object
+        dh.drawRect(state.map, 0, 0, 63, 63, "wall", "wall", 0);
 
-        const player = new EntityObject("player");
+        dh.drawRect(state.map, 4, 4, 30, 30, "wall", "floor", 1);
+
+        const player = new EntityObject("player","human,player,m@0");
         EntityService.setPlayer(player);
 
         EntityService.randomizeStats(player);
 
-        const guard = new EntityObject("guard")
+        const guard = new EntityObject("guard","mon,troll@0")
         EntityService.randomizeStats(guard);
 
-        dh.drawRect(state.map, 0,0, 31, 31, "wall", "wall", 0 );
 
-
-        dh.drawRect(state.map, 4,4, 30, 30, "wall", "floor", 1 ); // 18-4
-
+        // Spawn entities
         EntityService.spawn(player, state.map);
         EntityService.spawn(guard, state.map);
 
+        const cell = state.map.get(player.x,player.y);
+
+        const paths=[];
 
         // Initialize guard NPC behavior action queue
         Action.setDefaultMinDuration(200);
         this.setupGuardBehavior(guard, player, state.map);
-        this.startCycle(state,player);
+        this.startCycle(state, player);
         return player;
     }
 
-    startCycle(state:MyState,player:EntityObject) {
-        setInterval(()=>{
-            TileGrid.copyView(state.map, state.viewMap, player.x, player.y);
-        },100);
+    startCycle(state: MyState, player: EntityObject) {
+        setInterval(() => {
+            Graph.createView(state.map as Graph, state.viewMap as Graph, player.x, player.y);
+        }, 100);
     }
 
     /**
-     * Set up action queue for guard NPC with patrol, alert, and chase behaviors
-     * Uses reusable Behaviours class for game logic
-     * Implements actual combat using CombatService when in melee range
+     * Set up guard NPC with state-based combat behavior
+     * Uses Behaviours service for clean, reusable logic
      */
-    private setupGuardBehavior(guard: EntityObject, player: EntityObject, map: TileGrid) {
+    private setupGuardBehavior(guard: EntityObject, player: EntityObject, map: Graph) {
         console.log(`🛡️  setupGuardBehavior called`);
         const DETECTION_RANGE = 5;
-        const MELEE_RANGE = 1.5; // Adjacent tiles (diagonal counts)
+        const MELEE_RANGE = 1.5;
 
-        // Initialize combat service
         const combatService = new CombatService();
         combatService.registerEntity(player);
         combatService.registerEntity(guard);
 
-        const A = map.getFreeTile();
-        const B = map.getFreeTile();
-        const C = map.getFreeTile();
-        const waypoints = [
-            { x:A.x, y:A.y },
-            { x:B.x, y:B.y },
-            { x:C.x, y:C.y }
-        ];
-
+        // Patrol waypoints - find random free cells for patrol
+        const waypoints = [map.getFreeCell(),map.getFreeCell(),map.getFreeCell(),map.getFreeCell()];
         let currentWaypointIndex = 0;
+        let fleeing = false;
 
-        // Single unified action that handles patrol, detect, chase, and combat
-        const guardBehaviorAction = new Action({
-            type: 'guard_behavior',
-            npcId: 'guard_01',
-            handler: async (ctx) => {
-                const dist = EntityService.distance(guard, player);
-
-                // Adjacent - engage in melee combat
-                if (dist <= MELEE_RANGE) {
-                    console.log(`⚔️  Guard in melee range! Distance: ${dist.toFixed(1)}`);
-
-                    // Engage if not already fighting
-                    if (!combatService.areFighting(guard.object_id, player.object_id)) {
-                        combatService.engage(guard.object_id, player.object_id);
-                        console.log(`🔥 Guard engaged player in combat!`);
-                    }
-
-                    // Execute attack
-                    const attackResult = combatService.executeAttack(
-                        guard.object_id,
-                        player.object_id,
-                        DamageType.PHYSICAL
-                    );
-
-                    if (attackResult) {
-                        console.log(`💥 Guard hit! Dealt ${attackResult.damageDealt} damage. Player HP: ${attackResult.targetCurrentHp}/${player.max_points}`);
-                        if (attackResult.isDefeated) {
-                            console.log(`💀 Player defeated!`);
-                        }
-                    } else {
-                        console.log(`❌ Guard missed!`);
-                    }
-
-                    return { state: 'combat', distance: dist };
-                }
-
-                // Player detected - chase
-                if (dist < DETECTION_RANGE) {
-                    console.log(`🏃 Guard chasing player! Distance: ${dist.toFixed(1)}`);
-                    console.log(`   Guard pos: (${guard.x},${guard.y}), Player pos: (${player.x},${player.y})`);
-                    const moved = EntityService.moveToward(guard, player.x, player.y, map);
-                    if (moved) {
-                        console.log(`✅ Guard moved to (${guard.x}, ${guard.y})`);
-                    } else {
-                        console.log(`⛔ Guard blocked, cannot move toward player`);
-                    }
-                    return { state: 'chasing', distance: dist };
-                }
-
-                // Out of range - patrol
-                console.log(`🚶 Guard patrolling. No player detected (dist: ${dist.toFixed(1)})`);
-
-                const waypoint = waypoints[currentWaypointIndex];
-                const atWaypoint = EntityService.isAt(guard, waypoint.x, waypoint.y);
-
-                if (atWaypoint) {
-                    // Move to next waypoint
-                    currentWaypointIndex = (currentWaypointIndex + 1) % waypoints.length;
-                    console.log(`✅ Reached waypoint, moving to next (${waypoints[currentWaypointIndex].x}, ${waypoints[currentWaypointIndex].y})`);
-                }
-
-                // Move one step toward current waypoint
-                const moved = EntityService.moveToward(guard, waypoint.x, waypoint.y, map);
-                if (moved) {
-                    console.log(`⬜ Guard patrolling, moved to (${guard.x}, ${guard.y})`);
-                }
-
-                return { state: 'patrol', distance: dist };
+        // Determine what state the guard should be in
+        const getState = (): 'combat' | 'chase' | 'patrol' | 'flee' => {
+            // Threat check takes priority
+            if (Behaviours.assessThreat(guard, [player], 0.3)) {
+                fleeing = true;
+                return 'flee';
             }
-        });
 
-        // Run the behavior action in a continuous loop
-        const runBehavior = () => {
-            guardBehaviorAction.reset().whenCompleted(() => {
-                setTimeout(() => runBehavior(), 100);
-            });
-            guardBehaviorAction.start();
+            // If was fleeing but threat passed, stop fleeing
+            if (fleeing) {
+                fleeing = false;
+            }
+
+            const dist = EntityService.distance(guard, player);
+            if (dist <= MELEE_RANGE) return 'combat';
+            if (dist < DETECTION_RANGE) return 'chase';
+            return 'patrol';
         };
-        runBehavior();
+
+        // State handlers: map state to behavior function
+        const stateHandlers: Record<'combat' | 'chase' | 'patrol' | 'flee', () => Promise<void>> = {
+            combat: async () => {
+                if (!combatService.areFighting(guard.object_id, player.object_id)) {
+                    combatService.engage(guard.object_id, player.object_id);
+                    console.log(`🔥 Guard engaged in combat!`);
+                }
+                await Behaviours.attack(guard, player, combatService);
+            },
+
+            chase: async () => {
+                await Behaviours.chase(guard, player, map);
+            },
+
+            patrol: async () => {
+                const waypoint = waypoints[currentWaypointIndex];
+                const arrived = await Behaviours.moveTo(guard, waypoint.x, waypoint.y, map);
+                if (arrived.arrived) {
+                    currentWaypointIndex = (currentWaypointIndex + 1) % waypoints.length;
+                }
+            },
+
+            flee: async () => {
+                // Panic run first, chain to wall follow if blocked
+                const panicResult = await Behaviours.panicRun(guard, map);
+
+                if (!panicResult.fled) {
+                    // Hit wall, switch to wall following
+                    await Behaviours.followWall(guard, map);
+                }
+            }
+        };
+
+        // State machine: execute behavior based on current state
+        const executeBehavior = async () => {
+            const state = getState();
+            await stateHandlers[state]();
+        };
+
+        // Run state machine in continuous loop
+        const runLoop = () => {
+            executeBehavior().then(() => {
+                // setTimeout(runLoop, 500);
+            });
+        };
+        runLoop();
     }
 }

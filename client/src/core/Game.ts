@@ -3,7 +3,7 @@ import type { GameState } from '../types';
 import { COLORS } from '../config/constants';
 import { logger, LogLevel } from '../utils/logger';
 import { AssetLoader } from '../utils/assetLoader';
-import { TileRenderer } from '../renderer/TileRenderer';
+import { CellRenderer } from '../renderer/CellRenderer';
 import { NetworkManager } from '../network/NetworkManager';
 import { InputManager } from '../input/InputManager';
 
@@ -12,7 +12,7 @@ export class Game {
   private assetLoader: AssetLoader;
   private networkManager: NetworkManager;
   private inputManager: InputManager;
-  private tileRenderer: TileRenderer | null = null;
+  private cellRenderer: CellRenderer | null = null;
   private isInitialized: boolean = false;
   private isRunning: boolean = false;
 
@@ -114,7 +114,7 @@ export class Game {
     const container = new Container();
     this.app.stage.addChild(container);
 
-    this.tileRenderer = new TileRenderer(
+    this.cellRenderer = new CellRenderer(
       container,
       this.assetLoader.getTexturePackData(),
       this.assetLoader.getBaseTexture()
@@ -124,7 +124,7 @@ export class Game {
   }
 
   private async showLoaderScreen(): Promise<void> {
-    if (!this.tileRenderer) {
+    if (!this.cellRenderer) {
       throw new Error('Tile renderer not initialized');
     }
 
@@ -139,17 +139,18 @@ export class Game {
       return;
     }
 
-    // Create random tiles for loader
-    const loaderTiles = [];
+    // Create random Cells for loader
+    const loaderCells = [];
     const loaderWidth = 20;
     const loaderHeight = 15;
     
     for (let y = 0; y < loaderHeight; y++) {
       for (let x = 0; x < loaderWidth; x++) {
         const randomTileId = availableTileIds[Math.floor(Math.random() * availableTileIds.length)];
-        loaderTiles.push({
+        loaderCells.push({
           x,
           y,
+          tags: 'floor',
           types: ['floor'],
           tile_ids: [randomTileId],
           movementCost: 1
@@ -158,13 +159,13 @@ export class Game {
     }
 
     // Render the loader tiles
-    this.tileRenderer.renderTiles(loaderTiles);
+    this.cellRenderer.renderTiles(loaderCells);
 
     // Wait 250ms
     await new Promise(resolve => setTimeout(resolve, 250));
 
     // Clear the loader screen
-    this.tileRenderer.clearTiles();
+    this.cellRenderer.clearTiles();
 
     logger.info('Loader screen completed');
   }
@@ -207,26 +208,32 @@ export class Game {
     
     logger.info('Game state changed:', {
       hasViewMap: !!gameState.viewMap,
-      tileCount: gameState.viewMap?.tiles?.length || 0
+      cellCount: gameState.viewMap?.tiles?.length || 0
     });
     
-    if (gameState.viewMap && this.tileRenderer) {
-      // Debug a few sample tiles
-      if (gameState.viewMap.tiles.length > 0) {
-        const sampleTiles = gameState.viewMap.tiles.slice(0, 3);
-        logger.debug('Sample tiles:', sampleTiles.map(tile => ({
-          x: tile.x,
-          y: tile.y,
-          types: tile.types,
-          tile_ids: tile.tile_ids,
-          hasTileId: tile.tile_ids && tile.tile_ids.length > 0
+    if (gameState.viewMap && this.cellRenderer) {
+      // Handle both ViewMap (with Tile objects) and Graph (with Cell objects)
+      let tiles: any[] = [];
+      
+      if ('tiles' in gameState.viewMap && Array.isArray(gameState.viewMap.tiles)) {
+        tiles = gameState.viewMap.tiles;
+      }
+      
+      if (tiles.length > 0) {
+        // Debug a few sample tiles
+        const sampleCells = tiles.slice(0, 3);
+        logger.debug('Sample cells:', sampleCells.map(cell => ({
+          x: cell.x,
+          y: cell.y,
+          types: cell.types || (cell.tag ? [cell.tag] : []),
+          cell_ids: cell.tile_ids || (cell.spritePaths ? cell.spritePaths.split(';') : []),
+          hasCellId: (cell.tile_ids && cell.tile_ids.length > 0) || (cell.spritePaths && cell.spritePaths.length > 0)
         })));
       }
 
-      // console.log(gameState.viewMap.tiles,'width?')
-      
-      this.tileRenderer.renderTiles(gameState.viewMap.tiles);
-      logger.info(`Rendered ${gameState.viewMap.tiles.length} tiles`);
+      // Render tiles (converted from Graph cells if necessary)
+      this.cellRenderer.renderTiles(tiles);
+      logger.info(`Rendered ${tiles.length} tiles`);
     } else {
       logger.warn('No viewMap or tileRenderer available for rendering');
     }
@@ -284,7 +291,7 @@ export class Game {
       this.app = null;
     }
     
-    this.tileRenderer = null;
+    this.cellRenderer = null;
     this.isInitialized = false;
     
     logger.info('Game destroyed');

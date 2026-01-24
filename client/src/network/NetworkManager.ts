@@ -102,10 +102,10 @@ export class NetworkManager extends EventTarget {
         logger.info('viewMap found! Setting up listener...');
         
         // Skip individual tile listeners - just use the viewMap listener above
-        logger.debug('Skipping tiles collection listeners - using viewMap onChange');
+        logger.debug('Skipping cells collection listeners - using viewMap onChange');
         
-        // Skip individual tile listeners too - they don't work properly
-        logger.debug('Skipping individual tile listeners');
+        // Skip individual cell listeners too - they don't work properly
+        logger.debug('Skipping individual cell listeners');
         
         // Trigger initial state change since we have the viewMap now
         this.handleStateChange();
@@ -130,26 +130,25 @@ export class NetworkManager extends EventTarget {
       hasViewMap: !!gameState.viewMap,
       viewMapWidth: gameState.viewMap?.width,
       viewMapHeight: gameState.viewMap?.height,
-      tileCount: gameState.viewMap?.tiles?.length
+      cellCount: gameState.viewMap?.tiles?.length
     });
     
     this.dispatchEvent(new CustomEvent('state-changed', { detail: gameState }));
   }
 
   private extractGameState(state: any): GameState {
-    window.viewMap = state.viewMap;
-
+    (window as any).viewMap = state.viewMap;
     return {
       viewMap: state.viewMap ? {
         width: state.viewMap.width,
         height: state.viewMap.height,
-        tiles: Array.from(state.viewMap.tiles).map((tile: any) => ({
-          x: tile.x,
-          y: tile.y,
-          tags: tile.tags,
-          types: Array.from(tile.tile_tokens),
-          tile_ids: Array.from(tile.tile_ids),
-          movementCost: tile.movementCost
+        tiles: Array.from(state.viewMap.tiles).map((cell: any) => ({
+          x: cell.x,
+          y: cell.y,
+          tags: cell.tag,
+          types: cell.tag ? [cell.tag] : [],
+          tile_ids: cell.spritePaths ? cell.spritePaths.split(';').filter((path: string) => path.length > 0) : [],
+          movementCost: cell.movement_cost
         }))
       } : undefined
     };

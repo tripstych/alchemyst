@@ -1,9 +1,10 @@
 
 > my-app@1.0.0 start
-> tsx watch src/index.ts run
+> tsx watch src/index.ts
 
-[dotenv@17.2.3] injecting env (1) from .env.development -- tip: 🔐 prevent committing .env to code: https://dotenvx.com/precommit
+[dotenv@17.2.3] injecting env (1) from .env.development -- tip: 📡 add observability to secrets: https://dotenvx.com/ops
 ✅ .env.development loaded.
+SpriteDB loaded with 2536 sprites
 ✅ Express initialized
 
        ___      _
@@ -22,203 +23,220 @@
 
 ⚔️  Listening on http://localhost:2567
  🎶 🥾  🎶 🥾  🎶 🥾  🎶 🥾  🎶 🥾  🎶 🥾 🎶 🥾 
-Initialized: state.map = new TileGrid(32,32)
-Initialized: state.viewMap = new TileGrid(16,16)
-Tile.addObjectId this.tags='[object Map]'
-Tile.addObjectId this.tags='[object Map]'
+✨ AUTO_RESTORE ENABLED - Player HP restored when < 1
+📊 Using Graph-based map system
+Initialized: state.map = new Graph(64,64)
+Initialized: state.viewMap = new Graph(17,17)
 🛡️  setupGuardBehavior called
-🔄 ActionCycle.start() - 3 actions
-Moving to waypoint 1: (6, 29)
-🛑 Player out of range (15.0). Disengaging.
-Moving to waypoint 2: (5, 27)
-Moving to waypoint 3: (19, 5)
-Moving to waypoint 1: (6, 29)
-🚨 Guard detected player at distance 9.4!
-🚨 Guard detected player at distance 9.4!
-🚨 Guard detected player at distance 9.4!
-🚨 Guard detected player at distance 9.4!
-🚨 Guard detected player at distance 9.4!
-🚨 Guard detected player at distance 9.4!
-🚨 Guard detected player at distance 9.4!
-🚨 Guard detected player at distance 9.4!
-🚨 Guard detected player at distance 9.4!
-🚨 Guard detected player at distance 9.4!
-🚨 Guard detected player at distance 9.4!
-🚨 Guard detected player at distance 9.4!
-🚨 Guard detected player at distance 9.4!
-🚨 Guard detected player at distance 9.4!
-🚨 Guard detected player at distance 9.4!
-🚨 Guard detected player at distance 9.4!
-🚨 Guard detected player at distance 9.4!
-🚨 Guard detected player at distance 9.4!
-🚨 Guard detected player at distance 9.4!
-🚨 Guard detected player at distance 9.4!
-🚨 Guard detected player at distance 9.4!
-🚨 Guard detected player at distance 9.4!
-🚨 Guard detected player at distance 9.4!
-🚨 Guard detected player at distance 9.4!
-🚨 Guard detected player at distance 9.4!
-🚨 Guard detected player at distance 9.4!
-🚨 Guard detected player at distance 9.4!
-🚨 Guard detected player at distance 9.4!
-🚨 Guard detected player at distance 9.4!
-🚨 Guard detected player at distance 9.4!
-🚨 Guard detected player at distance 9.4!
-🚨 Guard detected player at distance 9.4!
-🚨 Guard detected player at distance 9.4!
-🚨 Guard detected player at distance 9.4!
-🚨 Guard detected player at distance 9.4!
-🚨 Guard detected player at distance 9.4!
-🚨 Guard detected player at distance 9.4!
-🚨 Guard detected player at distance 9.4!
-🚨 Guard detected player at distance 9.4!
-🚨 Guard detected player at distance 9.4!
-🚨 Guard detected player at distance 9.4!
-🚨 Guard detected player at distance 9.4!
-🚨 Guard detected player at distance 9.4!
-🚨 Guard detected player at distance 9.4!
-🚨 Guard detected player at distance 9.4!
-🚨 Guard detected player at distance 9.4!
-🚨 Guard detected player at distance 9.4!
-🚨 Guard detected player at distance 9.4!
-🚨 Guard detected player at distance 9.4!
-🚨 Guard detected player at distance 9.4!
-🚨 Guard detected player at distance 9.4!
-🚨 Guard detected player at distance 9.4!
-🚨 Guard detected player at distance 9.4!
-🚨 Guard detected player at distance 9.4!
-🚨 Guard detected player at distance 9.4!
-🚨 Guard detected player at distance 9.4!
-🚨 Guard detected player at distance 9.4!
-🚨 Guard detected player at distance 9.4!
-🚨 Guard detected player at distance 9.4!
-🚨 Guard detected player at distance 9.4!
-🚨 Guard detected player at distance 9.4!
-🚨 Guard detected player at distance 9.4!
-🚨 Guard detected player at distance 9.4!
-🚨 Guard detected player at distance 9.4!
-🚨 Guard detected player at distance 9.4!
-🚨 Guard detected player at distance 9.4!
-🚨 Guard detected player at distance 9.4!
-🚨 Guard detected player at distance 9.4!
-🚨 Guard detected player at distance 9.4!
-🚨 Guard detected player at distance 9.4!
-🚨 Guard detected player at distance 9.4!
-🚨 Guard detected player at distance 9.4!
-🚨 Guard detected player at distance 9.4!
-🚨 Guard detected player at distance 9.4!
-🚨 Guard detected player at distance 9.4!
-🚨 Guard detected player at distance 9.4!
-🚨 Guard detected player at distance 9.4!
-🚨 Guard detected player at distance 9.4!
-🚨 Guard detected player at distance 9.4!
-🚨 Guard detected player at distance 9.4!
-🚨 Guard detected player at distance 9.4!
-🚨 Guard detected player at distance 9.4!
-🚨 Guard detected player at distance 9.4!
-🚨 Guard detected player at distance 9.4!
-🚨 Guard detected player at distance 9.4!
-🚨 Guard detected player at distance 9.4!
-🚨 Guard detected player at distance 9.4!
-🚨 Guard detected player at distance 9.4!
-🚨 Guard detected player at distance 9.4!
-🚨 Guard detected player at distance 9.4!
-🚨 Guard detected player at distance 7.8!
-🚨 Guard detected player at distance 6.4!
-🚨 Guard detected player at distance 5.4!
-🚨 Guard detected player at distance 5.1!
-🚨 Guard detected player at distance 5.1!
-🚨 Guard detected player at distance 7.1!
-🚨 Guard detected player at distance 9.1!
-Moving to waypoint 3: (19, 5)
-Moving to waypoint 1: (6, 29)
-Moving to waypoint 2: (5, 27)
-Moving to waypoint 3: (19, 5)
-Moving to waypoint 1: (6, 29)
-Moving to waypoint 2: (5, 27)
-Moving to waypoint 3: (19, 5)
-Moving to waypoint 1: (6, 29)
-Moving to waypoint 2: (5, 27)
-Moving to waypoint 3: (19, 5)
-Moving to waypoint 1: (6, 29)
-Moving to waypoint 2: (5, 27)
-Moving to waypoint 3: (19, 5)
-Moving to waypoint 1: (6, 29)
-Moving to waypoint 2: (5, 27)
-Moving to waypoint 3: (19, 5)
-Moving to waypoint 1: (6, 29)
-Moving to waypoint 2: (5, 27)
-Moving to waypoint 3: (19, 5)
-Moving to waypoint 1: (6, 29)
-Moving to waypoint 2: (5, 27)
-Moving to waypoint 3: (19, 5)
-Moving to waypoint 1: (6, 29)
-Moving to waypoint 2: (5, 27)
-Moving to waypoint 3: (19, 5)
-Moving to waypoint 1: (6, 29)
-Moving to waypoint 2: (5, 27)
-Moving to waypoint 3: (19, 5)
-Moving to waypoint 1: (6, 29)
-Moving to waypoint 2: (5, 27)
-Moving to waypoint 3: (19, 5)
-Moving to waypoint 1: (6, 29)
-Moving to waypoint 2: (5, 27)
-Moving to waypoint 3: (19, 5)
-Moving to waypoint 1: (6, 29)
-Moving to waypoint 2: (5, 27)
-Moving to waypoint 3: (19, 5)
-Moving to waypoint 1: (6, 29)
-Moving to waypoint 2: (5, 27)
-Moving to waypoint 3: (19, 5)
-Moving to waypoint 1: (6, 29)
-Moving to waypoint 2: (5, 27)
-Moving to waypoint 3: (19, 5)
-Moving to waypoint 1: (6, 29)
-Moving to waypoint 2: (5, 27)
-Moving to waypoint 3: (19, 5)
-Moving to waypoint 1: (6, 29)
-Moving to waypoint 2: (5, 27)
-Moving to waypoint 3: (19, 5)
-Moving to waypoint 1: (6, 29)
-Moving to waypoint 2: (5, 27)
-Moving to waypoint 3: (19, 5)
-Moving to waypoint 1: (6, 29)
-Moving to waypoint 2: (5, 27)
-Moving to waypoint 3: (19, 5)
-Moving to waypoint 1: (6, 29)
-Moving to waypoint 2: (5, 27)
-Moving to waypoint 3: (19, 5)
-Moving to waypoint 1: (6, 29)
-Moving to waypoint 2: (5, 27)
-Moving to waypoint 3: (19, 5)
-Moving to waypoint 1: (6, 29)
-Moving to waypoint 2: (5, 27)
-Moving to waypoint 3: (19, 5)
-Moving to waypoint 1: (6, 29)
-Moving to waypoint 2: (5, 27)
-Moving to waypoint 3: (19, 5)
-Moving to waypoint 1: (6, 29)
-Moving to waypoint 2: (5, 27)
-Moving to waypoint 3: (19, 5)
-Moving to waypoint 1: (6, 29)
-Moving to waypoint 2: (5, 27)
-Moving to waypoint 3: (19, 5)
-Moving to waypoint 1: (6, 29)
-Moving to waypoint 2: (5, 27)
-Moving to waypoint 3: (19, 5)
-Moving to waypoint 1: (6, 29)
-Moving to waypoint 2: (5, 27)
-Moving to waypoint 3: (19, 5)
-Moving to waypoint 1: (6, 29)
-Moving to waypoint 2: (5, 27)
-Moving to waypoint 3: (19, 5)
-Moving to waypoint 1: (6, 29)
-Moving to waypoint 2: (5, 27)
-Moving to waypoint 3: (19, 5)
-Moving to waypoint 1: (6, 29)
-6:52:25 AM [tsx] change in ./src\services\Bootstrap.ts Restarting...
-c[dotenv@17.2.3] injecting env (1) from .env.development -- tip: ✅ audit secrets and track compliance: https://dotenvx.com/ops
+currentCell.objects [Map Entries] {
+  [
+    'gameobject_a9e5e12d22dbcca71bd8623ed90a8662',
+    EntityObject {
+    id: [Getter/Setter],
+    name: [Getter/Setter],
+    lookup: [Getter/Setter],
+    spritePath: [Getter/Setter],
+    tag: [Getter/Setter],
+    data: {},
+    _state: 'idle',
+    object_id: 'mon,troll@0_1769259407978_0tbdbjo46',
+    type: '',
+    alias: '',
+    '$constructor_name': 'EntityObject',
+    class: [ 'warrior' ],
+    level: 1,
+    xp: 0,
+    burden: 60,
+    speed: 0,
+    strength: 0,
+    dexterity: 0,
+    constitution: 0,
+    intelligence: 0,
+    charisma: 0,
+    wisdom: 0,
+    equipment: MapSchema [Map] {
+      '$items': [Map],
+      '$indexes': [Map],
+      deletedItems: {}
+    },
+    inventory: MapSchema [Map] {
+      '$items': Map(0) {},
+      '$indexes': Map(0) {},
+      deletedItems: {}
+    },
+    hit_points: 25,
+    max_points: 25,
+    armor_class: 0,
+    main_weapon: '',
+    main_weapon_type: '',
+    initiative_bonus: 0,
+    main_weapon_damage: 0,
+    main_weapon_attack_bonus: 0,
+    max_mana: Alchemy { earth: 64, fire: 64, water: 64, air: 64 },
+    mana_bonus: Alchemy { earth: 0, fire: 0, water: 0, air: 0 },
+    movement_disabled: false,
+    silenced: false,
+    disarmed: false,
+    blinded: false,
+    x: 9,
+    y: 23
+  }
+  ]
+}
+newCell.objects [Map Entries] {
+  [
+    'gameobject_a9e5e12d22dbcca71bd8623ed90a8662',
+    GameObject {
+    id: [Getter/Setter],
+    name: [Getter/Setter],
+    lookup: [Getter/Setter],
+    spritePath: [Getter/Setter],
+    tag: [Getter/Setter],
+    data: {}
+  }
+  ]
+}
+🗺️  moving to (10, 22)
+currentCell.objects [Map Entries] {
+  [
+    'gameobject_a9e5e12d22dbcca71bd8623ed90a8662',
+    EntityObject {
+    id: [Getter/Setter],
+    name: [Getter/Setter],
+    lookup: [Getter/Setter],
+    spritePath: [Getter/Setter],
+    tag: [Getter/Setter],
+    data: {},
+    _state: 'idle',
+    object_id: 'human,player,m@0_1769259407978_rzbegfo0s',
+    type: '',
+    alias: '',
+    '$constructor_name': 'EntityObject',
+    class: [ 'warrior' ],
+    level: 1,
+    xp: 0,
+    burden: 60,
+    speed: 0,
+    strength: 0,
+    dexterity: 0,
+    constitution: 0,
+    intelligence: 0,
+    charisma: 0,
+    wisdom: 0,
+    equipment: MapSchema [Map] {
+      '$items': [Map],
+      '$indexes': [Map],
+      deletedItems: {}
+    },
+    inventory: MapSchema [Map] {
+      '$items': Map(0) {},
+      '$indexes': Map(0) {},
+      deletedItems: {}
+    },
+    hit_points: 25,
+    max_points: 25,
+    armor_class: 0,
+    main_weapon: '',
+    main_weapon_type: '',
+    initiative_bonus: 0,
+    main_weapon_damage: 0,
+    main_weapon_attack_bonus: 0,
+    max_mana: Alchemy { earth: 64, fire: 64, water: 64, air: 64 },
+    mana_bonus: Alchemy { earth: 0, fire: 0, water: 0, air: 0 },
+    movement_disabled: false,
+    silenced: false,
+    disarmed: false,
+    blinded: false,
+    x: 29,
+    y: 24
+  }
+  ]
+}
+newCell.objects [Map Entries] {
+  [
+    'gameobject_a9e5e12d22dbcca71bd8623ed90a8662',
+    GameObject {
+    id: [Getter/Setter],
+    name: [Getter/Setter],
+    lookup: [Getter/Setter],
+    spritePath: [Getter/Setter],
+    tag: [Getter/Setter],
+    data: {}
+  }
+  ]
+}
+currentCell.objects [Map Entries] {
+  [
+    'gameobject_a9e5e12d22dbcca71bd8623ed90a8662',
+    EntityObject {
+    id: [Getter/Setter],
+    name: [Getter/Setter],
+    lookup: [Getter/Setter],
+    spritePath: [Getter/Setter],
+    tag: [Getter/Setter],
+    data: {},
+    _state: 'idle',
+    object_id: 'human,player,m@0_1769259407978_rzbegfo0s',
+    type: '',
+    alias: '',
+    '$constructor_name': 'EntityObject',
+    class: [ 'warrior' ],
+    level: 1,
+    xp: 0,
+    burden: 60,
+    speed: 0,
+    strength: 0,
+    dexterity: 0,
+    constitution: 0,
+    intelligence: 0,
+    charisma: 0,
+    wisdom: 0,
+    equipment: MapSchema [Map] {
+      '$items': [Map],
+      '$indexes': [Map],
+      deletedItems: {}
+    },
+    inventory: MapSchema [Map] {
+      '$items': Map(0) {},
+      '$indexes': Map(0) {},
+      deletedItems: {}
+    },
+    hit_points: 25,
+    max_points: 25,
+    armor_class: 0,
+    main_weapon: '',
+    main_weapon_type: '',
+    initiative_bonus: 0,
+    main_weapon_damage: 0,
+    main_weapon_attack_bonus: 0,
+    max_mana: Alchemy { earth: 64, fire: 64, water: 64, air: 64 },
+    mana_bonus: Alchemy { earth: 0, fire: 0, water: 0, air: 0 },
+    movement_disabled: false,
+    silenced: false,
+    disarmed: false,
+    blinded: false,
+    x: 29,
+    y: 25
+  }
+  ]
+}
+newCell.objects [Map Entries] {
+  [
+    'gameobject_a9e5e12d22dbcca71bd8623ed90a8662',
+    GameObject {
+    id: [Getter/Setter],
+    name: [Getter/Setter],
+    lookup: [Getter/Setter],
+    spritePath: [Getter/Setter],
+    tag: [Getter/Setter],
+    data: {}
+  }
+  ]
+}
+5:00:20 AM [tsx] change in ./src\schema\GameObject.ts Restarting...
+c[dotenv@17.2.3] injecting env (1) from .env.development -- tip: ⚙️  specify custom .env file path with { path: '/custom/path/.env' }
 ✅ .env.development loaded.
+SpriteDB loaded with 2536 sprites
 ✅ Express initialized
 
        ___      _
@@ -237,16 +255,96 @@ Moving to waypoint 1: (6, 29)
 
 ⚔️  Listening on http://localhost:2567
  🎶 🥾  🎶 🥾  🎶 🥾  🎶 🥾  🎶 🥾  🎶 🥾 🎶 🥾 
-Initialized: state.map = new TileGrid(32,32)
-Initialized: state.viewMap = new TileGrid(16,16)
-Tile.addObjectId this.tags='[object Map]'
-Tile.addObjectId this.tags='[object Map]'
+✨ AUTO_RESTORE ENABLED - Player HP restored when < 1
+📊 Using Graph-based map system
+Initialized: state.map = new Graph(64,64)
+Initialized: state.viewMap = new Graph(17,17)
 🛡️  setupGuardBehavior called
-🚶 Guard patrolling. No player detected (dist: 15.3)
-⬜ Guard patrolling, moved to (20, 16)
-6:54:18 AM [tsx] change in ./src\services\EntityService.ts Restarting...
-c[dotenv@17.2.3] injecting env (1) from .env.development -- tip: 👥 sync secrets across teammates & machines: https://dotenvx.com/ops
+⬅️⬇️ Guard: (29,7) → (28,8)
+currentCell.objects [Map Entries] {
+  [
+    'gameobject_b82d42aeacd05573d2bbcc86b976a333',
+    GameObject {
+    id: [Getter/Setter],
+    name: [Getter/Setter],
+    lookup: [Getter/Setter],
+    spritePath: [Getter/Setter],
+    tag: [Getter/Setter],
+    data: {}
+  }
+  ],
+  [
+    'gameobject_538aafd995eb3270b6f8870ebf909bb0',
+    EntityObject {
+    id: [Getter/Setter],
+    name: [Getter/Setter],
+    lookup: [Getter/Setter],
+    spritePath: [Getter/Setter],
+    tag: [Getter/Setter],
+    data: {},
+    _state: 'idle',
+    object_id: 'mon,troll@0_1769259623517_gnfx0odoe',
+    type: '',
+    alias: '',
+    '$constructor_name': 'EntityObject',
+    class: [ 'warrior' ],
+    level: 1,
+    xp: 0,
+    burden: 60,
+    speed: 0,
+    strength: 0,
+    dexterity: 0,
+    constitution: 0,
+    intelligence: 0,
+    charisma: 0,
+    wisdom: 0,
+    equipment: MapSchema [Map] {
+      '$items': [Map],
+      '$indexes': [Map],
+      deletedItems: {}
+    },
+    inventory: MapSchema [Map] {
+      '$items': Map(0) {},
+      '$indexes': Map(0) {},
+      deletedItems: {}
+    },
+    hit_points: 25,
+    max_points: 25,
+    armor_class: 0,
+    main_weapon: '',
+    main_weapon_type: '',
+    initiative_bonus: 0,
+    main_weapon_damage: 0,
+    main_weapon_attack_bonus: 0,
+    max_mana: Alchemy { earth: 64, fire: 64, water: 64, air: 64 },
+    mana_bonus: Alchemy { earth: 0, fire: 0, water: 0, air: 0 },
+    movement_disabled: false,
+    silenced: false,
+    disarmed: false,
+    blinded: false,
+    x: 29,
+    y: 7
+  }
+  ]
+}
+newCell.objects [Map Entries] {
+  [
+    'gameobject_341e524734f756fed429c3e1502d6867',
+    GameObject {
+    id: [Getter/Setter],
+    name: [Getter/Setter],
+    lookup: [Getter/Setter],
+    spritePath: [Getter/Setter],
+    tag: [Getter/Setter],
+    data: {}
+  }
+  ]
+}
+🗺️  moving to (28, 8)
+5:01:17 AM [tsx] change in ./src\schema\GameObject.ts Restarting...
+c[dotenv@17.2.3] injecting env (1) from .env.development -- tip: ⚙️  specify custom .env file path with { path: '/custom/path/.env' }
 ✅ .env.development loaded.
+SpriteDB loaded with 2536 sprites
 ✅ Express initialized
 
        ___      _
@@ -265,58 +363,3049 @@ Tile.addObjectId this.tags='[object Map]'
 
 ⚔️  Listening on http://localhost:2567
  🎶 🥾  🎶 🥾  🎶 🥾  🎶 🥾  🎶 🥾  🎶 🥾 🎶 🥾 
-Initialized: state.map = new TileGrid(32,32)
-Initialized: state.viewMap = new TileGrid(16,16)
-Tile.addObjectId this.tags='[object Map]'
-Tile.addObjectId this.tags='[object Map]'
+✨ AUTO_RESTORE ENABLED - Player HP restored when < 1
+📊 Using Graph-based map system
+Initialized: state.map = new Graph(64,64)
+Initialized: state.viewMap = new Graph(17,17)
 🛡️  setupGuardBehavior called
-🚶 Guard patrolling. No player detected (dist: 15.3)
-🎯 moveToward: ff1638b78cae06e537be87387e26bf2f from (21,15) toward (6,29)
-   dx=-1 (6-21=-15), dy=1 (29-15=14)
-   moving to (20,16)
-⬜ Guard patrolling, moved to (20, 16)
-6:54:25 AM [tsx] change in ./src\services\Bootstrap.ts Restarting...
-c[dotenv@17.2.3] injecting env (1) from .env.development -- tip: ⚙️  load multiple .env files with { path: ['.env.local', '.env'] }
-✅ .env.development loaded.
-✅ Express initialized
-
-       ___      _
-      / __\___ | |_   _ ___  ___ _   _ ___
-     / /  / _ \| | | | / __|/ _ \ | | / __|
-    / /__| (_) | | |_| \__ \  __/ |_| \__ \
-    \____/\___/|_|\__, |___/\___|\__,_|___/
-                  |___/
-
-     · Multiplayer Framework for Node.js ·
-
-💖 Consider becoming a Sponsor on GitHub → https://github.com/sponsors/endel
-🌟 Give us a star on GitHub → https://github.com/colyseus/colyseus
-☁️  Deploy and scale your project on Colyseus Cloud → https://cloud.colyseus.io
-
-
-⚔️  Listening on http://localhost:2567
+➡️⬇️ Guard: (8,23) → (9,24)
+currentCell.objects [Map Entries] {
+  [
+    'gameobject_0ac08910b7e81371887df3d62b8940ac',
+    GameObject {
+    id: [Getter/Setter],
+    name: [Getter/Setter],
+    lookup: [Getter/Setter],
+    spritePath: [Getter/Setter],
+    tag: [Getter/Setter],
+    data: {}
+  }
+  ],
+  [
+    'gameobject_5857d68cd9280bc98d079fa912fd6740',
+    EntityObject {
+    id: [Getter/Setter],
+    name: [Getter/Setter],
+    lookup: [Getter/Setter],
+    spritePath: [Getter/Setter],
+    tag: [Getter/Setter],
+    data: {},
+    _state: 'idle',
+    object_id: 'mon,troll@0_1769259681410_sdhngbq2z',
+    type: '',
+    alias: '',
+    '$constructor_name': 'EntityObject',
+    class: [ 'warrior' ],
+    level: 1,
+    xp: 0,
+    burden: 60,
+    speed: 0,
+    strength: 0,
+    dexterity: 0,
+    constitution: 0,
+    intelligence: 0,
+    charisma: 0,
+    wisdom: 0,
+    equipment: MapSchema [Map] {
+      '$items': [Map],
+      '$indexes': [Map],
+      deletedItems: {}
+    },
+    inventory: MapSchema [Map] {
+      '$items': Map(0) {},
+      '$indexes': Map(0) {},
+      deletedItems: {}
+    },
+    hit_points: 25,
+    max_points: 25,
+    armor_class: 0,
+    main_weapon: '',
+    main_weapon_type: '',
+    initiative_bonus: 0,
+    main_weapon_damage: 0,
+    main_weapon_attack_bonus: 0,
+    max_mana: Alchemy { earth: 64, fire: 64, water: 64, air: 64 },
+    mana_bonus: Alchemy { earth: 0, fire: 0, water: 0, air: 0 },
+    movement_disabled: false,
+    silenced: false,
+    disarmed: false,
+    blinded: false,
+    x: 8,
+    y: 23
+  }
+  ]
+}
+newCell.objects [Map Entries] {
+  [
+    'gameobject_63c17d596f401acb520efe4a2a7a01ee',
+    GameObject {
+    id: [Getter/Setter],
+    name: [Getter/Setter],
+    lookup: [Getter/Setter],
+    spritePath: [Getter/Setter],
+    tag: [Getter/Setter],
+    data: {}
+  }
+  ]
+}
+🗺️  moving to (9, 24)
+1Q0TZ2nmq left!
+room K4f7_PsCj disposing...
  🎶 🥾  🎶 🥾  🎶 🥾  🎶 🥾  🎶 🥾  🎶 🥾 🎶 🥾 
-Initialized: state.map = new TileGrid(32,32)
-Initialized: state.viewMap = new TileGrid(16,16)
-Tile.addObjectId this.tags='[object Map]'
-Tile.addObjectId this.tags='[object Map]'
+✨ AUTO_RESTORE ENABLED - Player HP restored when < 1
+📊 Using Graph-based map system
+Initialized: state.map = new Graph(64,64)
+Initialized: state.viewMap = new Graph(17,17)
 🛡️  setupGuardBehavior called
-🚶 Guard patrolling. No player detected (dist: 15.3)
-🎯 moveToward: 18ed219c92496374cb30cfa8ea0d75ec from (21,15) toward (6,29)
-   dx=-1 (6-21=-15), dy=1 (29-15=14)
-   moving to (20,16)
-⬜ Guard patrolling, moved to (20, 16)
-EBWXubbe8 left!
-room jxsT57FmS disposing...
+⬅️⬆️ Guard: (23,24) → (22,23)
+currentCell.objects [Map Entries] {
+  [
+    'gameobject_5cfe9b8fb129f0fe3ffc7b209ac471ed',
+    GameObject {
+    id: [Getter/Setter],
+    name: [Getter/Setter],
+    lookup: [Getter/Setter],
+    spritePath: [Getter/Setter],
+    tag: [Getter/Setter],
+    data: {}
+  }
+  ],
+  [
+    'gameobject_51beafc370abd4f00aa270ee3b626849',
+    EntityObject {
+    id: [Getter/Setter],
+    name: [Getter/Setter],
+    lookup: [Getter/Setter],
+    spritePath: [Getter/Setter],
+    tag: [Getter/Setter],
+    data: {},
+    _state: 'idle',
+    object_id: 'mon,troll@0_1769259715782_iym7tjkcv',
+    type: '',
+    alias: '',
+    '$constructor_name': 'EntityObject',
+    class: [ 'cleric' ],
+    level: 1,
+    xp: 0,
+    burden: 60,
+    speed: 0,
+    strength: 0,
+    dexterity: 0,
+    constitution: 0,
+    intelligence: 0,
+    charisma: 0,
+    wisdom: 0,
+    equipment: MapSchema [Map] {
+      '$items': [Map],
+      '$indexes': [Map],
+      deletedItems: {}
+    },
+    inventory: MapSchema [Map] {
+      '$items': Map(0) {},
+      '$indexes': Map(0) {},
+      deletedItems: {}
+    },
+    hit_points: 24,
+    max_points: 24,
+    armor_class: 0,
+    main_weapon: '',
+    main_weapon_type: '',
+    initiative_bonus: 0,
+    main_weapon_damage: 0,
+    main_weapon_attack_bonus: 0,
+    max_mana: Alchemy { earth: 64, fire: 64, water: 64, air: 64 },
+    mana_bonus: Alchemy { earth: 0, fire: 0, water: 0, air: 0 },
+    movement_disabled: false,
+    silenced: false,
+    disarmed: false,
+    blinded: false,
+    x: 23,
+    y: 24
+  }
+  ]
+}
+newCell.objects [Map Entries] {
+  [
+    'gameobject_f30824bacaaabc2fc3aa0b6d658a56e9',
+    GameObject {
+    id: [Getter/Setter],
+    name: [Getter/Setter],
+    lookup: [Getter/Setter],
+    spritePath: [Getter/Setter],
+    tag: [Getter/Setter],
+    data: {}
+  }
+  ]
+}
+🗺️  moving to (22, 23)
+currentCell.objects [Map Entries] {
+  [
+    'gameobject_29a6aa8af3c942a277478a90aa4cae21',
+    GameObject {
+    id: [Getter/Setter],
+    name: [Getter/Setter],
+    lookup: [Getter/Setter],
+    spritePath: [Getter/Setter],
+    tag: [Getter/Setter],
+    data: {}
+  }
+  ],
+  [
+    'gameobject_b7de93193532732fef1ae59243831bf7',
+    EntityObject {
+    id: [Getter/Setter],
+    name: [Getter/Setter],
+    lookup: [Getter/Setter],
+    spritePath: [Getter/Setter],
+    tag: [Getter/Setter],
+    data: {},
+    _state: 'idle',
+    object_id: 'human,player,m@0_1769259715782_i3rcbn7cl',
+    type: '',
+    alias: '',
+    '$constructor_name': 'EntityObject',
+    class: [ 'warrior' ],
+    level: 1,
+    xp: 0,
+    burden: 60,
+    speed: 0,
+    strength: 0,
+    dexterity: 0,
+    constitution: 0,
+    intelligence: 0,
+    charisma: 0,
+    wisdom: 0,
+    equipment: MapSchema [Map] {
+      '$items': [Map],
+      '$indexes': [Map],
+      deletedItems: {}
+    },
+    inventory: MapSchema [Map] {
+      '$items': Map(0) {},
+      '$indexes': Map(0) {},
+      deletedItems: {}
+    },
+    hit_points: 25,
+    max_points: 25,
+    armor_class: 0,
+    main_weapon: '',
+    main_weapon_type: '',
+    initiative_bonus: 0,
+    main_weapon_damage: 0,
+    main_weapon_attack_bonus: 0,
+    max_mana: Alchemy { earth: 64, fire: 64, water: 64, air: 64 },
+    mana_bonus: Alchemy { earth: 0, fire: 0, water: 0, air: 0 },
+    movement_disabled: false,
+    silenced: false,
+    disarmed: false,
+    blinded: false,
+    x: 23,
+    y: 15
+  }
+  ]
+}
+newCell.objects [Map Entries] {
+  [
+    'gameobject_30f607dcab85f4577f6935084e733fd2',
+    GameObject {
+    id: [Getter/Setter],
+    name: [Getter/Setter],
+    lookup: [Getter/Setter],
+    spritePath: [Getter/Setter],
+    tag: [Getter/Setter],
+    data: {}
+  }
+  ]
+}
+currentCell.objects [Map Entries] {
+  [
+    'gameobject_30f607dcab85f4577f6935084e733fd2',
+    GameObject {
+    id: [Getter/Setter],
+    name: [Getter/Setter],
+    lookup: [Getter/Setter],
+    spritePath: [Getter/Setter],
+    tag: [Getter/Setter],
+    data: {}
+  }
+  ],
+  [
+    'gameobject_b7de93193532732fef1ae59243831bf7',
+    EntityObject {
+    id: [Getter/Setter],
+    name: [Getter/Setter],
+    lookup: [Getter/Setter],
+    spritePath: [Getter/Setter],
+    tag: [Getter/Setter],
+    data: {},
+    _state: 'idle',
+    object_id: 'human,player,m@0_1769259715782_i3rcbn7cl',
+    type: '',
+    alias: '',
+    '$constructor_name': 'EntityObject',
+    class: [ 'warrior' ],
+    level: 1,
+    xp: 0,
+    burden: 60,
+    speed: 0,
+    strength: 0,
+    dexterity: 0,
+    constitution: 0,
+    intelligence: 0,
+    charisma: 0,
+    wisdom: 0,
+    equipment: MapSchema [Map] {
+      '$items': [Map],
+      '$indexes': [Map],
+      deletedItems: {}
+    },
+    inventory: MapSchema [Map] {
+      '$items': Map(0) {},
+      '$indexes': Map(0) {},
+      deletedItems: {}
+    },
+    hit_points: 25,
+    max_points: 25,
+    armor_class: 0,
+    main_weapon: '',
+    main_weapon_type: '',
+    initiative_bonus: 0,
+    main_weapon_damage: 0,
+    main_weapon_attack_bonus: 0,
+    max_mana: Alchemy { earth: 64, fire: 64, water: 64, air: 64 },
+    mana_bonus: Alchemy { earth: 0, fire: 0, water: 0, air: 0 },
+    movement_disabled: false,
+    silenced: false,
+    disarmed: false,
+    blinded: false,
+    x: 24,
+    y: 15
+  }
+  ]
+}
+newCell.objects [Map Entries] {
+  [
+    'gameobject_a399f7f1554f59cecb453623c1c2a196',
+    GameObject {
+    id: [Getter/Setter],
+    name: [Getter/Setter],
+    lookup: [Getter/Setter],
+    spritePath: [Getter/Setter],
+    tag: [Getter/Setter],
+    data: {}
+  }
+  ]
+}
+currentCell.objects [Map Entries] {
+  [
+    'gameobject_a399f7f1554f59cecb453623c1c2a196',
+    GameObject {
+    id: [Getter/Setter],
+    name: [Getter/Setter],
+    lookup: [Getter/Setter],
+    spritePath: [Getter/Setter],
+    tag: [Getter/Setter],
+    data: {}
+  }
+  ],
+  [
+    'gameobject_b7de93193532732fef1ae59243831bf7',
+    EntityObject {
+    id: [Getter/Setter],
+    name: [Getter/Setter],
+    lookup: [Getter/Setter],
+    spritePath: [Getter/Setter],
+    tag: [Getter/Setter],
+    data: {},
+    _state: 'idle',
+    object_id: 'human,player,m@0_1769259715782_i3rcbn7cl',
+    type: '',
+    alias: '',
+    '$constructor_name': 'EntityObject',
+    class: [ 'warrior' ],
+    level: 1,
+    xp: 0,
+    burden: 60,
+    speed: 0,
+    strength: 0,
+    dexterity: 0,
+    constitution: 0,
+    intelligence: 0,
+    charisma: 0,
+    wisdom: 0,
+    equipment: MapSchema [Map] {
+      '$items': [Map],
+      '$indexes': [Map],
+      deletedItems: {}
+    },
+    inventory: MapSchema [Map] {
+      '$items': Map(0) {},
+      '$indexes': Map(0) {},
+      deletedItems: {}
+    },
+    hit_points: 25,
+    max_points: 25,
+    armor_class: 0,
+    main_weapon: '',
+    main_weapon_type: '',
+    initiative_bonus: 0,
+    main_weapon_damage: 0,
+    main_weapon_attack_bonus: 0,
+    max_mana: Alchemy { earth: 64, fire: 64, water: 64, air: 64 },
+    mana_bonus: Alchemy { earth: 0, fire: 0, water: 0, air: 0 },
+    movement_disabled: false,
+    silenced: false,
+    disarmed: false,
+    blinded: false,
+    x: 25,
+    y: 15
+  }
+  ]
+}
+newCell.objects [Map Entries] {
+  [
+    'gameobject_99ba5c4097c6b8fef5ed774a1a6714b8',
+    GameObject {
+    id: [Getter/Setter],
+    name: [Getter/Setter],
+    lookup: [Getter/Setter],
+    spritePath: [Getter/Setter],
+    tag: [Getter/Setter],
+    data: {}
+  }
+  ]
+}
+currentCell.objects [Map Entries] {
+  [
+    'gameobject_99ba5c4097c6b8fef5ed774a1a6714b8',
+    GameObject {
+    id: [Getter/Setter],
+    name: [Getter/Setter],
+    lookup: [Getter/Setter],
+    spritePath: [Getter/Setter],
+    tag: [Getter/Setter],
+    data: {}
+  }
+  ],
+  [
+    'gameobject_b7de93193532732fef1ae59243831bf7',
+    EntityObject {
+    id: [Getter/Setter],
+    name: [Getter/Setter],
+    lookup: [Getter/Setter],
+    spritePath: [Getter/Setter],
+    tag: [Getter/Setter],
+    data: {},
+    _state: 'idle',
+    object_id: 'human,player,m@0_1769259715782_i3rcbn7cl',
+    type: '',
+    alias: '',
+    '$constructor_name': 'EntityObject',
+    class: [ 'warrior' ],
+    level: 1,
+    xp: 0,
+    burden: 60,
+    speed: 0,
+    strength: 0,
+    dexterity: 0,
+    constitution: 0,
+    intelligence: 0,
+    charisma: 0,
+    wisdom: 0,
+    equipment: MapSchema [Map] {
+      '$items': [Map],
+      '$indexes': [Map],
+      deletedItems: {}
+    },
+    inventory: MapSchema [Map] {
+      '$items': Map(0) {},
+      '$indexes': Map(0) {},
+      deletedItems: {}
+    },
+    hit_points: 25,
+    max_points: 25,
+    armor_class: 0,
+    main_weapon: '',
+    main_weapon_type: '',
+    initiative_bonus: 0,
+    main_weapon_damage: 0,
+    main_weapon_attack_bonus: 0,
+    max_mana: Alchemy { earth: 64, fire: 64, water: 64, air: 64 },
+    mana_bonus: Alchemy { earth: 0, fire: 0, water: 0, air: 0 },
+    movement_disabled: false,
+    silenced: false,
+    disarmed: false,
+    blinded: false,
+    x: 26,
+    y: 15
+  }
+  ]
+}
+newCell.objects [Map Entries] {
+  [
+    'gameobject_5df0385cba256a135be596dbe28fa7aa',
+    GameObject {
+    id: [Getter/Setter],
+    name: [Getter/Setter],
+    lookup: [Getter/Setter],
+    spritePath: [Getter/Setter],
+    tag: [Getter/Setter],
+    data: {}
+  }
+  ]
+}
+currentCell.objects [Map Entries] {
+  [
+    'gameobject_5df0385cba256a135be596dbe28fa7aa',
+    GameObject {
+    id: [Getter/Setter],
+    name: [Getter/Setter],
+    lookup: [Getter/Setter],
+    spritePath: [Getter/Setter],
+    tag: [Getter/Setter],
+    data: {}
+  }
+  ],
+  [
+    'gameobject_b7de93193532732fef1ae59243831bf7',
+    EntityObject {
+    id: [Getter/Setter],
+    name: [Getter/Setter],
+    lookup: [Getter/Setter],
+    spritePath: [Getter/Setter],
+    tag: [Getter/Setter],
+    data: {},
+    _state: 'idle',
+    object_id: 'human,player,m@0_1769259715782_i3rcbn7cl',
+    type: '',
+    alias: '',
+    '$constructor_name': 'EntityObject',
+    class: [ 'warrior' ],
+    level: 1,
+    xp: 0,
+    burden: 60,
+    speed: 0,
+    strength: 0,
+    dexterity: 0,
+    constitution: 0,
+    intelligence: 0,
+    charisma: 0,
+    wisdom: 0,
+    equipment: MapSchema [Map] {
+      '$items': [Map],
+      '$indexes': [Map],
+      deletedItems: {}
+    },
+    inventory: MapSchema [Map] {
+      '$items': Map(0) {},
+      '$indexes': Map(0) {},
+      deletedItems: {}
+    },
+    hit_points: 25,
+    max_points: 25,
+    armor_class: 0,
+    main_weapon: '',
+    main_weapon_type: '',
+    initiative_bonus: 0,
+    main_weapon_damage: 0,
+    main_weapon_attack_bonus: 0,
+    max_mana: Alchemy { earth: 64, fire: 64, water: 64, air: 64 },
+    mana_bonus: Alchemy { earth: 0, fire: 0, water: 0, air: 0 },
+    movement_disabled: false,
+    silenced: false,
+    disarmed: false,
+    blinded: false,
+    x: 27,
+    y: 15
+  }
+  ]
+}
+newCell.objects [Map Entries] {
+  [
+    'gameobject_146f7dd4c91bc9d80cf4458ad6d6cd1b',
+    GameObject {
+    id: [Getter/Setter],
+    name: [Getter/Setter],
+    lookup: [Getter/Setter],
+    spritePath: [Getter/Setter],
+    tag: [Getter/Setter],
+    data: {}
+  }
+  ]
+}
+currentCell.objects [Map Entries] {
+  [
+    'gameobject_146f7dd4c91bc9d80cf4458ad6d6cd1b',
+    GameObject {
+    id: [Getter/Setter],
+    name: [Getter/Setter],
+    lookup: [Getter/Setter],
+    spritePath: [Getter/Setter],
+    tag: [Getter/Setter],
+    data: {}
+  }
+  ],
+  [
+    'gameobject_b7de93193532732fef1ae59243831bf7',
+    EntityObject {
+    id: [Getter/Setter],
+    name: [Getter/Setter],
+    lookup: [Getter/Setter],
+    spritePath: [Getter/Setter],
+    tag: [Getter/Setter],
+    data: {},
+    _state: 'idle',
+    object_id: 'human,player,m@0_1769259715782_i3rcbn7cl',
+    type: '',
+    alias: '',
+    '$constructor_name': 'EntityObject',
+    class: [ 'warrior' ],
+    level: 1,
+    xp: 0,
+    burden: 60,
+    speed: 0,
+    strength: 0,
+    dexterity: 0,
+    constitution: 0,
+    intelligence: 0,
+    charisma: 0,
+    wisdom: 0,
+    equipment: MapSchema [Map] {
+      '$items': [Map],
+      '$indexes': [Map],
+      deletedItems: {}
+    },
+    inventory: MapSchema [Map] {
+      '$items': Map(0) {},
+      '$indexes': Map(0) {},
+      deletedItems: {}
+    },
+    hit_points: 25,
+    max_points: 25,
+    armor_class: 0,
+    main_weapon: '',
+    main_weapon_type: '',
+    initiative_bonus: 0,
+    main_weapon_damage: 0,
+    main_weapon_attack_bonus: 0,
+    max_mana: Alchemy { earth: 64, fire: 64, water: 64, air: 64 },
+    mana_bonus: Alchemy { earth: 0, fire: 0, water: 0, air: 0 },
+    movement_disabled: false,
+    silenced: false,
+    disarmed: false,
+    blinded: false,
+    x: 27,
+    y: 16
+  }
+  ]
+}
+newCell.objects [Map Entries] {
+  [
+    'gameobject_0f1436a95643b9b2290678e35a58d859',
+    GameObject {
+    id: [Getter/Setter],
+    name: [Getter/Setter],
+    lookup: [Getter/Setter],
+    spritePath: [Getter/Setter],
+    tag: [Getter/Setter],
+    data: {}
+  }
+  ]
+}
+currentCell.objects [Map Entries] {
+  [
+    'gameobject_0f1436a95643b9b2290678e35a58d859',
+    GameObject {
+    id: [Getter/Setter],
+    name: [Getter/Setter],
+    lookup: [Getter/Setter],
+    spritePath: [Getter/Setter],
+    tag: [Getter/Setter],
+    data: {}
+  }
+  ],
+  [
+    'gameobject_b7de93193532732fef1ae59243831bf7',
+    EntityObject {
+    id: [Getter/Setter],
+    name: [Getter/Setter],
+    lookup: [Getter/Setter],
+    spritePath: [Getter/Setter],
+    tag: [Getter/Setter],
+    data: {},
+    _state: 'idle',
+    object_id: 'human,player,m@0_1769259715782_i3rcbn7cl',
+    type: '',
+    alias: '',
+    '$constructor_name': 'EntityObject',
+    class: [ 'warrior' ],
+    level: 1,
+    xp: 0,
+    burden: 60,
+    speed: 0,
+    strength: 0,
+    dexterity: 0,
+    constitution: 0,
+    intelligence: 0,
+    charisma: 0,
+    wisdom: 0,
+    equipment: MapSchema [Map] {
+      '$items': [Map],
+      '$indexes': [Map],
+      deletedItems: {}
+    },
+    inventory: MapSchema [Map] {
+      '$items': Map(0) {},
+      '$indexes': Map(0) {},
+      deletedItems: {}
+    },
+    hit_points: 25,
+    max_points: 25,
+    armor_class: 0,
+    main_weapon: '',
+    main_weapon_type: '',
+    initiative_bonus: 0,
+    main_weapon_damage: 0,
+    main_weapon_attack_bonus: 0,
+    max_mana: Alchemy { earth: 64, fire: 64, water: 64, air: 64 },
+    mana_bonus: Alchemy { earth: 0, fire: 0, water: 0, air: 0 },
+    movement_disabled: false,
+    silenced: false,
+    disarmed: false,
+    blinded: false,
+    x: 27,
+    y: 17
+  }
+  ]
+}
+newCell.objects [Map Entries] {
+  [
+    'gameobject_a7968b4339a1b85b7dbdb362dc44f9c4',
+    GameObject {
+    id: [Getter/Setter],
+    name: [Getter/Setter],
+    lookup: [Getter/Setter],
+    spritePath: [Getter/Setter],
+    tag: [Getter/Setter],
+    data: {}
+  }
+  ]
+}
+currentCell.objects [Map Entries] {
+  [
+    'gameobject_a7968b4339a1b85b7dbdb362dc44f9c4',
+    GameObject {
+    id: [Getter/Setter],
+    name: [Getter/Setter],
+    lookup: [Getter/Setter],
+    spritePath: [Getter/Setter],
+    tag: [Getter/Setter],
+    data: {}
+  }
+  ],
+  [
+    'gameobject_b7de93193532732fef1ae59243831bf7',
+    EntityObject {
+    id: [Getter/Setter],
+    name: [Getter/Setter],
+    lookup: [Getter/Setter],
+    spritePath: [Getter/Setter],
+    tag: [Getter/Setter],
+    data: {},
+    _state: 'idle',
+    object_id: 'human,player,m@0_1769259715782_i3rcbn7cl',
+    type: '',
+    alias: '',
+    '$constructor_name': 'EntityObject',
+    class: [ 'warrior' ],
+    level: 1,
+    xp: 0,
+    burden: 60,
+    speed: 0,
+    strength: 0,
+    dexterity: 0,
+    constitution: 0,
+    intelligence: 0,
+    charisma: 0,
+    wisdom: 0,
+    equipment: MapSchema [Map] {
+      '$items': [Map],
+      '$indexes': [Map],
+      deletedItems: {}
+    },
+    inventory: MapSchema [Map] {
+      '$items': Map(0) {},
+      '$indexes': Map(0) {},
+      deletedItems: {}
+    },
+    hit_points: 25,
+    max_points: 25,
+    armor_class: 0,
+    main_weapon: '',
+    main_weapon_type: '',
+    initiative_bonus: 0,
+    main_weapon_damage: 0,
+    main_weapon_attack_bonus: 0,
+    max_mana: Alchemy { earth: 64, fire: 64, water: 64, air: 64 },
+    mana_bonus: Alchemy { earth: 0, fire: 0, water: 0, air: 0 },
+    movement_disabled: false,
+    silenced: false,
+    disarmed: false,
+    blinded: false,
+    x: 27,
+    y: 18
+  }
+  ]
+}
+newCell.objects [Map Entries] {
+  [
+    'gameobject_3d460f2a78c6332c93af8ab63bda4f63',
+    GameObject {
+    id: [Getter/Setter],
+    name: [Getter/Setter],
+    lookup: [Getter/Setter],
+    spritePath: [Getter/Setter],
+    tag: [Getter/Setter],
+    data: {}
+  }
+  ]
+}
+currentCell.objects [Map Entries] {
+  [
+    'gameobject_3d460f2a78c6332c93af8ab63bda4f63',
+    GameObject {
+    id: [Getter/Setter],
+    name: [Getter/Setter],
+    lookup: [Getter/Setter],
+    spritePath: [Getter/Setter],
+    tag: [Getter/Setter],
+    data: {}
+  }
+  ],
+  [
+    'gameobject_b7de93193532732fef1ae59243831bf7',
+    EntityObject {
+    id: [Getter/Setter],
+    name: [Getter/Setter],
+    lookup: [Getter/Setter],
+    spritePath: [Getter/Setter],
+    tag: [Getter/Setter],
+    data: {},
+    _state: 'idle',
+    object_id: 'human,player,m@0_1769259715782_i3rcbn7cl',
+    type: '',
+    alias: '',
+    '$constructor_name': 'EntityObject',
+    class: [ 'warrior' ],
+    level: 1,
+    xp: 0,
+    burden: 60,
+    speed: 0,
+    strength: 0,
+    dexterity: 0,
+    constitution: 0,
+    intelligence: 0,
+    charisma: 0,
+    wisdom: 0,
+    equipment: MapSchema [Map] {
+      '$items': [Map],
+      '$indexes': [Map],
+      deletedItems: {}
+    },
+    inventory: MapSchema [Map] {
+      '$items': Map(0) {},
+      '$indexes': Map(0) {},
+      deletedItems: {}
+    },
+    hit_points: 25,
+    max_points: 25,
+    armor_class: 0,
+    main_weapon: '',
+    main_weapon_type: '',
+    initiative_bonus: 0,
+    main_weapon_damage: 0,
+    main_weapon_attack_bonus: 0,
+    max_mana: Alchemy { earth: 64, fire: 64, water: 64, air: 64 },
+    mana_bonus: Alchemy { earth: 0, fire: 0, water: 0, air: 0 },
+    movement_disabled: false,
+    silenced: false,
+    disarmed: false,
+    blinded: false,
+    x: 27,
+    y: 19
+  }
+  ]
+}
+newCell.objects [Map Entries] {
+  [
+    'gameobject_c9a8a89997dec2c49626cd70b7849142',
+    GameObject {
+    id: [Getter/Setter],
+    name: [Getter/Setter],
+    lookup: [Getter/Setter],
+    spritePath: [Getter/Setter],
+    tag: [Getter/Setter],
+    data: {}
+  }
+  ]
+}
+v9WffGVw5 left!
+room XmsbuDv8_ disposing...
  🎶 🥾  🎶 🥾  🎶 🥾  🎶 🥾  🎶 🥾  🎶 🥾 🎶 🥾 
-Initialized: state.map = new TileGrid(32,32)
-Initialized: state.viewMap = new TileGrid(16,16)
-Tile.addObjectId this.tags='[object Map]'
-Tile.addObjectId this.tags='[object Map]'
+✨ AUTO_RESTORE ENABLED - Player HP restored when < 1
+📊 Using Graph-based map system
+Initialized: state.map = new Graph(64,64)
+Initialized: state.viewMap = new Graph(17,17)
 🛡️  setupGuardBehavior called
-🚶 Guard patrolling. No player detected (dist: 10.6)
-🎯 moveToward: d51f7a6473eb1f7d850f7fc673bc7b41 from (21,20) toward (19,19)
-   dx=-1 (19-21=-2), dy=-1 (19-20=-1)
-   moving to (20,19)
-⬜ Guard patrolling, moved to (20, 19)
+➡️⬇️ Guard: (11,23) → (12,24)
+currentCell.objects [Map Entries] {
+  [
+    'gameobject_c0cc6fa1297977ac619657ec2eb3adac',
+    GameObject {
+    id: [Getter/Setter],
+    name: [Getter/Setter],
+    lookup: [Getter/Setter],
+    spritePath: [Getter/Setter],
+    tag: [Getter/Setter],
+    data: {}
+  }
+  ],
+  [
+    'gameobject_3b0cc5f591dd5b8dacb0c8e01546b2b4',
+    EntityObject {
+    id: [Getter/Setter],
+    name: [Getter/Setter],
+    lookup: [Getter/Setter],
+    spritePath: [Getter/Setter],
+    tag: [Getter/Setter],
+    data: {},
+    _state: 'idle',
+    object_id: 'mon,troll@0_1769259720888_rds8tzw1r',
+    type: '',
+    alias: '',
+    '$constructor_name': 'EntityObject',
+    class: [ 'cleric' ],
+    level: 1,
+    xp: 0,
+    burden: 60,
+    speed: 0,
+    strength: 0,
+    dexterity: 0,
+    constitution: 0,
+    intelligence: 0,
+    charisma: 0,
+    wisdom: 0,
+    equipment: MapSchema [Map] {
+      '$items': [Map],
+      '$indexes': [Map],
+      deletedItems: {}
+    },
+    inventory: MapSchema [Map] {
+      '$items': Map(0) {},
+      '$indexes': Map(0) {},
+      deletedItems: {}
+    },
+    hit_points: 24,
+    max_points: 24,
+    armor_class: 0,
+    main_weapon: '',
+    main_weapon_type: '',
+    initiative_bonus: 0,
+    main_weapon_damage: 0,
+    main_weapon_attack_bonus: 0,
+    max_mana: Alchemy { earth: 64, fire: 64, water: 64, air: 64 },
+    mana_bonus: Alchemy { earth: 0, fire: 0, water: 0, air: 0 },
+    movement_disabled: false,
+    silenced: false,
+    disarmed: false,
+    blinded: false,
+    x: 11,
+    y: 23
+  }
+  ]
+}
+newCell.objects [Map Entries] {
+  [
+    'gameobject_59c3a5e4aab2b411b56805200085e4c2',
+    GameObject {
+    id: [Getter/Setter],
+    name: [Getter/Setter],
+    lookup: [Getter/Setter],
+    spritePath: [Getter/Setter],
+    tag: [Getter/Setter],
+    data: {}
+  }
+  ]
+}
+🗺️  moving to (12, 24)
+PNip_Sbjh left!
+room z0oG-f-lA disposing...
+ 🎶 🥾  🎶 🥾  🎶 🥾  🎶 🥾  🎶 🥾  🎶 🥾 🎶 🥾 
+✨ AUTO_RESTORE ENABLED - Player HP restored when < 1
+📊 Using Graph-based map system
+Initialized: state.map = new Graph(64,64)
+Initialized: state.viewMap = new Graph(17,17)
+🛡️  setupGuardBehavior called
+⬅️⬇️ Guard: (24,11) → (23,12)
+currentCell.objects [Map Entries] {
+  [
+    'gameobject_ce9d84d48b2448b7e7c4bac79f5a7bd9',
+    GameObject {
+    id: [Getter/Setter],
+    name: [Getter/Setter],
+    lookup: [Getter/Setter],
+    spritePath: [Getter/Setter],
+    tag: [Getter/Setter],
+    data: {}
+  }
+  ],
+  [
+    'gameobject_caec785d9e8e4f690ce7d9a4d37cb677',
+    EntityObject {
+    id: [Getter/Setter],
+    name: [Getter/Setter],
+    lookup: [Getter/Setter],
+    spritePath: [Getter/Setter],
+    tag: [Getter/Setter],
+    data: {},
+    _state: 'idle',
+    object_id: 'mon,troll@0_1769259723843_444xhe2mi',
+    type: '',
+    alias: '',
+    '$constructor_name': 'EntityObject',
+    class: [ 'warrior' ],
+    level: 1,
+    xp: 0,
+    burden: 60,
+    speed: 0,
+    strength: 0,
+    dexterity: 0,
+    constitution: 0,
+    intelligence: 0,
+    charisma: 0,
+    wisdom: 0,
+    equipment: MapSchema [Map] {
+      '$items': [Map],
+      '$indexes': [Map],
+      deletedItems: {}
+    },
+    inventory: MapSchema [Map] {
+      '$items': Map(0) {},
+      '$indexes': Map(0) {},
+      deletedItems: {}
+    },
+    hit_points: 25,
+    max_points: 25,
+    armor_class: 0,
+    main_weapon: '',
+    main_weapon_type: '',
+    initiative_bonus: 0,
+    main_weapon_damage: 0,
+    main_weapon_attack_bonus: 0,
+    max_mana: Alchemy { earth: 64, fire: 64, water: 64, air: 64 },
+    mana_bonus: Alchemy { earth: 0, fire: 0, water: 0, air: 0 },
+    movement_disabled: false,
+    silenced: false,
+    disarmed: false,
+    blinded: false,
+    x: 24,
+    y: 11
+  }
+  ]
+}
+newCell.objects [Map Entries] {
+  [
+    'gameobject_c52ebd9ef5cdf82c4348a83b527159ec',
+    GameObject {
+    id: [Getter/Setter],
+    name: [Getter/Setter],
+    lookup: [Getter/Setter],
+    spritePath: [Getter/Setter],
+    tag: [Getter/Setter],
+    data: {}
+  }
+  ]
+}
+⚔️  chasing  at (23, 12)
+currentCell.objects [Map Entries] {
+  [
+    'gameobject_c53eb50893377ca287be8ce398855353',
+    GameObject {
+    id: [Getter/Setter],
+    name: [Getter/Setter],
+    lookup: [Getter/Setter],
+    spritePath: [Getter/Setter],
+    tag: [Getter/Setter],
+    data: {}
+  }
+  ],
+  [
+    'gameobject_7d9b7f6e319f9fa90078c7c61ed9bd19',
+    EntityObject {
+    id: [Getter/Setter],
+    name: [Getter/Setter],
+    lookup: [Getter/Setter],
+    spritePath: [Getter/Setter],
+    tag: [Getter/Setter],
+    data: {},
+    _state: 'idle',
+    object_id: 'human,player,m@0_1769259723843_lx86lq2cx',
+    type: '',
+    alias: '',
+    '$constructor_name': 'EntityObject',
+    class: [ 'cleric' ],
+    level: 1,
+    xp: 0,
+    burden: 60,
+    speed: 0,
+    strength: 0,
+    dexterity: 0,
+    constitution: 0,
+    intelligence: 0,
+    charisma: 0,
+    wisdom: 0,
+    equipment: MapSchema [Map] {
+      '$items': [Map],
+      '$indexes': [Map],
+      deletedItems: {}
+    },
+    inventory: MapSchema [Map] {
+      '$items': Map(0) {},
+      '$indexes': Map(0) {},
+      deletedItems: {}
+    },
+    hit_points: 24,
+    max_points: 24,
+    armor_class: 0,
+    main_weapon: '',
+    main_weapon_type: '',
+    initiative_bonus: 0,
+    main_weapon_damage: 0,
+    main_weapon_attack_bonus: 0,
+    max_mana: Alchemy { earth: 64, fire: 64, water: 64, air: 64 },
+    mana_bonus: Alchemy { earth: 0, fire: 0, water: 0, air: 0 },
+    movement_disabled: false,
+    silenced: false,
+    disarmed: false,
+    blinded: false,
+    x: 23,
+    y: 14
+  }
+  ]
+}
+newCell.objects [Map Entries] {
+  [
+    'gameobject_39df222bffe39629d904e4883eabc654',
+    GameObject {
+    id: [Getter/Setter],
+    name: [Getter/Setter],
+    lookup: [Getter/Setter],
+    spritePath: [Getter/Setter],
+    tag: [Getter/Setter],
+    data: {}
+  }
+  ]
+}
+currentCell.objects [Map Entries] {
+  [
+    'gameobject_39df222bffe39629d904e4883eabc654',
+    GameObject {
+    id: [Getter/Setter],
+    name: [Getter/Setter],
+    lookup: [Getter/Setter],
+    spritePath: [Getter/Setter],
+    tag: [Getter/Setter],
+    data: {}
+  }
+  ],
+  [
+    'gameobject_7d9b7f6e319f9fa90078c7c61ed9bd19',
+    EntityObject {
+    id: [Getter/Setter],
+    name: [Getter/Setter],
+    lookup: [Getter/Setter],
+    spritePath: [Getter/Setter],
+    tag: [Getter/Setter],
+    data: {},
+    _state: 'idle',
+    object_id: 'human,player,m@0_1769259723843_lx86lq2cx',
+    type: '',
+    alias: '',
+    '$constructor_name': 'EntityObject',
+    class: [ 'cleric' ],
+    level: 1,
+    xp: 0,
+    burden: 60,
+    speed: 0,
+    strength: 0,
+    dexterity: 0,
+    constitution: 0,
+    intelligence: 0,
+    charisma: 0,
+    wisdom: 0,
+    equipment: MapSchema [Map] {
+      '$items': [Map],
+      '$indexes': [Map],
+      deletedItems: {}
+    },
+    inventory: MapSchema [Map] {
+      '$items': Map(0) {},
+      '$indexes': Map(0) {},
+      deletedItems: {}
+    },
+    hit_points: 24,
+    max_points: 24,
+    armor_class: 0,
+    main_weapon: '',
+    main_weapon_type: '',
+    initiative_bonus: 0,
+    main_weapon_damage: 0,
+    main_weapon_attack_bonus: 0,
+    max_mana: Alchemy { earth: 64, fire: 64, water: 64, air: 64 },
+    mana_bonus: Alchemy { earth: 0, fire: 0, water: 0, air: 0 },
+    movement_disabled: false,
+    silenced: false,
+    disarmed: false,
+    blinded: false,
+    x: 23,
+    y: 15
+  }
+  ]
+}
+newCell.objects [Map Entries] {
+  [
+    'gameobject_c76e0311deedd13a30ae50f3cf210245',
+    GameObject {
+    id: [Getter/Setter],
+    name: [Getter/Setter],
+    lookup: [Getter/Setter],
+    spritePath: [Getter/Setter],
+    tag: [Getter/Setter],
+    data: {}
+  }
+  ]
+}
+currentCell.objects [Map Entries] {
+  [
+    'gameobject_c76e0311deedd13a30ae50f3cf210245',
+    GameObject {
+    id: [Getter/Setter],
+    name: [Getter/Setter],
+    lookup: [Getter/Setter],
+    spritePath: [Getter/Setter],
+    tag: [Getter/Setter],
+    data: {}
+  }
+  ],
+  [
+    'gameobject_7d9b7f6e319f9fa90078c7c61ed9bd19',
+    EntityObject {
+    id: [Getter/Setter],
+    name: [Getter/Setter],
+    lookup: [Getter/Setter],
+    spritePath: [Getter/Setter],
+    tag: [Getter/Setter],
+    data: {},
+    _state: 'idle',
+    object_id: 'human,player,m@0_1769259723843_lx86lq2cx',
+    type: '',
+    alias: '',
+    '$constructor_name': 'EntityObject',
+    class: [ 'cleric' ],
+    level: 1,
+    xp: 0,
+    burden: 60,
+    speed: 0,
+    strength: 0,
+    dexterity: 0,
+    constitution: 0,
+    intelligence: 0,
+    charisma: 0,
+    wisdom: 0,
+    equipment: MapSchema [Map] {
+      '$items': [Map],
+      '$indexes': [Map],
+      deletedItems: {}
+    },
+    inventory: MapSchema [Map] {
+      '$items': Map(0) {},
+      '$indexes': Map(0) {},
+      deletedItems: {}
+    },
+    hit_points: 24,
+    max_points: 24,
+    armor_class: 0,
+    main_weapon: '',
+    main_weapon_type: '',
+    initiative_bonus: 0,
+    main_weapon_damage: 0,
+    main_weapon_attack_bonus: 0,
+    max_mana: Alchemy { earth: 64, fire: 64, water: 64, air: 64 },
+    mana_bonus: Alchemy { earth: 0, fire: 0, water: 0, air: 0 },
+    movement_disabled: false,
+    silenced: false,
+    disarmed: false,
+    blinded: false,
+    x: 23,
+    y: 16
+  }
+  ]
+}
+newCell.objects [Map Entries] {
+  [
+    'gameobject_83081f67725f97341e971f6d155803a9',
+    GameObject {
+    id: [Getter/Setter],
+    name: [Getter/Setter],
+    lookup: [Getter/Setter],
+    spritePath: [Getter/Setter],
+    tag: [Getter/Setter],
+    data: {}
+  }
+  ]
+}
+currentCell.objects [Map Entries] {
+  [
+    'gameobject_83081f67725f97341e971f6d155803a9',
+    GameObject {
+    id: [Getter/Setter],
+    name: [Getter/Setter],
+    lookup: [Getter/Setter],
+    spritePath: [Getter/Setter],
+    tag: [Getter/Setter],
+    data: {}
+  }
+  ],
+  [
+    'gameobject_7d9b7f6e319f9fa90078c7c61ed9bd19',
+    EntityObject {
+    id: [Getter/Setter],
+    name: [Getter/Setter],
+    lookup: [Getter/Setter],
+    spritePath: [Getter/Setter],
+    tag: [Getter/Setter],
+    data: {},
+    _state: 'idle',
+    object_id: 'human,player,m@0_1769259723843_lx86lq2cx',
+    type: '',
+    alias: '',
+    '$constructor_name': 'EntityObject',
+    class: [ 'cleric' ],
+    level: 1,
+    xp: 0,
+    burden: 60,
+    speed: 0,
+    strength: 0,
+    dexterity: 0,
+    constitution: 0,
+    intelligence: 0,
+    charisma: 0,
+    wisdom: 0,
+    equipment: MapSchema [Map] {
+      '$items': [Map],
+      '$indexes': [Map],
+      deletedItems: {}
+    },
+    inventory: MapSchema [Map] {
+      '$items': Map(0) {},
+      '$indexes': Map(0) {},
+      deletedItems: {}
+    },
+    hit_points: 24,
+    max_points: 24,
+    armor_class: 0,
+    main_weapon: '',
+    main_weapon_type: '',
+    initiative_bonus: 0,
+    main_weapon_damage: 0,
+    main_weapon_attack_bonus: 0,
+    max_mana: Alchemy { earth: 64, fire: 64, water: 64, air: 64 },
+    mana_bonus: Alchemy { earth: 0, fire: 0, water: 0, air: 0 },
+    movement_disabled: false,
+    silenced: false,
+    disarmed: false,
+    blinded: false,
+    x: 23,
+    y: 17
+  }
+  ]
+}
+newCell.objects [Map Entries] {
+  [
+    'gameobject_39a76364cb36b07fb24b9d1b320ccd8a',
+    GameObject {
+    id: [Getter/Setter],
+    name: [Getter/Setter],
+    lookup: [Getter/Setter],
+    spritePath: [Getter/Setter],
+    tag: [Getter/Setter],
+    data: {}
+  }
+  ]
+}
+currentCell.objects [Map Entries] {
+  [
+    'gameobject_39a76364cb36b07fb24b9d1b320ccd8a',
+    GameObject {
+    id: [Getter/Setter],
+    name: [Getter/Setter],
+    lookup: [Getter/Setter],
+    spritePath: [Getter/Setter],
+    tag: [Getter/Setter],
+    data: {}
+  }
+  ],
+  [
+    'gameobject_7d9b7f6e319f9fa90078c7c61ed9bd19',
+    EntityObject {
+    id: [Getter/Setter],
+    name: [Getter/Setter],
+    lookup: [Getter/Setter],
+    spritePath: [Getter/Setter],
+    tag: [Getter/Setter],
+    data: {},
+    _state: 'idle',
+    object_id: 'human,player,m@0_1769259723843_lx86lq2cx',
+    type: '',
+    alias: '',
+    '$constructor_name': 'EntityObject',
+    class: [ 'cleric' ],
+    level: 1,
+    xp: 0,
+    burden: 60,
+    speed: 0,
+    strength: 0,
+    dexterity: 0,
+    constitution: 0,
+    intelligence: 0,
+    charisma: 0,
+    wisdom: 0,
+    equipment: MapSchema [Map] {
+      '$items': [Map],
+      '$indexes': [Map],
+      deletedItems: {}
+    },
+    inventory: MapSchema [Map] {
+      '$items': Map(0) {},
+      '$indexes': Map(0) {},
+      deletedItems: {}
+    },
+    hit_points: 24,
+    max_points: 24,
+    armor_class: 0,
+    main_weapon: '',
+    main_weapon_type: '',
+    initiative_bonus: 0,
+    main_weapon_damage: 0,
+    main_weapon_attack_bonus: 0,
+    max_mana: Alchemy { earth: 64, fire: 64, water: 64, air: 64 },
+    mana_bonus: Alchemy { earth: 0, fire: 0, water: 0, air: 0 },
+    movement_disabled: false,
+    silenced: false,
+    disarmed: false,
+    blinded: false,
+    x: 24,
+    y: 17
+  }
+  ]
+}
+newCell.objects [Map Entries] {
+  [
+    'gameobject_7d5e9e8f6bc4957b5054fb0f7efc417c',
+    GameObject {
+    id: [Getter/Setter],
+    name: [Getter/Setter],
+    lookup: [Getter/Setter],
+    spritePath: [Getter/Setter],
+    tag: [Getter/Setter],
+    data: {}
+  }
+  ]
+}
+currentCell.objects [Map Entries] {
+  [
+    'gameobject_7d5e9e8f6bc4957b5054fb0f7efc417c',
+    GameObject {
+    id: [Getter/Setter],
+    name: [Getter/Setter],
+    lookup: [Getter/Setter],
+    spritePath: [Getter/Setter],
+    tag: [Getter/Setter],
+    data: {}
+  }
+  ],
+  [
+    'gameobject_7d9b7f6e319f9fa90078c7c61ed9bd19',
+    EntityObject {
+    id: [Getter/Setter],
+    name: [Getter/Setter],
+    lookup: [Getter/Setter],
+    spritePath: [Getter/Setter],
+    tag: [Getter/Setter],
+    data: {},
+    _state: 'idle',
+    object_id: 'human,player,m@0_1769259723843_lx86lq2cx',
+    type: '',
+    alias: '',
+    '$constructor_name': 'EntityObject',
+    class: [ 'cleric' ],
+    level: 1,
+    xp: 0,
+    burden: 60,
+    speed: 0,
+    strength: 0,
+    dexterity: 0,
+    constitution: 0,
+    intelligence: 0,
+    charisma: 0,
+    wisdom: 0,
+    equipment: MapSchema [Map] {
+      '$items': [Map],
+      '$indexes': [Map],
+      deletedItems: {}
+    },
+    inventory: MapSchema [Map] {
+      '$items': Map(0) {},
+      '$indexes': Map(0) {},
+      deletedItems: {}
+    },
+    hit_points: 24,
+    max_points: 24,
+    armor_class: 0,
+    main_weapon: '',
+    main_weapon_type: '',
+    initiative_bonus: 0,
+    main_weapon_damage: 0,
+    main_weapon_attack_bonus: 0,
+    max_mana: Alchemy { earth: 64, fire: 64, water: 64, air: 64 },
+    mana_bonus: Alchemy { earth: 0, fire: 0, water: 0, air: 0 },
+    movement_disabled: false,
+    silenced: false,
+    disarmed: false,
+    blinded: false,
+    x: 25,
+    y: 17
+  }
+  ]
+}
+newCell.objects [Map Entries] {
+  [
+    'gameobject_6cb8e079d5ee909af340f303c1a2d8be',
+    GameObject {
+    id: [Getter/Setter],
+    name: [Getter/Setter],
+    lookup: [Getter/Setter],
+    spritePath: [Getter/Setter],
+    tag: [Getter/Setter],
+    data: {}
+  }
+  ]
+}
+currentCell.objects [Map Entries] {
+  [
+    'gameobject_6cb8e079d5ee909af340f303c1a2d8be',
+    GameObject {
+    id: [Getter/Setter],
+    name: [Getter/Setter],
+    lookup: [Getter/Setter],
+    spritePath: [Getter/Setter],
+    tag: [Getter/Setter],
+    data: {}
+  }
+  ],
+  [
+    'gameobject_7d9b7f6e319f9fa90078c7c61ed9bd19',
+    EntityObject {
+    id: [Getter/Setter],
+    name: [Getter/Setter],
+    lookup: [Getter/Setter],
+    spritePath: [Getter/Setter],
+    tag: [Getter/Setter],
+    data: {},
+    _state: 'idle',
+    object_id: 'human,player,m@0_1769259723843_lx86lq2cx',
+    type: '',
+    alias: '',
+    '$constructor_name': 'EntityObject',
+    class: [ 'cleric' ],
+    level: 1,
+    xp: 0,
+    burden: 60,
+    speed: 0,
+    strength: 0,
+    dexterity: 0,
+    constitution: 0,
+    intelligence: 0,
+    charisma: 0,
+    wisdom: 0,
+    equipment: MapSchema [Map] {
+      '$items': [Map],
+      '$indexes': [Map],
+      deletedItems: {}
+    },
+    inventory: MapSchema [Map] {
+      '$items': Map(0) {},
+      '$indexes': Map(0) {},
+      deletedItems: {}
+    },
+    hit_points: 24,
+    max_points: 24,
+    armor_class: 0,
+    main_weapon: '',
+    main_weapon_type: '',
+    initiative_bonus: 0,
+    main_weapon_damage: 0,
+    main_weapon_attack_bonus: 0,
+    max_mana: Alchemy { earth: 64, fire: 64, water: 64, air: 64 },
+    mana_bonus: Alchemy { earth: 0, fire: 0, water: 0, air: 0 },
+    movement_disabled: false,
+    silenced: false,
+    disarmed: false,
+    blinded: false,
+    x: 26,
+    y: 17
+  }
+  ]
+}
+newCell.objects [Map Entries] {
+  [
+    'gameobject_7d5e9e8f6bc4957b5054fb0f7efc417c',
+    GameObject {
+    id: [Getter/Setter],
+    name: [Getter/Setter],
+    lookup: [Getter/Setter],
+    spritePath: [Getter/Setter],
+    tag: [Getter/Setter],
+    data: {}
+  }
+  ]
+}
+currentCell.objects [Map Entries] {
+  [
+    'gameobject_7d5e9e8f6bc4957b5054fb0f7efc417c',
+    GameObject {
+    id: [Getter/Setter],
+    name: [Getter/Setter],
+    lookup: [Getter/Setter],
+    spritePath: [Getter/Setter],
+    tag: [Getter/Setter],
+    data: {}
+  }
+  ],
+  [
+    'gameobject_7d9b7f6e319f9fa90078c7c61ed9bd19',
+    EntityObject {
+    id: [Getter/Setter],
+    name: [Getter/Setter],
+    lookup: [Getter/Setter],
+    spritePath: [Getter/Setter],
+    tag: [Getter/Setter],
+    data: {},
+    _state: 'idle',
+    object_id: 'human,player,m@0_1769259723843_lx86lq2cx',
+    type: '',
+    alias: '',
+    '$constructor_name': 'EntityObject',
+    class: [ 'cleric' ],
+    level: 1,
+    xp: 0,
+    burden: 60,
+    speed: 0,
+    strength: 0,
+    dexterity: 0,
+    constitution: 0,
+    intelligence: 0,
+    charisma: 0,
+    wisdom: 0,
+    equipment: MapSchema [Map] {
+      '$items': [Map],
+      '$indexes': [Map],
+      deletedItems: {}
+    },
+    inventory: MapSchema [Map] {
+      '$items': Map(0) {},
+      '$indexes': Map(0) {},
+      deletedItems: {}
+    },
+    hit_points: 24,
+    max_points: 24,
+    armor_class: 0,
+    main_weapon: '',
+    main_weapon_type: '',
+    initiative_bonus: 0,
+    main_weapon_damage: 0,
+    main_weapon_attack_bonus: 0,
+    max_mana: Alchemy { earth: 64, fire: 64, water: 64, air: 64 },
+    mana_bonus: Alchemy { earth: 0, fire: 0, water: 0, air: 0 },
+    movement_disabled: false,
+    silenced: false,
+    disarmed: false,
+    blinded: false,
+    x: 25,
+    y: 17
+  }
+  ]
+}
+newCell.objects [Map Entries] {
+  [
+    'gameobject_39a76364cb36b07fb24b9d1b320ccd8a',
+    GameObject {
+    id: [Getter/Setter],
+    name: [Getter/Setter],
+    lookup: [Getter/Setter],
+    spritePath: [Getter/Setter],
+    tag: [Getter/Setter],
+    data: {}
+  }
+  ]
+}
+currentCell.objects [Map Entries] {
+  [
+    'gameobject_39a76364cb36b07fb24b9d1b320ccd8a',
+    GameObject {
+    id: [Getter/Setter],
+    name: [Getter/Setter],
+    lookup: [Getter/Setter],
+    spritePath: [Getter/Setter],
+    tag: [Getter/Setter],
+    data: {}
+  }
+  ],
+  [
+    'gameobject_7d9b7f6e319f9fa90078c7c61ed9bd19',
+    EntityObject {
+    id: [Getter/Setter],
+    name: [Getter/Setter],
+    lookup: [Getter/Setter],
+    spritePath: [Getter/Setter],
+    tag: [Getter/Setter],
+    data: {},
+    _state: 'idle',
+    object_id: 'human,player,m@0_1769259723843_lx86lq2cx',
+    type: '',
+    alias: '',
+    '$constructor_name': 'EntityObject',
+    class: [ 'cleric' ],
+    level: 1,
+    xp: 0,
+    burden: 60,
+    speed: 0,
+    strength: 0,
+    dexterity: 0,
+    constitution: 0,
+    intelligence: 0,
+    charisma: 0,
+    wisdom: 0,
+    equipment: MapSchema [Map] {
+      '$items': [Map],
+      '$indexes': [Map],
+      deletedItems: {}
+    },
+    inventory: MapSchema [Map] {
+      '$items': Map(0) {},
+      '$indexes': Map(0) {},
+      deletedItems: {}
+    },
+    hit_points: 24,
+    max_points: 24,
+    armor_class: 0,
+    main_weapon: '',
+    main_weapon_type: '',
+    initiative_bonus: 0,
+    main_weapon_damage: 0,
+    main_weapon_attack_bonus: 0,
+    max_mana: Alchemy { earth: 64, fire: 64, water: 64, air: 64 },
+    mana_bonus: Alchemy { earth: 0, fire: 0, water: 0, air: 0 },
+    movement_disabled: false,
+    silenced: false,
+    disarmed: false,
+    blinded: false,
+    x: 24,
+    y: 17
+  }
+  ]
+}
+newCell.objects [Map Entries] {
+  [
+    'gameobject_7c99c295147d1724d147f57ca021b893',
+    GameObject {
+    id: [Getter/Setter],
+    name: [Getter/Setter],
+    lookup: [Getter/Setter],
+    spritePath: [Getter/Setter],
+    tag: [Getter/Setter],
+    data: {}
+  }
+  ]
+}
+currentCell.objects [Map Entries] {
+  [
+    'gameobject_7c99c295147d1724d147f57ca021b893',
+    GameObject {
+    id: [Getter/Setter],
+    name: [Getter/Setter],
+    lookup: [Getter/Setter],
+    spritePath: [Getter/Setter],
+    tag: [Getter/Setter],
+    data: {}
+  }
+  ],
+  [
+    'gameobject_7d9b7f6e319f9fa90078c7c61ed9bd19',
+    EntityObject {
+    id: [Getter/Setter],
+    name: [Getter/Setter],
+    lookup: [Getter/Setter],
+    spritePath: [Getter/Setter],
+    tag: [Getter/Setter],
+    data: {},
+    _state: 'idle',
+    object_id: 'human,player,m@0_1769259723843_lx86lq2cx',
+    type: '',
+    alias: '',
+    '$constructor_name': 'EntityObject',
+    class: [ 'cleric' ],
+    level: 1,
+    xp: 0,
+    burden: 60,
+    speed: 0,
+    strength: 0,
+    dexterity: 0,
+    constitution: 0,
+    intelligence: 0,
+    charisma: 0,
+    wisdom: 0,
+    equipment: MapSchema [Map] {
+      '$items': [Map],
+      '$indexes': [Map],
+      deletedItems: {}
+    },
+    inventory: MapSchema [Map] {
+      '$items': Map(0) {},
+      '$indexes': Map(0) {},
+      deletedItems: {}
+    },
+    hit_points: 24,
+    max_points: 24,
+    armor_class: 0,
+    main_weapon: '',
+    main_weapon_type: '',
+    initiative_bonus: 0,
+    main_weapon_damage: 0,
+    main_weapon_attack_bonus: 0,
+    max_mana: Alchemy { earth: 64, fire: 64, water: 64, air: 64 },
+    mana_bonus: Alchemy { earth: 0, fire: 0, water: 0, air: 0 },
+    movement_disabled: false,
+    silenced: false,
+    disarmed: false,
+    blinded: false,
+    x: 24,
+    y: 18
+  }
+  ]
+}
+newCell.objects [Map Entries] {
+  [
+    'gameobject_1a81859544a7eff3e599b8c322559c00',
+    GameObject {
+    id: [Getter/Setter],
+    name: [Getter/Setter],
+    lookup: [Getter/Setter],
+    spritePath: [Getter/Setter],
+    tag: [Getter/Setter],
+    data: {}
+  }
+  ]
+}
+currentCell.objects [Map Entries] {
+  [
+    'gameobject_1a81859544a7eff3e599b8c322559c00',
+    GameObject {
+    id: [Getter/Setter],
+    name: [Getter/Setter],
+    lookup: [Getter/Setter],
+    spritePath: [Getter/Setter],
+    tag: [Getter/Setter],
+    data: {}
+  }
+  ],
+  [
+    'gameobject_7d9b7f6e319f9fa90078c7c61ed9bd19',
+    EntityObject {
+    id: [Getter/Setter],
+    name: [Getter/Setter],
+    lookup: [Getter/Setter],
+    spritePath: [Getter/Setter],
+    tag: [Getter/Setter],
+    data: {},
+    _state: 'idle',
+    object_id: 'human,player,m@0_1769259723843_lx86lq2cx',
+    type: '',
+    alias: '',
+    '$constructor_name': 'EntityObject',
+    class: [ 'cleric' ],
+    level: 1,
+    xp: 0,
+    burden: 60,
+    speed: 0,
+    strength: 0,
+    dexterity: 0,
+    constitution: 0,
+    intelligence: 0,
+    charisma: 0,
+    wisdom: 0,
+    equipment: MapSchema [Map] {
+      '$items': [Map],
+      '$indexes': [Map],
+      deletedItems: {}
+    },
+    inventory: MapSchema [Map] {
+      '$items': Map(0) {},
+      '$indexes': Map(0) {},
+      deletedItems: {}
+    },
+    hit_points: 24,
+    max_points: 24,
+    armor_class: 0,
+    main_weapon: '',
+    main_weapon_type: '',
+    initiative_bonus: 0,
+    main_weapon_damage: 0,
+    main_weapon_attack_bonus: 0,
+    max_mana: Alchemy { earth: 64, fire: 64, water: 64, air: 64 },
+    mana_bonus: Alchemy { earth: 0, fire: 0, water: 0, air: 0 },
+    movement_disabled: false,
+    silenced: false,
+    disarmed: false,
+    blinded: false,
+    x: 24,
+    y: 19
+  }
+  ]
+}
+newCell.objects [Map Entries] {
+  [
+    'gameobject_23b3ec0c082bcc9d9b0c4e25989bdd22',
+    GameObject {
+    id: [Getter/Setter],
+    name: [Getter/Setter],
+    lookup: [Getter/Setter],
+    spritePath: [Getter/Setter],
+    tag: [Getter/Setter],
+    data: {}
+  }
+  ]
+}
+currentCell.objects [Map Entries] {
+  [
+    'gameobject_23b3ec0c082bcc9d9b0c4e25989bdd22',
+    GameObject {
+    id: [Getter/Setter],
+    name: [Getter/Setter],
+    lookup: [Getter/Setter],
+    spritePath: [Getter/Setter],
+    tag: [Getter/Setter],
+    data: {}
+  }
+  ],
+  [
+    'gameobject_7d9b7f6e319f9fa90078c7c61ed9bd19',
+    EntityObject {
+    id: [Getter/Setter],
+    name: [Getter/Setter],
+    lookup: [Getter/Setter],
+    spritePath: [Getter/Setter],
+    tag: [Getter/Setter],
+    data: {},
+    _state: 'idle',
+    object_id: 'human,player,m@0_1769259723843_lx86lq2cx',
+    type: '',
+    alias: '',
+    '$constructor_name': 'EntityObject',
+    class: [ 'cleric' ],
+    level: 1,
+    xp: 0,
+    burden: 60,
+    speed: 0,
+    strength: 0,
+    dexterity: 0,
+    constitution: 0,
+    intelligence: 0,
+    charisma: 0,
+    wisdom: 0,
+    equipment: MapSchema [Map] {
+      '$items': [Map],
+      '$indexes': [Map],
+      deletedItems: {}
+    },
+    inventory: MapSchema [Map] {
+      '$items': Map(0) {},
+      '$indexes': Map(0) {},
+      deletedItems: {}
+    },
+    hit_points: 24,
+    max_points: 24,
+    armor_class: 0,
+    main_weapon: '',
+    main_weapon_type: '',
+    initiative_bonus: 0,
+    main_weapon_damage: 0,
+    main_weapon_attack_bonus: 0,
+    max_mana: Alchemy { earth: 64, fire: 64, water: 64, air: 64 },
+    mana_bonus: Alchemy { earth: 0, fire: 0, water: 0, air: 0 },
+    movement_disabled: false,
+    silenced: false,
+    disarmed: false,
+    blinded: false,
+    x: 24,
+    y: 20
+  }
+  ]
+}
+newCell.objects [Map Entries] {
+  [
+    'gameobject_7cbaaa9b7b79120a7e12db5b2e51137f',
+    GameObject {
+    id: [Getter/Setter],
+    name: [Getter/Setter],
+    lookup: [Getter/Setter],
+    spritePath: [Getter/Setter],
+    tag: [Getter/Setter],
+    data: {}
+  }
+  ]
+}
+currentCell.objects [Map Entries] {
+  [
+    'gameobject_7cbaaa9b7b79120a7e12db5b2e51137f',
+    GameObject {
+    id: [Getter/Setter],
+    name: [Getter/Setter],
+    lookup: [Getter/Setter],
+    spritePath: [Getter/Setter],
+    tag: [Getter/Setter],
+    data: {}
+  }
+  ],
+  [
+    'gameobject_7d9b7f6e319f9fa90078c7c61ed9bd19',
+    EntityObject {
+    id: [Getter/Setter],
+    name: [Getter/Setter],
+    lookup: [Getter/Setter],
+    spritePath: [Getter/Setter],
+    tag: [Getter/Setter],
+    data: {},
+    _state: 'idle',
+    object_id: 'human,player,m@0_1769259723843_lx86lq2cx',
+    type: '',
+    alias: '',
+    '$constructor_name': 'EntityObject',
+    class: [ 'cleric' ],
+    level: 1,
+    xp: 0,
+    burden: 60,
+    speed: 0,
+    strength: 0,
+    dexterity: 0,
+    constitution: 0,
+    intelligence: 0,
+    charisma: 0,
+    wisdom: 0,
+    equipment: MapSchema [Map] {
+      '$items': [Map],
+      '$indexes': [Map],
+      deletedItems: {}
+    },
+    inventory: MapSchema [Map] {
+      '$items': Map(0) {},
+      '$indexes': Map(0) {},
+      deletedItems: {}
+    },
+    hit_points: 24,
+    max_points: 24,
+    armor_class: 0,
+    main_weapon: '',
+    main_weapon_type: '',
+    initiative_bonus: 0,
+    main_weapon_damage: 0,
+    main_weapon_attack_bonus: 0,
+    max_mana: Alchemy { earth: 64, fire: 64, water: 64, air: 64 },
+    mana_bonus: Alchemy { earth: 0, fire: 0, water: 0, air: 0 },
+    movement_disabled: false,
+    silenced: false,
+    disarmed: false,
+    blinded: false,
+    x: 24,
+    y: 21
+  }
+  ]
+}
+newCell.objects [Map Entries] {
+  [
+    'gameobject_94b21f11c7148f780f842edeee360ddb',
+    GameObject {
+    id: [Getter/Setter],
+    name: [Getter/Setter],
+    lookup: [Getter/Setter],
+    spritePath: [Getter/Setter],
+    tag: [Getter/Setter],
+    data: {}
+  }
+  ]
+}
+currentCell.objects [Map Entries] {
+  [
+    'gameobject_94b21f11c7148f780f842edeee360ddb',
+    GameObject {
+    id: [Getter/Setter],
+    name: [Getter/Setter],
+    lookup: [Getter/Setter],
+    spritePath: [Getter/Setter],
+    tag: [Getter/Setter],
+    data: {}
+  }
+  ],
+  [
+    'gameobject_7d9b7f6e319f9fa90078c7c61ed9bd19',
+    EntityObject {
+    id: [Getter/Setter],
+    name: [Getter/Setter],
+    lookup: [Getter/Setter],
+    spritePath: [Getter/Setter],
+    tag: [Getter/Setter],
+    data: {},
+    _state: 'idle',
+    object_id: 'human,player,m@0_1769259723843_lx86lq2cx',
+    type: '',
+    alias: '',
+    '$constructor_name': 'EntityObject',
+    class: [ 'cleric' ],
+    level: 1,
+    xp: 0,
+    burden: 60,
+    speed: 0,
+    strength: 0,
+    dexterity: 0,
+    constitution: 0,
+    intelligence: 0,
+    charisma: 0,
+    wisdom: 0,
+    equipment: MapSchema [Map] {
+      '$items': [Map],
+      '$indexes': [Map],
+      deletedItems: {}
+    },
+    inventory: MapSchema [Map] {
+      '$items': Map(0) {},
+      '$indexes': Map(0) {},
+      deletedItems: {}
+    },
+    hit_points: 24,
+    max_points: 24,
+    armor_class: 0,
+    main_weapon: '',
+    main_weapon_type: '',
+    initiative_bonus: 0,
+    main_weapon_damage: 0,
+    main_weapon_attack_bonus: 0,
+    max_mana: Alchemy { earth: 64, fire: 64, water: 64, air: 64 },
+    mana_bonus: Alchemy { earth: 0, fire: 0, water: 0, air: 0 },
+    movement_disabled: false,
+    silenced: false,
+    disarmed: false,
+    blinded: false,
+    x: 24,
+    y: 22
+  }
+  ]
+}
+newCell.objects [Map Entries] {
+  [
+    'gameobject_089f4720a96521e1e222bfb0b2c357ad',
+    GameObject {
+    id: [Getter/Setter],
+    name: [Getter/Setter],
+    lookup: [Getter/Setter],
+    spritePath: [Getter/Setter],
+    tag: [Getter/Setter],
+    data: {}
+  }
+  ]
+}
+currentCell.objects [Map Entries] {
+  [
+    'gameobject_089f4720a96521e1e222bfb0b2c357ad',
+    GameObject {
+    id: [Getter/Setter],
+    name: [Getter/Setter],
+    lookup: [Getter/Setter],
+    spritePath: [Getter/Setter],
+    tag: [Getter/Setter],
+    data: {}
+  }
+  ],
+  [
+    'gameobject_7d9b7f6e319f9fa90078c7c61ed9bd19',
+    EntityObject {
+    id: [Getter/Setter],
+    name: [Getter/Setter],
+    lookup: [Getter/Setter],
+    spritePath: [Getter/Setter],
+    tag: [Getter/Setter],
+    data: {},
+    _state: 'idle',
+    object_id: 'human,player,m@0_1769259723843_lx86lq2cx',
+    type: '',
+    alias: '',
+    '$constructor_name': 'EntityObject',
+    class: [ 'cleric' ],
+    level: 1,
+    xp: 0,
+    burden: 60,
+    speed: 0,
+    strength: 0,
+    dexterity: 0,
+    constitution: 0,
+    intelligence: 0,
+    charisma: 0,
+    wisdom: 0,
+    equipment: MapSchema [Map] {
+      '$items': [Map],
+      '$indexes': [Map],
+      deletedItems: {}
+    },
+    inventory: MapSchema [Map] {
+      '$items': Map(0) {},
+      '$indexes': Map(0) {},
+      deletedItems: {}
+    },
+    hit_points: 24,
+    max_points: 24,
+    armor_class: 0,
+    main_weapon: '',
+    main_weapon_type: '',
+    initiative_bonus: 0,
+    main_weapon_damage: 0,
+    main_weapon_attack_bonus: 0,
+    max_mana: Alchemy { earth: 64, fire: 64, water: 64, air: 64 },
+    mana_bonus: Alchemy { earth: 0, fire: 0, water: 0, air: 0 },
+    movement_disabled: false,
+    silenced: false,
+    disarmed: false,
+    blinded: false,
+    x: 24,
+    y: 23
+  }
+  ]
+}
+newCell.objects [Map Entries] {
+  [
+    'gameobject_e0c5b770acef5dc9a9c462548446c082',
+    GameObject {
+    id: [Getter/Setter],
+    name: [Getter/Setter],
+    lookup: [Getter/Setter],
+    spritePath: [Getter/Setter],
+    tag: [Getter/Setter],
+    data: {}
+  }
+  ]
+}
+currentCell.objects [Map Entries] {
+  [
+    'gameobject_e0c5b770acef5dc9a9c462548446c082',
+    GameObject {
+    id: [Getter/Setter],
+    name: [Getter/Setter],
+    lookup: [Getter/Setter],
+    spritePath: [Getter/Setter],
+    tag: [Getter/Setter],
+    data: {}
+  }
+  ],
+  [
+    'gameobject_7d9b7f6e319f9fa90078c7c61ed9bd19',
+    EntityObject {
+    id: [Getter/Setter],
+    name: [Getter/Setter],
+    lookup: [Getter/Setter],
+    spritePath: [Getter/Setter],
+    tag: [Getter/Setter],
+    data: {},
+    _state: 'idle',
+    object_id: 'human,player,m@0_1769259723843_lx86lq2cx',
+    type: '',
+    alias: '',
+    '$constructor_name': 'EntityObject',
+    class: [ 'cleric' ],
+    level: 1,
+    xp: 0,
+    burden: 60,
+    speed: 0,
+    strength: 0,
+    dexterity: 0,
+    constitution: 0,
+    intelligence: 0,
+    charisma: 0,
+    wisdom: 0,
+    equipment: MapSchema [Map] {
+      '$items': [Map],
+      '$indexes': [Map],
+      deletedItems: {}
+    },
+    inventory: MapSchema [Map] {
+      '$items': Map(0) {},
+      '$indexes': Map(0) {},
+      deletedItems: {}
+    },
+    hit_points: 24,
+    max_points: 24,
+    armor_class: 0,
+    main_weapon: '',
+    main_weapon_type: '',
+    initiative_bonus: 0,
+    main_weapon_damage: 0,
+    main_weapon_attack_bonus: 0,
+    max_mana: Alchemy { earth: 64, fire: 64, water: 64, air: 64 },
+    mana_bonus: Alchemy { earth: 0, fire: 0, water: 0, air: 0 },
+    movement_disabled: false,
+    silenced: false,
+    disarmed: false,
+    blinded: false,
+    x: 24,
+    y: 24
+  }
+  ]
+}
+newCell.objects [Map Entries] {
+  [
+    'gameobject_d0761d981bce5c8706808bb62e20f3b9',
+    GameObject {
+    id: [Getter/Setter],
+    name: [Getter/Setter],
+    lookup: [Getter/Setter],
+    spritePath: [Getter/Setter],
+    tag: [Getter/Setter],
+    data: {}
+  }
+  ]
+}
+currentCell.objects [Map Entries] {
+  [
+    'gameobject_d0761d981bce5c8706808bb62e20f3b9',
+    GameObject {
+    id: [Getter/Setter],
+    name: [Getter/Setter],
+    lookup: [Getter/Setter],
+    spritePath: [Getter/Setter],
+    tag: [Getter/Setter],
+    data: {}
+  }
+  ],
+  [
+    'gameobject_7d9b7f6e319f9fa90078c7c61ed9bd19',
+    EntityObject {
+    id: [Getter/Setter],
+    name: [Getter/Setter],
+    lookup: [Getter/Setter],
+    spritePath: [Getter/Setter],
+    tag: [Getter/Setter],
+    data: {},
+    _state: 'idle',
+    object_id: 'human,player,m@0_1769259723843_lx86lq2cx',
+    type: '',
+    alias: '',
+    '$constructor_name': 'EntityObject',
+    class: [ 'cleric' ],
+    level: 1,
+    xp: 0,
+    burden: 60,
+    speed: 0,
+    strength: 0,
+    dexterity: 0,
+    constitution: 0,
+    intelligence: 0,
+    charisma: 0,
+    wisdom: 0,
+    equipment: MapSchema [Map] {
+      '$items': [Map],
+      '$indexes': [Map],
+      deletedItems: {}
+    },
+    inventory: MapSchema [Map] {
+      '$items': Map(0) {},
+      '$indexes': Map(0) {},
+      deletedItems: {}
+    },
+    hit_points: 24,
+    max_points: 24,
+    armor_class: 0,
+    main_weapon: '',
+    main_weapon_type: '',
+    initiative_bonus: 0,
+    main_weapon_damage: 0,
+    main_weapon_attack_bonus: 0,
+    max_mana: Alchemy { earth: 64, fire: 64, water: 64, air: 64 },
+    mana_bonus: Alchemy { earth: 0, fire: 0, water: 0, air: 0 },
+    movement_disabled: false,
+    silenced: false,
+    disarmed: false,
+    blinded: false,
+    x: 24,
+    y: 25
+  }
+  ]
+}
+newCell.objects [Map Entries] {
+  [
+    'gameobject_f869d4accedf2bf6b9469a3be9f1d715',
+    GameObject {
+    id: [Getter/Setter],
+    name: [Getter/Setter],
+    lookup: [Getter/Setter],
+    spritePath: [Getter/Setter],
+    tag: [Getter/Setter],
+    data: {}
+  }
+  ]
+}
+currentCell.objects [Map Entries] {
+  [
+    'gameobject_f869d4accedf2bf6b9469a3be9f1d715',
+    GameObject {
+    id: [Getter/Setter],
+    name: [Getter/Setter],
+    lookup: [Getter/Setter],
+    spritePath: [Getter/Setter],
+    tag: [Getter/Setter],
+    data: {}
+  }
+  ],
+  [
+    'gameobject_7d9b7f6e319f9fa90078c7c61ed9bd19',
+    EntityObject {
+    id: [Getter/Setter],
+    name: [Getter/Setter],
+    lookup: [Getter/Setter],
+    spritePath: [Getter/Setter],
+    tag: [Getter/Setter],
+    data: {},
+    _state: 'idle',
+    object_id: 'human,player,m@0_1769259723843_lx86lq2cx',
+    type: '',
+    alias: '',
+    '$constructor_name': 'EntityObject',
+    class: [ 'cleric' ],
+    level: 1,
+    xp: 0,
+    burden: 60,
+    speed: 0,
+    strength: 0,
+    dexterity: 0,
+    constitution: 0,
+    intelligence: 0,
+    charisma: 0,
+    wisdom: 0,
+    equipment: MapSchema [Map] {
+      '$items': [Map],
+      '$indexes': [Map],
+      deletedItems: {}
+    },
+    inventory: MapSchema [Map] {
+      '$items': Map(0) {},
+      '$indexes': Map(0) {},
+      deletedItems: {}
+    },
+    hit_points: 24,
+    max_points: 24,
+    armor_class: 0,
+    main_weapon: '',
+    main_weapon_type: '',
+    initiative_bonus: 0,
+    main_weapon_damage: 0,
+    main_weapon_attack_bonus: 0,
+    max_mana: Alchemy { earth: 64, fire: 64, water: 64, air: 64 },
+    mana_bonus: Alchemy { earth: 0, fire: 0, water: 0, air: 0 },
+    movement_disabled: false,
+    silenced: false,
+    disarmed: false,
+    blinded: false,
+    x: 24,
+    y: 26
+  }
+  ]
+}
+newCell.objects [Map Entries] {
+  [
+    'gameobject_dab9cfb7282558f06d995e4dcbad5b50',
+    GameObject {
+    id: [Getter/Setter],
+    name: [Getter/Setter],
+    lookup: [Getter/Setter],
+    spritePath: [Getter/Setter],
+    tag: [Getter/Setter],
+    data: {}
+  }
+  ]
+}
+currentCell.objects [Map Entries] {
+  [
+    'gameobject_dab9cfb7282558f06d995e4dcbad5b50',
+    GameObject {
+    id: [Getter/Setter],
+    name: [Getter/Setter],
+    lookup: [Getter/Setter],
+    spritePath: [Getter/Setter],
+    tag: [Getter/Setter],
+    data: {}
+  }
+  ],
+  [
+    'gameobject_7d9b7f6e319f9fa90078c7c61ed9bd19',
+    EntityObject {
+    id: [Getter/Setter],
+    name: [Getter/Setter],
+    lookup: [Getter/Setter],
+    spritePath: [Getter/Setter],
+    tag: [Getter/Setter],
+    data: {},
+    _state: 'idle',
+    object_id: 'human,player,m@0_1769259723843_lx86lq2cx',
+    type: '',
+    alias: '',
+    '$constructor_name': 'EntityObject',
+    class: [ 'cleric' ],
+    level: 1,
+    xp: 0,
+    burden: 60,
+    speed: 0,
+    strength: 0,
+    dexterity: 0,
+    constitution: 0,
+    intelligence: 0,
+    charisma: 0,
+    wisdom: 0,
+    equipment: MapSchema [Map] {
+      '$items': [Map],
+      '$indexes': [Map],
+      deletedItems: {}
+    },
+    inventory: MapSchema [Map] {
+      '$items': Map(0) {},
+      '$indexes': Map(0) {},
+      deletedItems: {}
+    },
+    hit_points: 24,
+    max_points: 24,
+    armor_class: 0,
+    main_weapon: '',
+    main_weapon_type: '',
+    initiative_bonus: 0,
+    main_weapon_damage: 0,
+    main_weapon_attack_bonus: 0,
+    max_mana: Alchemy { earth: 64, fire: 64, water: 64, air: 64 },
+    mana_bonus: Alchemy { earth: 0, fire: 0, water: 0, air: 0 },
+    movement_disabled: false,
+    silenced: false,
+    disarmed: false,
+    blinded: false,
+    x: 24,
+    y: 27
+  }
+  ]
+}
+newCell.objects [Map Entries] {
+  [
+    'gameobject_ba855911ee51cc2a48d2e6e26659138f',
+    GameObject {
+    id: [Getter/Setter],
+    name: [Getter/Setter],
+    lookup: [Getter/Setter],
+    spritePath: [Getter/Setter],
+    tag: [Getter/Setter],
+    data: {}
+  }
+  ]
+}
+currentCell.objects [Map Entries] {
+  [
+    'gameobject_ba855911ee51cc2a48d2e6e26659138f',
+    GameObject {
+    id: [Getter/Setter],
+    name: [Getter/Setter],
+    lookup: [Getter/Setter],
+    spritePath: [Getter/Setter],
+    tag: [Getter/Setter],
+    data: {}
+  }
+  ],
+  [
+    'gameobject_7d9b7f6e319f9fa90078c7c61ed9bd19',
+    EntityObject {
+    id: [Getter/Setter],
+    name: [Getter/Setter],
+    lookup: [Getter/Setter],
+    spritePath: [Getter/Setter],
+    tag: [Getter/Setter],
+    data: {},
+    _state: 'idle',
+    object_id: 'human,player,m@0_1769259723843_lx86lq2cx',
+    type: '',
+    alias: '',
+    '$constructor_name': 'EntityObject',
+    class: [ 'cleric' ],
+    level: 1,
+    xp: 0,
+    burden: 60,
+    speed: 0,
+    strength: 0,
+    dexterity: 0,
+    constitution: 0,
+    intelligence: 0,
+    charisma: 0,
+    wisdom: 0,
+    equipment: MapSchema [Map] {
+      '$items': [Map],
+      '$indexes': [Map],
+      deletedItems: {}
+    },
+    inventory: MapSchema [Map] {
+      '$items': Map(0) {},
+      '$indexes': Map(0) {},
+      deletedItems: {}
+    },
+    hit_points: 24,
+    max_points: 24,
+    armor_class: 0,
+    main_weapon: '',
+    main_weapon_type: '',
+    initiative_bonus: 0,
+    main_weapon_damage: 0,
+    main_weapon_attack_bonus: 0,
+    max_mana: Alchemy { earth: 64, fire: 64, water: 64, air: 64 },
+    mana_bonus: Alchemy { earth: 0, fire: 0, water: 0, air: 0 },
+    movement_disabled: false,
+    silenced: false,
+    disarmed: false,
+    blinded: false,
+    x: 24,
+    y: 28
+  }
+  ]
+}
+newCell.objects [Map Entries] {
+  [
+    'gameobject_d34e8683df527e3555153d979bcda9cf',
+    GameObject {
+    id: [Getter/Setter],
+    name: [Getter/Setter],
+    lookup: [Getter/Setter],
+    spritePath: [Getter/Setter],
+    tag: [Getter/Setter],
+    data: {}
+  }
+  ]
+}
+🧱BLOCKED
+🧱BLOCKED
+🧱BLOCKED
+currentCell.objects [Map Entries] {
+  [
+    'gameobject_d34e8683df527e3555153d979bcda9cf',
+    GameObject {
+    id: [Getter/Setter],
+    name: [Getter/Setter],
+    lookup: [Getter/Setter],
+    spritePath: [Getter/Setter],
+    tag: [Getter/Setter],
+    data: {}
+  }
+  ],
+  [
+    'gameobject_7d9b7f6e319f9fa90078c7c61ed9bd19',
+    EntityObject {
+    id: [Getter/Setter],
+    name: [Getter/Setter],
+    lookup: [Getter/Setter],
+    spritePath: [Getter/Setter],
+    tag: [Getter/Setter],
+    data: {},
+    _state: 'idle',
+    object_id: 'human,player,m@0_1769259723843_lx86lq2cx',
+    type: '',
+    alias: '',
+    '$constructor_name': 'EntityObject',
+    class: [ 'cleric' ],
+    level: 1,
+    xp: 0,
+    burden: 60,
+    speed: 0,
+    strength: 0,
+    dexterity: 0,
+    constitution: 0,
+    intelligence: 0,
+    charisma: 0,
+    wisdom: 0,
+    equipment: MapSchema [Map] {
+      '$items': [Map],
+      '$indexes': [Map],
+      deletedItems: {}
+    },
+    inventory: MapSchema [Map] {
+      '$items': Map(0) {},
+      '$indexes': Map(0) {},
+      deletedItems: {}
+    },
+    hit_points: 24,
+    max_points: 24,
+    armor_class: 0,
+    main_weapon: '',
+    main_weapon_type: '',
+    initiative_bonus: 0,
+    main_weapon_damage: 0,
+    main_weapon_attack_bonus: 0,
+    max_mana: Alchemy { earth: 64, fire: 64, water: 64, air: 64 },
+    mana_bonus: Alchemy { earth: 0, fire: 0, water: 0, air: 0 },
+    movement_disabled: false,
+    silenced: false,
+    disarmed: false,
+    blinded: false,
+    x: 24,
+    y: 29
+  }
+  ]
+}
+newCell.objects [Map Entries] {
+  [
+    'gameobject_9a78493f50b3cf15df1b06f57675a14c',
+    GameObject {
+    id: [Getter/Setter],
+    name: [Getter/Setter],
+    lookup: [Getter/Setter],
+    spritePath: [Getter/Setter],
+    tag: [Getter/Setter],
+    data: {}
+  }
+  ]
+}
+currentCell.objects [Map Entries] {
+  [
+    'gameobject_9a78493f50b3cf15df1b06f57675a14c',
+    GameObject {
+    id: [Getter/Setter],
+    name: [Getter/Setter],
+    lookup: [Getter/Setter],
+    spritePath: [Getter/Setter],
+    tag: [Getter/Setter],
+    data: {}
+  }
+  ],
+  [
+    'gameobject_7d9b7f6e319f9fa90078c7c61ed9bd19',
+    EntityObject {
+    id: [Getter/Setter],
+    name: [Getter/Setter],
+    lookup: [Getter/Setter],
+    spritePath: [Getter/Setter],
+    tag: [Getter/Setter],
+    data: {},
+    _state: 'idle',
+    object_id: 'human,player,m@0_1769259723843_lx86lq2cx',
+    type: '',
+    alias: '',
+    '$constructor_name': 'EntityObject',
+    class: [ 'cleric' ],
+    level: 1,
+    xp: 0,
+    burden: 60,
+    speed: 0,
+    strength: 0,
+    dexterity: 0,
+    constitution: 0,
+    intelligence: 0,
+    charisma: 0,
+    wisdom: 0,
+    equipment: MapSchema [Map] {
+      '$items': [Map],
+      '$indexes': [Map],
+      deletedItems: {}
+    },
+    inventory: MapSchema [Map] {
+      '$items': Map(0) {},
+      '$indexes': Map(0) {},
+      deletedItems: {}
+    },
+    hit_points: 24,
+    max_points: 24,
+    armor_class: 0,
+    main_weapon: '',
+    main_weapon_type: '',
+    initiative_bonus: 0,
+    main_weapon_damage: 0,
+    main_weapon_attack_bonus: 0,
+    max_mana: Alchemy { earth: 64, fire: 64, water: 64, air: 64 },
+    mana_bonus: Alchemy { earth: 0, fire: 0, water: 0, air: 0 },
+    movement_disabled: false,
+    silenced: false,
+    disarmed: false,
+    blinded: false,
+    x: 25,
+    y: 29
+  }
+  ]
+}
+newCell.objects [Map Entries] {
+  [
+    'gameobject_ffa8c1fb530dc6d00fd481666ec3310e',
+    GameObject {
+    id: [Getter/Setter],
+    name: [Getter/Setter],
+    lookup: [Getter/Setter],
+    spritePath: [Getter/Setter],
+    tag: [Getter/Setter],
+    data: {}
+  }
+  ]
+}
+currentCell.objects [Map Entries] {
+  [
+    'gameobject_ffa8c1fb530dc6d00fd481666ec3310e',
+    GameObject {
+    id: [Getter/Setter],
+    name: [Getter/Setter],
+    lookup: [Getter/Setter],
+    spritePath: [Getter/Setter],
+    tag: [Getter/Setter],
+    data: {}
+  }
+  ],
+  [
+    'gameobject_7d9b7f6e319f9fa90078c7c61ed9bd19',
+    EntityObject {
+    id: [Getter/Setter],
+    name: [Getter/Setter],
+    lookup: [Getter/Setter],
+    spritePath: [Getter/Setter],
+    tag: [Getter/Setter],
+    data: {},
+    _state: 'idle',
+    object_id: 'human,player,m@0_1769259723843_lx86lq2cx',
+    type: '',
+    alias: '',
+    '$constructor_name': 'EntityObject',
+    class: [ 'cleric' ],
+    level: 1,
+    xp: 0,
+    burden: 60,
+    speed: 0,
+    strength: 0,
+    dexterity: 0,
+    constitution: 0,
+    intelligence: 0,
+    charisma: 0,
+    wisdom: 0,
+    equipment: MapSchema [Map] {
+      '$items': [Map],
+      '$indexes': [Map],
+      deletedItems: {}
+    },
+    inventory: MapSchema [Map] {
+      '$items': Map(0) {},
+      '$indexes': Map(0) {},
+      deletedItems: {}
+    },
+    hit_points: 24,
+    max_points: 24,
+    armor_class: 0,
+    main_weapon: '',
+    main_weapon_type: '',
+    initiative_bonus: 0,
+    main_weapon_damage: 0,
+    main_weapon_attack_bonus: 0,
+    max_mana: Alchemy { earth: 64, fire: 64, water: 64, air: 64 },
+    mana_bonus: Alchemy { earth: 0, fire: 0, water: 0, air: 0 },
+    movement_disabled: false,
+    silenced: false,
+    disarmed: false,
+    blinded: false,
+    x: 26,
+    y: 29
+  }
+  ]
+}
+newCell.objects [Map Entries] {
+  [
+    'gameobject_03b06206b64419da3d036690d99c5eda',
+    GameObject {
+    id: [Getter/Setter],
+    name: [Getter/Setter],
+    lookup: [Getter/Setter],
+    spritePath: [Getter/Setter],
+    tag: [Getter/Setter],
+    data: {}
+  }
+  ]
+}
+currentCell.objects [Map Entries] {
+  [
+    'gameobject_03b06206b64419da3d036690d99c5eda',
+    GameObject {
+    id: [Getter/Setter],
+    name: [Getter/Setter],
+    lookup: [Getter/Setter],
+    spritePath: [Getter/Setter],
+    tag: [Getter/Setter],
+    data: {}
+  }
+  ],
+  [
+    'gameobject_7d9b7f6e319f9fa90078c7c61ed9bd19',
+    EntityObject {
+    id: [Getter/Setter],
+    name: [Getter/Setter],
+    lookup: [Getter/Setter],
+    spritePath: [Getter/Setter],
+    tag: [Getter/Setter],
+    data: {},
+    _state: 'idle',
+    object_id: 'human,player,m@0_1769259723843_lx86lq2cx',
+    type: '',
+    alias: '',
+    '$constructor_name': 'EntityObject',
+    class: [ 'cleric' ],
+    level: 1,
+    xp: 0,
+    burden: 60,
+    speed: 0,
+    strength: 0,
+    dexterity: 0,
+    constitution: 0,
+    intelligence: 0,
+    charisma: 0,
+    wisdom: 0,
+    equipment: MapSchema [Map] {
+      '$items': [Map],
+      '$indexes': [Map],
+      deletedItems: {}
+    },
+    inventory: MapSchema [Map] {
+      '$items': Map(0) {},
+      '$indexes': Map(0) {},
+      deletedItems: {}
+    },
+    hit_points: 24,
+    max_points: 24,
+    armor_class: 0,
+    main_weapon: '',
+    main_weapon_type: '',
+    initiative_bonus: 0,
+    main_weapon_damage: 0,
+    main_weapon_attack_bonus: 0,
+    max_mana: Alchemy { earth: 64, fire: 64, water: 64, air: 64 },
+    mana_bonus: Alchemy { earth: 0, fire: 0, water: 0, air: 0 },
+    movement_disabled: false,
+    silenced: false,
+    disarmed: false,
+    blinded: false,
+    x: 27,
+    y: 29
+  }
+  ]
+}
+newCell.objects [Map Entries] {
+  [
+    'gameobject_65aaf6fbf016b5f1db30b039bd629efb',
+    GameObject {
+    id: [Getter/Setter],
+    name: [Getter/Setter],
+    lookup: [Getter/Setter],
+    spritePath: [Getter/Setter],
+    tag: [Getter/Setter],
+    data: {}
+  }
+  ]
+}
+currentCell.objects [Map Entries] {
+  [
+    'gameobject_65aaf6fbf016b5f1db30b039bd629efb',
+    GameObject {
+    id: [Getter/Setter],
+    name: [Getter/Setter],
+    lookup: [Getter/Setter],
+    spritePath: [Getter/Setter],
+    tag: [Getter/Setter],
+    data: {}
+  }
+  ],
+  [
+    'gameobject_7d9b7f6e319f9fa90078c7c61ed9bd19',
+    EntityObject {
+    id: [Getter/Setter],
+    name: [Getter/Setter],
+    lookup: [Getter/Setter],
+    spritePath: [Getter/Setter],
+    tag: [Getter/Setter],
+    data: {},
+    _state: 'idle',
+    object_id: 'human,player,m@0_1769259723843_lx86lq2cx',
+    type: '',
+    alias: '',
+    '$constructor_name': 'EntityObject',
+    class: [ 'cleric' ],
+    level: 1,
+    xp: 0,
+    burden: 60,
+    speed: 0,
+    strength: 0,
+    dexterity: 0,
+    constitution: 0,
+    intelligence: 0,
+    charisma: 0,
+    wisdom: 0,
+    equipment: MapSchema [Map] {
+      '$items': [Map],
+      '$indexes': [Map],
+      deletedItems: {}
+    },
+    inventory: MapSchema [Map] {
+      '$items': Map(0) {},
+      '$indexes': Map(0) {},
+      deletedItems: {}
+    },
+    hit_points: 24,
+    max_points: 24,
+    armor_class: 0,
+    main_weapon: '',
+    main_weapon_type: '',
+    initiative_bonus: 0,
+    main_weapon_damage: 0,
+    main_weapon_attack_bonus: 0,
+    max_mana: Alchemy { earth: 64, fire: 64, water: 64, air: 64 },
+    mana_bonus: Alchemy { earth: 0, fire: 0, water: 0, air: 0 },
+    movement_disabled: false,
+    silenced: false,
+    disarmed: false,
+    blinded: false,
+    x: 28,
+    y: 29
+  }
+  ]
+}
+newCell.objects [Map Entries] {
+  [
+    'gameobject_a6b29f44689a251472222db60d920e6c',
+    GameObject {
+    id: [Getter/Setter],
+    name: [Getter/Setter],
+    lookup: [Getter/Setter],
+    spritePath: [Getter/Setter],
+    tag: [Getter/Setter],
+    data: {}
+  }
+  ]
+}
+🧱BLOCKED
+🧱BLOCKED
+🧱BLOCKED
 Terminate batch job (Y/N)? 

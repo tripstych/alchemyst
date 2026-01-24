@@ -1,4 +1,5 @@
-import { TileGrid } from "../schema/TileGrid";
+// import { TileGrid } from "../schema/TileGrid";
+import { Graph } from "../schema/Graph";
 
 interface PathNode {
   x: number;
@@ -17,14 +18,14 @@ interface SearchNode {
 export class Pathfinder {
   private readonly WALL_THRESHOLD = 100; // Tiles with movementCost >= this are impassable
 
-  constructor(private map: TileGrid) {
+  constructor(private map: Graph) {
     // Map is provided via constructor injection
   }
 
   /**
    * Get the current game world map
    */
-  private getMap(): TileGrid {
+  private getMap(): Graph {
     return this.map;
   }
 
@@ -49,8 +50,8 @@ export class Pathfinder {
 
     // Check if end position is walkable
     if (!this.isWalkable(endX, endY)) {
-      const tile = this.getMap().getTile(endX, endY);
-      console.error(`❌ End position not walkable: (${endX},${endY}) cost=${tile?.movementCost}`);
+      const tile = this.getMap().get(endX, endY);
+      console.error(`❌ End position not walkable: (${endX},${endY}) cost=${tile?.movement_cost}`);
       return null;
     }
 
@@ -111,8 +112,8 @@ export class Pathfinder {
           continue;
         }
 
-        const tile = this.getMap().getTile(neighbor.x, neighbor.y);
-        const movementCost = tile.movementCost ?? 1;
+        const tile = this.getMap().get(neighbor.x, neighbor.y);
+        const movementCost = tile.movement_cost ?? 1;
         const tentativeG = current.g + movementCost;
         const existingNode = openSet.get(neighborKey);
 
@@ -144,7 +145,7 @@ export class Pathfinder {
 
   /**
    * Find a path using Dijkstra's algorithm (uniform cost search)
-   * Useful when movement costs vary across tiles
+   * Useful when movement costs vary acrosss cells
    */
   findPathDijkstra(
     startX: number,
@@ -216,8 +217,8 @@ export class Pathfinder {
           continue;
         }
 
-        const tile = this.getMap().getTile(neighbor.x, neighbor.y);
-        const movementCost = tile.movementCost ?? 1;
+        const tile = this.getMap().get(neighbor.x, neighbor.y);
+        const movementCost = tile.movement_cost ?? 1;
         const altDistance = currentDist + movementCost;
 
         if (altDistance < (distances.get(neighborKey) ?? Infinity)) {
@@ -301,13 +302,13 @@ export class Pathfinder {
       return false;
     }
 
-    const tile = this.getMap().getTile(x, y);
+    const tile = this.getMap().get(x, y);
     if (!tile) {
       return false;
     }
 
-    // Only check movement cost - tiles with cost >= WALL_THRESHOLD are impassable
-    const cost = tile.movementCost ?? 1;
+    // Only check movement cost - cells with cost >= WALL_THRESHOLD are impassable
+    const cost = tile.movement_cost ?? 1;
     return cost < this.WALL_THRESHOLD;
   }
 
@@ -362,14 +363,20 @@ export class Pathfinder {
   /**
    * Manhattan distance heuristic
    */
-  private manhattan(x1: number, y1: number, x2: number, y2: number): number {
+  manhattan(x1: number, y1: number, x2: number, y2: number): number {
+    return Pathfinder.Manhattan(x1,y1,x2,y2);
+  }
+  static Manhattan(x1: number, y1: number, x2: number, y2: number): number {
     return Math.abs(x1 - x2) + Math.abs(y1 - y2);
   }
 
   /**
    * Euclidean distance heuristic
    */
-  private euclidean(x1: number, y1: number, x2: number, y2: number): number {
+  euclidean(x1: number, y1: number, x2: number, y2: number): number {
+    return Pathfinder.Euclidean(x1,y1,x2,y2);
+  }
+  static Euclidean(x1: number, y1: number, x2: number, y2: number): number {
     const dx = x1 - x2;
     const dy = y1 - y2;
     return Math.sqrt(dx * dx + dy * dy);
@@ -459,7 +466,7 @@ export class Pathfinder {
       if (visited.has(key)) continue;
       visited.add(key);
 
-      const tile = this.getMap().getTile(x, y);
+      const tile = this.getMap().get(x, y);
       if (tile?.tags.has('corridor')) return {x, y};  // Found nearest corridor
 
       // Add neighbors to queue

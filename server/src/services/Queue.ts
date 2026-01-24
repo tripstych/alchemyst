@@ -1,6 +1,7 @@
+// TODO - integrate
 import { EntityObject } from "../schema/EntityObject";
 import { MyState } from "../schema/MyState";
-import { TileGrid } from "../schema/TileGrid";
+import { Graph } from "../schema/Graph";
 
 const INTERVAL = 50;//ms;
 export class Queue {
@@ -9,7 +10,7 @@ export class Queue {
     static init(state:MyState,player:EntityObject) {
         setInterval(()=>{
             state.viewMap=state.viewMap;
-            // TileGrid.copyView(state.map, state.viewMap, player.x, player.y);
+            // Graph.createView(state.map, state.viewMap, player.x, player.y);
         }, INTERVAL);
     }
 

@@ -1,17 +1,5 @@
-export interface Tile {
-  x: number;
-  y: number;
-  types: string[];
-  tile_ids: string[];
-  tags: string;
-  movementCost?: number;
-}
-
-export interface ViewMap {
-  width: number;
-  height: number;
-  tiles: Tile[];
-}
+// Import Graph from the schema
+import { Graph } from '../schema/Graph';
 
 export interface Player {
   id: string;
@@ -30,8 +18,25 @@ export interface Enemy {
   type?: string;
 }
 
+// Define ViewMap interface for compatibility with existing code
+export interface ViewMap {
+  width: number;
+  height: number;
+  tiles: Tile[];
+}
+
+// Define Tile interface for compatibility with renderer
+export interface Tile {
+  x: number;
+  y: number;
+  tags: string;
+  types: string[];
+  tile_ids: string[];
+  movementCost?: number;
+}
+
 export interface GameState {
-  viewMap?: ViewMap;
+  viewMap?: ViewMap | Graph;
 }
 
 export interface TexturePackFrame {
@@ -71,7 +76,7 @@ export interface TexturePackData {
 }
 
 export interface GameConfig {
-  tileSize: number;
+  cellSize: number;
   viewportWidth: number;
   viewportHeight: number;
   serverUrl: string;

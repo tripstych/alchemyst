@@ -1,86 +1,46 @@
-import { TileGrid } from "../schema/TileGrid";
+import { GameObject } from "../schema/GameObject";
+import { Graph } from "../schema/Graph";
 
+/**
+ * DungeonHelper - Utility for dungeon generation
+ * The ONLY authorized place where Cell.clearCell() should be called
+ * Cells should never be cleared during runtime/gameplay
+ */
 export class DungeonHelper {
   /**
-   * Draw a line of tiles from (x1, y1) to (x2, y2)
-   * @param grid - The TileGrid to draw on
-   * @param x1 - Starting X coordinate
-   * @param y1 - Starting Y coordinate
-   * @param x2 - Ending X coordinate
-   * @param y2 - Ending Y coordinate
-   * @param token - The tile token to use
-   * @param fillToken - The token to fill the line with (if different from borders)
-   * @param hasCaps - Whether to cap the ends with the fill token
+   * Draw a single cell with a terrain GameObject
+   * This is called ONLY during dungeon generation
    */
-  static drawLine(
-    grid: TileGrid,
-    x1: number,
-    y1: number,
-    x2: number,
-    y2: number,
-    token: string,
-    fillToken?: string,
-    hasCaps: boolean = true
-  ): void {
-    const dx = Math.abs(x2 - x1);
-    const dy = Math.abs(y2 - y1);
-    const sx = x1 < x2 ? 1 : -1;
-    const sy = y1 < y2 ? 1 : -1;
-    let err = dx - dy;
-    let x = x1;
-    let y = y1;
-    let steps = 0;
-    const totalSteps = dx + dy;
-
-    while (true) {
-      // Skip caps if hasCaps is false and we're at the endpoints
-      if (hasCaps || (steps !== 0 && steps !== totalSteps)) {
-        grid.addTileToken(x, y, token);
-      }
-
-      if (x === x2 && y === y2) break;
-
-      const e2 = 2 * err;
-      if (e2 > -dy) {
-        err -= dy;
-        x += sx;
-      }
-      if (e2 < dx) {
-        err += dx;
-        y += sy;
-      }
-      steps++;
+  static draw(graph: Graph, x: number, y: number, tag: string): void {
+    try {
+      const cell = graph.get(x, y);
+      cell.clearCell(); // Only authorized use of clearCell()
+      // Create a terrain GameObject with the token as lookup
+      cell.setTag(tag);
+    } catch (e) {
+      // Out of bounds, skip
     }
   }
 
-
-  static draw(grid:TileGrid,x:number,y:number,token:string) {
-    const tile = grid.getTile(x,y);
-    tile.clearTile();
-    tile.addTileToken(token);
-  }
-
-
-
   /**
    * Draw a filled or bordered rectangle
-   * @param grid - The TileGrid to draw on
+   * @param graph - The Graph to draw on
    * @param x1 - Top-left X coordinate
    * @param y1 - Top-left Y coordinate
    * @param x2 - Bottom-right X coordinate
    * @param y2 - Bottom-right Y coordinate
-   * @param borderToken - The tile token for borders
-   * @param fillToken - The tile token for interior (if undefined, no fill)
-   * @param borderWidth - Width of the border in tiles (default: 1)
+   * @param borderTag - The GameObject token for borders (e.g., "wall")
+   * @param fillTag - The GameObject token for interior (e.g., "floor")
+   * @param borderWidth - Width of the border in cells (default: 1)
    */
   static drawRect(
-    grid: TileGrid,
+    graph: Graph,
     x1: number,
     y1: number,
     x2: number,
     y2: number,
-    borderToken: string,
-    fillToken?: string,
+    borderTag: string,
+    fillTag?: string,
     borderWidth: number = 1
   ): void {
     const minX = Math.min(x1, x2);
@@ -98,9 +58,9 @@ export class DungeonHelper {
         const distFromEdge = Math.min(distFromLeft, distFromRight, distFromTop, distFromBottom);
 
         if (distFromEdge < borderWidth) {
-          DungeonHelper.draw(grid,x,y,borderToken);
-        } else if (fillToken) {
-          DungeonHelper.draw(grid,x,y,fillToken);
+          DungeonHelper.draw(graph, x, y, borderTag);
+        } else if (fillTag) {
+          DungeonHelper.draw(graph, x, y, fillTag);
         }
       }
     }
@@ -108,16 +68,9 @@ export class DungeonHelper {
 
   /**
    * Draw a filled or bordered circle using Bresenham's algorithm
-   * @param grid - The TileGrid to draw on
-   * @param centerX - Center X coordinate
-   * @param centerY - Center Y coordinate
-   * @param radius - Circle radius in tiles
-   * @param borderToken - The tile token for the border
-   * @param fillToken - The tile token for interior (if undefined, no fill)
-   * @param borderWidth - Width of the border in tiles (default: 1)
    */
   static drawCircle(
-    grid: TileGrid,
+    graph: Graph,
     centerX: number,
     centerY: number,
     radius: number,
@@ -132,7 +85,7 @@ export class DungeonHelper {
       let decisionParameter = 3 - 2 * r;
 
       while (x >= y) {
-        this.drawCirclePoints(grid, centerX, centerY, x, y, borderToken);
+        this.drawCirclePoints(graph, centerX, centerY, x, y, borderToken);
 
         if (decisionParameter <= 0) {
           decisionParameter = decisionParameter + 4 * y + 6;
@@ -153,7 +106,7 @@ export class DungeonHelper {
         let decisionParameter = 3 - 2 * fillRadius;
 
         while (x >= y) {
-          this.drawCirclePoints(grid, centerX, centerY, x, y, fillToken);
+          this.drawCirclePoints(graph, centerX, centerY, x, y, fillToken);
 
           if (decisionParameter <= 0) {
             decisionParameter = decisionParameter + 4 * y + 6;
@@ -171,7 +124,7 @@ export class DungeonHelper {
    * Helper method to draw the 8 symmetrical points of a circle
    */
   private static drawCirclePoints(
-    grid: TileGrid,
+    graph: Graph,
     centerX: number,
     centerY: number,
     x: number,
@@ -190,9 +143,11 @@ export class DungeonHelper {
     ];
 
     for (const [px, py] of points) {
-      const tile = grid.getTile(px,py);
-      tile.clearTile();
-      tile.addTileToken(token);
+      try {
+        DungeonHelper.draw(graph, px, py, token);
+      } catch (e) {
+        // Out of bounds, skip
+      }
     }
   }
 }

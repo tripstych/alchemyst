@@ -1,10 +1,8 @@
-import { Sprites } from "./Sprites";
-import { TileGrid } from "../schema/TileGrid";
-import { Enemy, EntityObject } from "../schema/EntityObject";
+import { Graph } from "../schema/Graph";
+import { EntityObject } from "../schema/EntityObject";
 import { Random } from "./Random";
 import { GameConfig } from "../config/GameConfig";
-import { Position } from "./Action";
-import { GameObject } from "../schema/GameObject";
+import { GraphService } from "./GraphService";
 
 export class EntityService {
 
@@ -62,52 +60,47 @@ export class EntityService {
         entity.hit_points = Math.max(1, entity.hit_points);
     }
 
-    static spawn(entity:EntityObject, map:TileGrid) {
-        const tile = map.getFreeTile();
-        tile.addObjectId(entity.id);
-        const res = Sprites.findSprite("player");
-        tile.addTileId(res.path);
-
-        entity.x = tile.x;
-        entity.y = tile.y;
+    static spawn(entity: EntityObject, map: Graph) {
+        const cell = map.getFreeCell();
+        entity.x = cell.x;
+        entity.y = cell.y;
+        cell.setObject(entity);
         return;
     }
 
     /**
      * Move entity to a new position
      */
-    static move(pc: EntityObject, newX: number, newY: number, map: TileGrid): boolean {
-        // console.log(pc.$constructor_name,newX,newY);
+    static move(ent: EntityObject, xTobe: number, yTobe: number, map: Graph): boolean {
         const MAX = 90;
-        const newTile = map.getTile(newX, newY);
-        const thisTile = map.getTile(pc.x,pc.y);
-        thisTile.getObjectIds().forEach((objectId) => {
-            const obj = GameObject.getObjectById(objectId);
-            if (obj.id!=EntityService.getPlayer().id) {
-            }
-        })
+        // this is here for debugging more than anything.. SHIT WE FORGET
+        try {
+            const newCell = map.get(xTobe, yTobe);
+            const curCell = map.get(ent.x, ent.y);
 
-        if (!newTile) {
+            if (newCell.movement_cost >= MAX) {
+                console.log('🧱BLOCKED')
+                return false;
+            }
+
+            // console.log("currentCell.objects",currentCell.getObjects().entries());
+            // console.log("newCell.objects",newCell.getObjects().entries());
+            curCell.removeObject(ent);
+            ent.updatePosition(xTobe,yTobe);
+            newCell.setObject(ent);
+            return true;
+        } catch (e) {
+            console.error(`Move failed: ${e}`);
+            console.trace();
+            process.exit();
             return false;
         }
-        if (newTile.movementCost>=MAX) {
-            // TODO :: TRIGGER SOME SHIT
-            return;
-        }
-        // console.log('movestep',newX,newY)
-
-        const currentTile = map.getTile(pc.x, pc.y);
-        currentTile.swapWith(newTile);
-        pc.x = newX;
-        pc.y = newY;
-
-        return true;
     }
 
     /**
      * Move entity toward target position one step
      */
-    static moveToward(npc: EntityObject, targetX: number, targetY: number, map: TileGrid): boolean {
+    static moveToward(npc: EntityObject, targetX: number, targetY: number, map: Graph): boolean {
         const dx = Math.sign(targetX - npc.x);
         const dy = Math.sign(targetY - npc.y);
         const newX = npc.x + dx;
@@ -125,7 +118,7 @@ export class EntityService {
     /**
      * Move entity away from source position one step
      */
-    static moveAwayFrom(npc: EntityObject, sourceX: number, sourceY: number, map: TileGrid): boolean {
+    static moveAwayFrom(npc: EntityObject, sourceX: number, sourceY: number, map: Graph): boolean {
         const dx = Math.sign(npc.x - sourceX);
         const dy = Math.sign(npc.y - sourceY);
         return this.move(npc, npc.x + dx, npc.y + dy, map);
@@ -134,7 +127,7 @@ export class EntityService {
     /**
      * Move entity in random direction
      */
-    static moveRandom(npc: EntityObject, map: TileGrid): boolean {
+    static moveRandom(npc: EntityObject, map: Graph): boolean {
         const directions = [
             { dx: 0, dy: -1 },
             { dx: 0, dy: 1 },
@@ -172,7 +165,7 @@ export class EntityService {
      * Queue movement to target with pathfinding
      * Returns promise that resolves when movement completes
      */
-    static async autoMove(npc: EntityObject, targetX: number, targetY: number, map: TileGrid): Promise<{ arrived: boolean }> {
+    static async autoMove(npc: EntityObject, targetX: number, targetY: number, map: Graph): Promise<{ arrived: boolean }> {
         const MOVE_INTERVAL = 100;
 
         return new Promise((resolve) => {

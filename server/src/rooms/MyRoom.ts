@@ -1,6 +1,6 @@
 import { Room, Client } from "@colyseus/core";
 import { MyState } from "../schema/MyState";
-import { TileGrid } from "../schema/TileGrid";
+import { Graph } from "../schema/Graph";
 import { Bootstrap } from "../services/Bootstrap";
 import { EntityObject } from "../schema/EntityObject";
 import { EntityService } from "../services/EntityService";
@@ -49,7 +49,7 @@ export class MyRoom extends Room<MyState> {
       const y =this.player.y + data.y;
       // console.log('called move entity',x,y);
       EntityService.move(this.player, x, y, this.state.map);
-      TileGrid.copyView(this.state.map, this.state.viewMap, this.player.x, this.player.y);
+      Graph.createView(this.state.map, this.state.viewMap, this.player.x, this.player.y);
     });
 
 

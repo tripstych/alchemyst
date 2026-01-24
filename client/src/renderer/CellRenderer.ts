@@ -1,13 +1,13 @@
 import { Container, Sprite, Texture, Rectangle } from 'pixi.js';
-import type { Tile, TexturePackData } from '../types';
+import type { Tile as Cell, TexturePackData } from '../types';
 import { CONFIG } from '../config/constants';
 import { logger } from '../utils/logger';
 
-export class TileRenderer {
+export class CellRenderer {
   private container: Container;
   private texturePackData: TexturePackData;
   private baseTexture: Texture;
-  private tileSprites: Map<string, Sprite> = new Map();
+  private cellSprites: Map<string, Sprite> = new Map();
 
   constructor(container: Container, texturePackData: TexturePackData, baseTexture: Texture) {
     this.container = container;
@@ -15,16 +15,17 @@ export class TileRenderer {
     this.baseTexture = baseTexture;
   }
 
-  renderTiles(tiles: Tile[]): void {
+  renderTiles(tiles: Cell[]): void {
     // Clear existing sprites
     this.clearTiles();
 
-    for (const tile of tiles) {
-      this.renderTile(tile);
+    for (const cell of tiles) {
+      this.renderTile(cell);
     }
   }
 
-  private renderTile(tile: Tile): void {
+  private renderTile(cell: Cell): void {
+    console.log(cell.tile_ids);
 
     const tints = {
       'ally': '#00ff00',
@@ -34,26 +35,26 @@ export class TileRenderer {
     }
 
 
-    if (!tile.tile_ids || tile.tile_ids.length === 0) {
-      logger.debug(`No tile_ids for tile at (${tile.x}, ${tile.y})`);
+    if (!cell.tile_ids || cell.tile_ids.length === 0) {
+      logger.debug(`No tile_ids for tile at (${cell.x}, ${cell.y})`);
       return;
     }
     // Render all tile_ids as layered sprites
-    for (const tileId of tile.tile_ids) {
-      const frameData = this.texturePackData.frames?.[tileId];
+    for (const cellId of cell.tile_ids) {
+      const frameData = this.texturePackData.frames?.[cellId];
       // if (tile.tags) {console.log(tile.tags);}
 
       if (!frameData) {
-        logger.warn(`Texture frame not found for tile ID: ${tileId}`);
+        logger.warn(`Texture frame not found for tile ID: ${cellId}`);
         continue;
       }
 
       try {
-        const sprite = this.createTileSprite(tileId, frameData);
-        sprite.x = tile.x * CONFIG.tileSize;
-        sprite.y = tile.y * CONFIG.tileSize;
+        const sprite = this.createCellSprite(cellId, frameData);
+        sprite.x = cell.x * CONFIG.cellSize;
+        sprite.y = cell.y * CONFIG.cellSize;
 
-        if ( tints.hasOwnProperty(tile.tags) ) {
+        if ( tints.hasOwnProperty(cell.tags) ) {
           // sprite.tint = tints[tile.tags];
         }
 
@@ -61,20 +62,20 @@ export class TileRenderer {
         this.container.addChild(sprite);
         
         // Store sprites as an array per tile position for layering
-        const key = `${tile.x},${tile.y}`;
-        if (!this.tileSprites.has(key)) {
-          this.tileSprites.set(key, sprite);
+        const key = `${cell.x},${cell.y}`;
+        if (!this.cellSprites.has(key)) {
+          this.cellSprites.set(key, sprite);
         } else {
           // For multiple sprites, we could store as array or just let them layer
           // For now, just add to container - they'll layer in order of tile_ids
         }
       } catch (error) {
-        logger.error(`Failed to create sprite for tile ${tileId}:`, error);
+        logger.error(`Failed to create sprite for cell ${cellId}:`, error);
       }
     }
   }
 
-  private createTileSprite(_tileId: string, frameData: any): Sprite {
+  private createCellSprite(_tileId: string, frameData: any): Sprite {
     const sprite = new Sprite({
       texture: new Texture({
         source: this.baseTexture.source,
@@ -87,8 +88,8 @@ export class TileRenderer {
       }),
     });
 
-    sprite.width = CONFIG.tileSize;
-    sprite.height = CONFIG.tileSize;
+    sprite.width = CONFIG.cellSize;
+    sprite.height = CONFIG.cellSize;
     
     // Set sprite properties for better rendering
     sprite.roundPixels = true;
@@ -97,12 +98,12 @@ export class TileRenderer {
     return sprite;
   }
 
-  updateTile(tile: Tile): void {
+  updateTile(tile: Cell): void {
     // Remove existing sprite at this position
-    const existingSprite = this.tileSprites.get(`${tile.x},${tile.y}`);
+    const existingSprite = this.cellSprites.get(`${tile.x},${tile.y}`);
     if (existingSprite) {
       this.container.removeChild(existingSprite);
-      this.tileSprites.delete(`${tile.x},${tile.y}`);
+      this.cellSprites.delete(`${tile.x},${tile.y}`);
     }
 
     // Render new tile
@@ -111,10 +112,10 @@ export class TileRenderer {
 
   clearTiles(): void {
     this.container.removeChildren();
-    this.tileSprites.clear();
+    this.cellSprites.clear();
   }
 
-  getTileCount(): number {
-    return this.tileSprites.size;
+  getCellCount(): number {
+    return this.cellSprites.size;
   }
 }

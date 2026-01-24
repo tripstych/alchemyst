@@ -1,12 +1,7 @@
-import { Random } from "../services/Random";
-import { MapSchema, Schema, type } from "@colyseus/schema";
+import { MapSchema } from "@colyseus/schema";
 import { Alchemy } from "./Alchemy";
-// import { StatusEffect } from './StatusEffect';
-import { GameObject } from "./GameObject";
+import { GameObject } from "./Graph";
 
-import { GameConfig } from "../config/GameConfig";
-
-interface Position { x:number, y:number };
 export class EntityObject extends GameObject {
 
     private _state: string = "idle";
@@ -18,8 +13,15 @@ export class EntityObject extends GameObject {
     x:number;
     y:number;
     // Gets set when we use Tile.addObjectId(entityObject.id)
+    updatePosition(x:number,y:number) {
+        this.x = x;
+        this.y = y;
+    }
 
     type: string = "";//player,enemy,npc
+
+    // TODO:  REDACT - Use new gameobject creation methods using lookup
+    alias: string = "";//player,enemy,npc
 
     $constructor_name:string = "";
 
@@ -73,8 +75,8 @@ export class EntityObject extends GameObject {
     disarmed: boolean = false;  // can't use weapon attacks
     blinded: boolean = false;  // reduced accuracy
 
-    constructor(tag: string,lookupKey?: string, options?: Object) {
-        super(lookupKey);
+    constructor(tag: string,lookupKey?: string, data?: Object) {
+        super(tag,lookupKey);
         this.equipment = new MapSchema<string>();
         const slots = ["head", "neck", "shoulders", "chest", "body", "waist", "leftarm", "rightarm", "hands", "leftring", "rightring", "feet", "mainhand", "offhand", "ranged", "ammo", "back", "quiver"]
         for (const slot of slots) {
@@ -85,7 +87,7 @@ export class EntityObject extends GameObject {
 
         this.$constructor_name = this.constructor.name;
 
-        Object.assign(this,options);
+        Object.assign(this,data);
     }
 
     toObject() {
@@ -105,6 +107,12 @@ export class EntityObject extends GameObject {
     setState(state: string, data: any) {
         this._state = state;
         this._state_data = data;
+    }
+
+    private children: GameObject[];
+
+    getChildren(): GameObject[] {
+       return this.children; 
     }
 
     /* TODO: reconsider having these function here rather than encapsulated in a service */

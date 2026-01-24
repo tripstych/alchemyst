@@ -1,10 +1,10 @@
 import { Schema, type } from "@colyseus/schema";
 
-import { TileGrid } from "./TileGrid";
+import { Graph } from "./Graph";
 export class MyState extends Schema {
 
-  @type(TileGrid) viewMap: TileGrid;
-  @type(TileGrid) map: TileGrid;
-
+  @type(Graph) viewMap: Graph;
+  /* we don't need this serialized, only the viewMap */
+  map: Graph;
 
 }

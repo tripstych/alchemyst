@@ -1,7 +1,7 @@
 import { Application, Assets, Container, Sprite, Texture } from "pixi.js";
 import { Client } from "colyseus.js";
 
-interface Tile {
+interface Cell {
   x: number;
   y: number;
   types: string[];
@@ -11,7 +11,7 @@ interface Tile {
 interface ViewMap {
   width: number;
   height: number;
-  tiles: Tile[];
+  cells: Cell[];
 }
 
 const TILE_SIZE = 32;
@@ -34,7 +34,7 @@ const TILE_SIZE = 32;
   function renderViewMap(viewMap: ViewMap) {
     tileContainer.removeChildren();
 
-    for (const tile of viewMap.tiles) {
+    for (const tile of viewMap.cells) {
       if (!tile.tile_ids || tile.tile_ids.length === 0) continue;
 
       const tileId = tile.tile_ids[0];

@@ -1,4 +1,5 @@
-import { Schema, type } from "@colyseus/schema";
+import _ from "lodash";
+import { MapSchema, Schema, type } from "@colyseus/schema";
 import md5 from 'md5';
 import { Dictionary, DictionaryElement } from "./Dictionary";
 import { uniqueId } from "lodash";
@@ -15,12 +16,19 @@ import { SpriteDB } from "./SpriteDB";
 export class GameObject extends Schema {
     /** Unique identifier generated from timestamp hash */
     id: string = "";
-    tag: string = "";
+    private _tag: string = "";
+    public get tag(): string {
+        return this._tag;
+    }
+    public set tag(value: string) {
+        this._tag = value;
+    }
     data: object = {};
     type: string = "";//player,enemy,npc
     lookup: string = "";
     spritePath: string = "";
     $constructor_name:string = "";
+    private _ownedItems:MapSchema<GameObject> = new MapSchema<GameObject>();
 
     /** Sprite lookup pattern: "pattern1,pattern2@index" - patterns are comma-separated, @index specifies exact sprite.
      *  Without @index, a random matching sprite is selected from SpriteDB */
@@ -43,7 +51,6 @@ export class GameObject extends Schema {
             console.trace();
         }
 
-        this.tag = tag;
         this.$constructor_name = this.constructor.name;
 
         if (spriteLookup) {
@@ -62,17 +69,24 @@ export class GameObject extends Schema {
             }
         }
         if (dictionaryLookup) {
-            const elements = Dictionary.Find((el: DictionaryElement) => el.word === dictionaryLookup);
-            if (elements && elements.length > 0) {
-                this.data = elements[0];
-                console.log(`📚 Loaded dictionary element: ${dictionaryLookup}`, elements[0]);
-            } else {
-                console.warn(`⚠️ Dictionary lookup failed: ${dictionaryLookup} not found`);
-            }
+            const element = Dictionary.find(dictionaryLookup);
+            Object.assign(this.data,element);
         }
 
-
     }
+
+    addItem(gameObject:GameObject) {
+        this._ownedItems.set(gameObject.id,gameObject);
+    }
+
+    getItems() {
+        return this._ownedItems;
+    }
+
+    getItem(id:string) {
+        return this._ownedItems.get(id);
+    }
+
 }
 
 

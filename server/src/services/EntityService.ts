@@ -5,6 +5,8 @@ import { EntityObject } from "../schema/EntityObject";
 import { Random } from "./Random";
 import { GameConfig } from "../config/GameConfig";
 import { GraphService } from "./GraphService";
+import { Behaviours } from "./Behaviours";
+import { BehaviorService } from "./BehaviorService";
 
 export class EntityService {
 
@@ -15,7 +17,7 @@ export class EntityService {
     static getPlayer():EntityObject {
         return this._player;
     }
-    
+   
     static randomizeStats(entity:EntityObject) {
         const rand = new Random();
         const rando = "speed,strength,dexterity,constitution,intelligence,charisma,wisdom";
@@ -56,7 +58,7 @@ export class EntityService {
 
         // 4. The Hard Cap (1-64 System)
         entity.hit_points = Math.min(64, total);
-        entity.max_points = entity.hit_points;
+        entity.max_hp = entity.hit_points;
 
         // Ensure at least 1 HP
         entity.hit_points = Math.max(1, entity.hit_points);
@@ -70,6 +72,18 @@ export class EntityService {
         return;
     }
 
+    static terminate(entity:EntityObject) {
+        const cell = Graph.getGraph('mainMap').get(entity.x,entity.y);
+        entity.getItems().forEach((item:GameObject)=>{
+            cell.addObject(item);
+        });
+
+        // CRITICAL: Stop all behaviors and cleanup services
+        BehaviorService.detach(entity.id);
+
+        cell.removeObject(entity);
+    }
+ 
     /**
      * Move entity to a new position
      */
@@ -84,6 +98,10 @@ export class EntityService {
                 console.log('🧱BLOCKED')
                 return false;
             }
+
+
+            /* Combt engagement triggers */
+
             let enemy: EntityObject | null = null;
             newCell.getObjects().forEach((gameObject:GameObject)=>{
                 if (gameObject instanceof EntityObject && gameObject.tag.indexOf('enemy')===0) {

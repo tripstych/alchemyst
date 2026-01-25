@@ -32,6 +32,7 @@ export interface Tile {
   tags: string;
   types: string[];
   tile_ids: string[];
+  objectInfo?: string;
   movementCost?: number;
 }
 

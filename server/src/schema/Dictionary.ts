@@ -54,11 +54,9 @@ export class Dictionary {
     return element;
   }
 
-  find(query: any): DictionaryElement[] {
-    return _.filter(Array.from(Dictionary.elements.values()), query);
-  }
-  static Find(query: any): DictionaryElement[] {
-    return _.filter(Array.from(Dictionary.elements.values()), query);
+  static find(dictionaryLookup: any): any {
+    const element = _.find(Array.from(Dictionary.elements.entries()), ([key, value]) => key === dictionaryLookup);
+    return element;
   }
 
 }

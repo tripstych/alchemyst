@@ -1,4 +1,5 @@
 import { EntityObject } from "../../schema/EntityObject";
+import { EntityService } from "../EntityService";
 import { DamageResult, DamageType } from "./types";
 
 /**
@@ -68,8 +69,12 @@ export class DamageApplier {
     }
 
     // Determine defeat/death state
-    const isDefeated = currentHp === 0 && previousHp > 0;
-    const isDead = currentHp === 0;
+    const isDefeated = currentHp <= 0 && previousHp > 0;
+    const isDead = currentHp <= 0;
+    if (isDead) {
+      target.setState("dead",{});
+      EntityService.terminate(target);
+    }
 
     // Record in damage history
     this.recordDamage(target.id, amount, damageType, sourceId);

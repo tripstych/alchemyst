@@ -148,6 +148,7 @@ export class NetworkManager extends EventTarget {
           tags: cell.tag,
           types: cell.tag ? [cell.tag] : [],
           tile_ids: cell.spritePaths ? cell.spritePaths.split(';').filter((path: string) => path.length > 0) : [],
+          objectInfo: cell.objectInfo,
           movementCost: cell.movement_cost
         }))
       } : undefined

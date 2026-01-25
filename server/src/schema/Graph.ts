@@ -1,10 +1,10 @@
-import _, { isNumber, uniqueId } from 'lodash';
-import { Random } from 'random-js';
-import { type, Schema, MapSchema, ArraySchema } from "@colyseus/schema";
-
+import md5 from 'md5';
 import { Cell } from "./Cell";
+import { Random } from 'random-js';
 import { Position } from "./Position";
 export { GameObject } from "./GameObject";
+import _, { isNumber, uniqueId } from 'lodash';
+import { type, Schema, MapSchema, ArraySchema } from "@colyseus/schema";
 
 
 
@@ -15,6 +15,8 @@ export { GameObject } from "./GameObject";
  * Stores Cells in a flat array with toroidal coordinate wrapping.
  */
 export class Graph extends Schema {
+    id: string;
+    static graphs:MapSchema<Graph> = new MapSchema<Graph>();
     @type("number") width: number;
     @type("number") height: number;
     @type([Cell]) tiles: ArraySchema<Cell> = new ArraySchema<Cell>();
@@ -23,12 +25,23 @@ export class Graph extends Schema {
      * @param {number} width - Width of the graph
      * @param {number} height - Height of the graph
      */
-    constructor(width: number, height: number) {
+    constructor(width: number, height: number, id?:string) {
         super();
+        this.id = id || md5(uniqueId());
         this.width = width;
         this.height = height;
         this.initializeGrid();
+        Graph.graphs.set(this.id,this);
     }
+
+    static getGraph(id:string):Graph {
+        return Graph.graphs.get(id);
+    }
+
+    static setGraph(id:string,graph:Graph):void {
+        Graph.graphs.set(id,graph);
+    }
+
 
     /**
      * Initializes the grid with Cell instances at each coordinate
@@ -244,6 +257,7 @@ export class Graph extends Schema {
                 cell.tag = source.tag;
                 cell.movement_cost = source.movement_cost;
                 cell.spritePaths = source.spritePaths || "";
+                cell.objectInfo = source.objectInfo || "";
             }
         }
     }

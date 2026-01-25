@@ -14,6 +14,7 @@ export class Cell extends Schema {
     /** Movement cost for pathfinding/traversal (default 0) */
     /** GameObjects contained in this cell (terrain and entities) */
     @type("string") tag: string;
+    @type("string") objectInfo:string = "";
     @type("string") spritePaths:string = "";
     _objects: MapSchema<GameObject> = new MapSchema<GameObject>;
     movement_cost = 0;
@@ -79,14 +80,33 @@ export class Cell extends Schema {
     addObject(gameObject: GameObject) {
         this.setObject(gameObject);
     }
-
     setObject(gameObject: GameObject) {
         this.objects.set(gameObject.id, gameObject);
         // Immediately rebuild spritePaths from all GameObjects' fixed sprite paths
+        this.updateEncoded();
+    }
+    updateEncoded() {
         this.spritePaths = Array.from(this.objects.values())
             .filter(obj => obj.spritePath)
             .map(obj => obj.spritePath)
             .join(";");
+        const data: Record<string, any> = {};
+        this.objects.forEach((val: GameObject, key: string) => {
+            const anyVal = val as any;
+            data[key] = {
+                id: val.id,
+                tag: val.tag,
+                type: val.type,
+                lookup: val.lookup,
+                spritePath: val.spritePath,
+                data: val.data,
+                hit_points: anyVal.hit_points,
+                max_hp: anyVal.max_hp,
+                x: anyVal.x,
+                y: anyVal.y,
+            };
+        });
+        this.objectInfo = JSON.stringify(data);
     }
 
     /**
@@ -120,26 +140,18 @@ export class Cell extends Schema {
     }
 
 
-    removeObject(obj:GameObject) {
-        this.objects.delete(obj.id);
+    removeObject(gameObject:GameObject) {
+        this.objects.delete(gameObject.id);
         // Rebuild spritePaths after removing object
-        this.spritePaths = Array.from(this.objects.values())
-            .filter(obj => obj.spritePath)
-            .map(obj => obj.spritePath)
-            .join(";");
+        this.updateEncoded();
     }
 
     /**
-     * Sets all objects in this cell (replaces entire collection)
+     * Just an alias for setObjects
      * @param {any} value - MapSchema of GameObjects to set
      */
     setValue(value: any): void {
-        this.objects = value;
-        // Rebuild spritePaths from new objects
-        this.spritePaths = Array.from(this.objects.values())
-            .filter(obj => obj.spritePath)
-            .map(obj => obj.spritePath)
-            .join(";");
+        this.setObjects(value);
     }
 
 }

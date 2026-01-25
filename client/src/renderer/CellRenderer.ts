@@ -1,4 +1,4 @@
-import { Container, Sprite, Texture, Rectangle } from 'pixi.js';
+import { Container, Sprite, Texture, Rectangle, Graphics } from 'pixi.js';
 import type { Tile as Cell, TexturePackData } from '../types';
 import { CONFIG } from '../config/constants';
 import { logger } from '../utils/logger';
@@ -7,7 +7,7 @@ export class CellRenderer {
   private container: Container;
   private texturePackData: TexturePackData;
   private baseTexture: Texture;
-  private cellSprites: Map<string, Sprite> = new Map();
+  private cellNodes: Map<string, Container> = new Map();
 
   constructor(container: Container, texturePackData: TexturePackData, baseTexture: Texture) {
     this.container = container;
@@ -25,7 +25,6 @@ export class CellRenderer {
   }
 
   private renderTile(cell: Cell): void {
-    console.log(cell.tile_ids);
 
     const tints = {
       'ally': '#00ff00',
@@ -39,6 +38,12 @@ export class CellRenderer {
       logger.debug(`No tile_ids for tile at (${cell.x}, ${cell.y})`);
       return;
     }
+
+    const key = `${cell.x},${cell.y}`;
+    const cellContainer = new Container();
+    cellContainer.x = cell.x * CONFIG.cellSize;
+    cellContainer.y = cell.y * CONFIG.cellSize;
+
     // Render all tile_ids as layered sprites
     for (const cellId of cell.tile_ids) {
       const frameData = this.texturePackData.frames?.[cellId];
@@ -51,30 +56,51 @@ export class CellRenderer {
 
       try {
         const sprite = this.createCellSprite(cellId, frameData);
-        sprite.x = cell.x * CONFIG.cellSize;
-        sprite.y = cell.y * CONFIG.cellSize;
 
         if ( tints.hasOwnProperty(cell.tags) ) {
           // sprite.tint = tints[tile.tags];
         }
 
-
-        this.container.addChild(sprite);
-        
-        // Store sprites as an array per tile position for layering
-        const key = `${cell.x},${cell.y}`;
-        if (!this.cellSprites.has(key)) {
-          this.cellSprites.set(key, sprite);
-        } else {
-          // For multiple sprites, we could store as array or just let them layer
-          // For now, just add to container - they'll layer in order of tile_ids
-        }
+        cellContainer.addChild(sprite);
       } catch (error) {
         logger.error(`Failed to create sprite for cell ${cellId}:`, error);
       }
     }
+
+    this.renderEntityHpBar(cell, cellContainer);
+    this.container.addChild(cellContainer);
+    this.cellNodes.set(key, cellContainer);
   }
 
+  private renderEntityHpBar(cell: Cell, cellContainer: Container): void {
+    if (!cell.objectInfo) return;
+
+    try {
+      const decoded = JSON.parse(cell.objectInfo) as Record<string, any>;
+      const objects = Object.values(decoded || {});
+      const entity = objects.find((obj: any) => obj?.hit_points !== undefined);
+      if (!entity) return;
+
+      const hp = Number(entity.hit_points);
+      const maxHp = Number(entity.max_hp);
+      console.log(hp,maxHp);
+      if (!Number.isFinite(hp) || !Number.isFinite(maxHp) || maxHp <= 0) return;
+
+      const pct = Math.max(0, Math.min(1, hp / maxHp));
+      const barHeight = 3;
+      const barWidth = Math.max(0, Math.floor(CONFIG.cellSize * pct));
+
+      const bar = new Graphics();
+      bar.rect(0, 0, barWidth, barHeight).fill({ color: 0xff0000 });
+      bar.x = 0;
+      bar.y = -barHeight - 1;
+      cellContainer.addChild(bar);
+    } catch (error) {
+      logger.debug('Failed to parse cell.objectInfo', error);
+    }
+  }
+
+  i:number = 0;
   private createCellSprite(_tileId: string, frameData: any): Sprite {
     const sprite = new Sprite({
       texture: new Texture({
@@ -95,15 +121,17 @@ export class CellRenderer {
     sprite.roundPixels = true;
     sprite.anchor.set(0, 0);
 
+
     return sprite;
   }
 
   updateTile(tile: Cell): void {
     // Remove existing sprite at this position
-    const existingSprite = this.cellSprites.get(`${tile.x},${tile.y}`);
-    if (existingSprite) {
-      this.container.removeChild(existingSprite);
-      this.cellSprites.delete(`${tile.x},${tile.y}`);
+    const key = `${tile.x},${tile.y}`;
+    const existingNode = this.cellNodes.get(key);
+    if (existingNode) {
+      this.container.removeChild(existingNode);
+      this.cellNodes.delete(key);
     }
 
     // Render new tile
@@ -112,10 +140,10 @@ export class CellRenderer {
 
   clearTiles(): void {
     this.container.removeChildren();
-    this.cellSprites.clear();
+    this.cellNodes.clear();
   }
 
   getCellCount(): number {
-    return this.cellSprites.size;
+    return this.cellNodes.size;
   }
 }

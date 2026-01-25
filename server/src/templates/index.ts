@@ -1,0 +1,1 @@
+export { GuardBehaviorTemplate } from './GuardBehaviorTemplate';

@@ -8,9 +8,6 @@ export class EntityObject extends GameObject {
 
     private _state: string = "idle";
     private _state_data: any;
-
-    tag: string = "entity";
-
     x:number;
     y:number;
     // Gets set when we use Tile.addObjectId(entityObject.id)
@@ -45,6 +42,7 @@ export class EntityObject extends GameObject {
 
     /* tells the spawn service to randomize entity stats */
     hit_points: number = -1;
+    max_hp: number = -1;
 
     // to be recalculated with XP
     max_points: number = 0;

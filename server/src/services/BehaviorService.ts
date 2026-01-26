@@ -168,6 +168,9 @@ export class BehaviorInstance {
         const args = stateConfig.args(this.context);
         const result = await handlerFunc.apply(Behaviours, args);
 
+        // Check if still running after async handler completes (prevents race condition with stop())
+        if (!this.running) return;
+
         // Check state-specific transitions
         if (result && stateConfig.transitions) {
           for (const [event, targetState] of Object.entries(stateConfig.transitions)) {

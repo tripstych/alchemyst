@@ -50,10 +50,10 @@ export class Bootstrap {
 
         // Spawn entities
         EntityService.spawn(player, state.map);
-        player.addItem(spear);
+        player.addObject(spear);
 
         EntityService.spawn(guard, state.map);
-        guard.addItem(spear);
+        guard.addObject(spear);
 
         const cell = state.map.get(player.x,player.y);
 
@@ -71,7 +71,7 @@ export class Bootstrap {
 
     startCycle(state: MyState, player: EntityObject) {
         setInterval(() => {
-            Graph.createView(state.map as Graph, state.viewMap as Graph, player.x, player.y);
+            Graph.createView(state.map as Graph, state.viewMap as Graph, player);
         }, 100);
     }
 
@@ -94,4 +94,3 @@ export class Bootstrap {
         });
     }
 }
-lolololfjjjjjjjjjjjjff

@@ -16,13 +16,7 @@ import { SpriteDB } from "./SpriteDB";
 export class GameObject extends Schema {
     /** Unique identifier generated from timestamp hash */
     id: string = "";
-    private _tag: string = "";
-    public get tag(): string {
-        return this._tag;
-    }
-    public set tag(value: string) {
-        this._tag = value;
-    }
+    tag: string = "";
     data: object = {};
     type: string = "";//player,enemy,npc
     lookup: string = "";
@@ -75,7 +69,7 @@ export class GameObject extends Schema {
 
     }
 
-    addItem(gameObject:GameObject) {
+    addObject(gameObject:GameObject) {
         this._ownedItems.set(gameObject.id,gameObject);
     }
 

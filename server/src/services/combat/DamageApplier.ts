@@ -1,4 +1,5 @@
 import { EntityObject } from "../../schema/EntityObject";
+import { Graph } from "../../schema/Graph";
 import { EntityService } from "../EntityService";
 import { DamageResult, DamageType } from "./types";
 
@@ -78,6 +79,8 @@ export class DamageApplier {
 
     // Record in damage history
     this.recordDamage(target.id, amount, damageType, sourceId);
+
+    Graph.createView(Graph.getGraph('mainMap'),Graph.getGraph('viewMap'),EntityService.getPlayer());
 
     return {
       damageDealt: amount,

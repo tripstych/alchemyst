@@ -10,29 +10,59 @@ import { BehaviorService } from "./BehaviorService";
 
 export class EntityService {
 
-    private static _player:EntityObject;
-    static setPlayer(player:EntityObject) {
+    private static _player: EntityObject;
+
+    static pickupItem(player: EntityObject, map: Graph) {
+        const cell = map.get(player.x, player.y);
+        cell.getObjects().forEach((gameObject: GameObject, key: string) => {
+            if (gameObject.tag.indexOf('item_') === 0) {
+                player.addObject(gameObject);
+                cell.removeObject(gameObject);
+            }
+        });
+    }
+
+    static setPlayer(player: EntityObject) {
         this._player = player;
     }
-    static getPlayer():EntityObject {
+
+    static getPlayer(): EntityObject {
         return this._player;
     }
-   
-    static randomizeStats(entity:EntityObject) {
+
+    static getVision(sightStat: number, maxDistMeters: number) {
+        // Clamp stat between 0 and 63 to prevent errors
+        const stat = Math.max(0, Math.min(63, sightStat));
+        const tileSize = 1.5;
+
+        // Linear Calculation
+        // Ratio is between 0.0 (blind) and 1.0 (eagle)
+        const ratio = stat / 63;
+
+        const viewDistanceMeters = ratio * maxDistMeters;
+
+        // Convert to tiles (floor rounds down to whole tiles)
+        const viewDistanceTiles = Math.floor(viewDistanceMeters / tileSize);
+
+        return viewDistanceTiles;
+    }
+
+    static randomizeStats(entity: EntityObject) {
         const rand = new Random();
         const rando = "speed,strength,dexterity,constitution,intelligence,charisma,wisdom";
         const arando = rando.split(",")
         for (const prop of arando) {
             (this as any)[prop] = rand.integer(10, 20);
         }
+        entity.sight = rand.integer(32, 64);
         // Make sure we do this -- 
         entity.class.push(rand.pick(GameConfig.entityClasses));
         // BEFOFE this .. 
         EntityService.calculateMaxHp(entity);
     }
 
-    
-    static calculateMaxHp(entity:EntityObject): void {
+
+    static calculateMaxHp(entity: EntityObject): void {
         if (entity.class.length == 0) {
             return;
         }
@@ -72,18 +102,17 @@ export class EntityService {
         return;
     }
 
-    static terminate(entity:EntityObject) {
-        const cell = Graph.getGraph('mainMap').get(entity.x,entity.y);
-        entity.getItems().forEach((item:GameObject)=>{
+    static terminate(entity: EntityObject) {
+        const cell = Graph.getGraph('mainMap').get(entity.x, entity.y);
+        entity.getItems().forEach((item: GameObject) => {
             cell.addObject(item);
         });
 
         // CRITICAL: Stop all behaviors and cleanup services
         BehaviorService.detach(entity.id);
-
         cell.removeObject(entity);
     }
- 
+
     /**
      * Move entity to a new position
      */
@@ -103,8 +132,8 @@ export class EntityService {
             /* Combt engagement triggers */
 
             let enemy: EntityObject | null = null;
-            newCell.getObjects().forEach((gameObject:GameObject)=>{
-                if (gameObject instanceof EntityObject && gameObject.tag.indexOf('enemy')===0) {
+            newCell.getObjects().forEach((gameObject: GameObject) => {
+                if (gameObject instanceof EntityObject && gameObject.tag.indexOf('enemy') === 0) {
                     enemy = gameObject as EntityObject;
                 }
             });
@@ -125,13 +154,12 @@ export class EntityService {
             // console.log("currentCell.objects",currentCell.getObjects().entries());
             // console.log("newCell.objects",newCell.getObjects().entries());
             curCell.removeObject(ent);
-            ent.updatePosition(xTobe,yTobe);
+            ent.updatePosition(xTobe, yTobe);
             newCell.setObject(ent);
             return true;
         } catch (e) {
             console.error(`Move failed: ${e}`);
-            console.trace();
-            process.exit();
+            // console.trace();
             return false;
         }
     }

@@ -5,6 +5,8 @@ import { Position } from "./Position";
 export { GameObject } from "./GameObject";
 import _, { isNumber, uniqueId } from 'lodash';
 import { type, Schema, MapSchema, ArraySchema } from "@colyseus/schema";
+import { EntityObject } from './EntityObject';
+import { EntityService } from '../services/EntityService';
 
 
 
@@ -219,6 +221,15 @@ export class Graph extends Schema {
         return `Graph(${this.width}x${this.height})`;
     }
 
+
+    // argument-less via registeries
+    static createPlayerView() {
+        const graph = Graph.getGraph('mainMap')
+        const viewGraph = Graph.getGraph('viewMap')
+        const player = EntityService.getPlayer()
+        Graph.createView(graph, viewGraph, player);
+    }
+
     /**
      * Creates a viewport from mainGraph centered on player position and copies to viewGraph.
      * Operates on a toroidal map - coordinates wrap at boundaries.
@@ -228,10 +239,11 @@ export class Graph extends Schema {
      * @static
      * @param {Graph} mainGraph - Source graph (world map) - operates toroidally
      * @param {Graph} viewGraph - Destination graph (viewport)
-     * @param {number} playerX - Player's X coordinate (viewport center)
-     * @param {number} playerY - Player's Y coordinate (viewport center)
+     * @param {number} player - Player's X coordinate (viewport center)
      */
-    static createView(mainGraph: Graph, viewGraph: Graph, playerX: number, playerY: number): void {
+    static createView(mainGraph: Graph, viewGraph: Graph, player:EntityObject): void {
+        const playerX = player.x;
+        const playerY = player.y;
         const viewWidth = viewGraph.getWidth();
         const viewHeight = viewGraph.getHeight();
         const mainWidth = mainGraph.getWidth();

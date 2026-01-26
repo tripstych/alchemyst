@@ -32,7 +32,6 @@ export const GuardBehaviorTemplate: BehaviorTemplate = {
       onEnter: (ctx) => {
         // Log when entering patrol state
         const waypoint = ctx.waypoints[ctx.currentWaypointIndex];
-        console.log(`🗺️  Guard patrolling to waypoint ${ctx.currentWaypointIndex} at (${waypoint.x}, ${waypoint.y})`);
       },
       transitions: {
         arrived: "patrol" // Cycle waypoints when arrived
@@ -53,7 +52,6 @@ export const GuardBehaviorTemplate: BehaviorTemplate = {
       onEnter: (ctx) => {
         if (ctx.combatService && !ctx.combatService.areFighting(ctx.entity.id, ctx.target!.id)) {
           ctx.combatService.engage(ctx.entity.id, ctx.target!.id);
-          console.log(`🔥 Guard engaged in combat!`);
         }
       }
     },
@@ -105,7 +103,6 @@ export const GuardBehaviorTemplate: BehaviorTemplate = {
     // Create waypoints at random free cells
     ctx.waypoints = Array.from({ length: 4 }, (): any => ctx.map!.getFreeCell());
     ctx.currentWaypointIndex = 0;
-    console.log(`🗺️  Guard waypoints initialized at: ${ctx.waypoints.map((w: any) => `(${w.x},${w.y})`).join(", ")}`);
 
     // Store target reference for easier access
     if (ctx.target) {
@@ -120,11 +117,11 @@ export const GuardBehaviorTemplate: BehaviorTemplate = {
     // Unregister from combat engagement tracking
     if (ctx.combatService) {
       ctx.combatService.unregisterEntity(ctx.entity.id);
-      console.log(`🛑 Guard unregistered from combat system`);
     }
 
     // Clear custom state
     ctx.waypoints = null;
     ctx.currentWaypointIndex = -1;
-  }
+  },
+  
 };

@@ -5,6 +5,7 @@ import { Bootstrap } from "../services/Bootstrap";
 import { EntityObject } from "../schema/EntityObject";
 import { EntityService } from "../services/EntityService";
 import { Action } from "../services/Action";
+import { Pathfinder } from "../services/Pathfinder";
 
 export class MyRoom extends Room<MyState> {
   player: EntityObject;
@@ -59,9 +60,24 @@ console.log(`
       const y =this.player.y + data.y;
       // console.log('called move entity',x,y);
       EntityService.move(this.player, x, y, this.state.map);
-      Graph.createView(this.state.map, this.state.viewMap, this.player.x, this.player.y);
+      Graph.createView(this.state.map, this.state.viewMap, this.player);
     });
 
+    this.onMessage("examine", (data: any)=>{
+      const dist = Pathfinder.Euclidean(data.x,data.y,this.player.x,this.player.y)
+      //   if sight is 10-20 
+      const vision = EntityService.getVision(this.player.sight,64)
+      if (dist<vision) {
+        const cell = this.state.map.get(data.x,data.y);
+        // 
+      } else {
+        // notify "too far"
+      }
+    });
+
+    this.onMessage("pickup", (data:any)=>{
+      EntityService.pickupItem(this.player,this.state.map);
+    });
 
     this.onMessage("auto_move", (data: any) => {
 
